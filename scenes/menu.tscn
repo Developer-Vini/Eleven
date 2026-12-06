@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://dpvvc4xi1oowb"]
+
+[ext_resource type="Texture2D" uid="uid://0qc6c3lellqx" path="res://sprites/title_screen.png" id="1_yqeox"]
+[ext_resource type="PackedScene" uid="uid://cw332j20wjhpt" path="res://scenes/crank.tscn" id="2_vjb58"]
+[ext_resource type="FontFile" uid="uid://i2peojl1hxbk" path="res://fonts/augiepixel.ttf" id="3_con2f"]
+
+[node name="Menu" type="CanvasLayer" unique_id=2109494271]
+
+[node name="TitleScreen" type="Sprite2D" parent="." unique_id=431965340]
+texture_filter = 1
+texture = ExtResource("1_yqeox")
+centered = false
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1542523108]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -143.5
+offset_top = -82.0
+offset_right = 143.5
+offset_bottom = -32.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 76
+alignment = 1
+
+[node name="Play" parent="HBoxContainer" unique_id=804443990 instance=ExtResource("2_vjb58")]
+layout_mode = 2
+
+[node name="PlayText" type="RichTextLabel" parent="HBoxContainer/Play" unique_id=1099510849]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -21.0
+offset_top = 1.0
+offset_right = 20.0
+offset_bottom = 19.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/outline_size = 8
+theme_override_fonts/normal_font = ExtResource("3_con2f")
+bbcode_enabled = true
+text = "Play"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="Settings" parent="HBoxContainer" unique_id=1131679687 instance=ExtResource("2_vjb58")]
+layout_mode = 2
+
+[node name="SettingsText" type="RichTextLabel" parent="HBoxContainer/Settings" unique_id=1163707497]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -33.0
+offset_top = 1.0
+offset_right = 34.0
+offset_bottom = 19.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/outline_size = 8
+theme_override_fonts/normal_font = ExtResource("3_con2f")
+bbcode_enabled = true
+text = "Settings"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="Exit" parent="HBoxContainer" unique_id=1078623288 instance=ExtResource("2_vjb58")]
+layout_mode = 2
+
+[node name="ExitText" type="RichTextLabel" parent="HBoxContainer/Exit" unique_id=697584968]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -21.0
+offset_top = 1.0
+offset_right = 20.0
+offset_bottom = 19.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/outline_size = 8
+theme_override_fonts/normal_font = ExtResource("3_con2f")
+bbcode_enabled = true
+text = "Exit"
+horizontal_alignment = 1
+vertical_alignment = 2
