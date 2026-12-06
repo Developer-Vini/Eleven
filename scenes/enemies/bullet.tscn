@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://svcf2pk21quw"]
+
+[ext_resource type="Texture2D" uid="uid://cp1wqmubqvd7e" path="res://sprites/PNG/Red/texture_03.png" id="1_hl25f"]
+[ext_resource type="Script" uid="uid://cs3a8jjdvw48v" path="res://scripts/enemies/bullet.gd" id="1_p5aa7"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_yf5fn"]
+radius = 0.28791294
+
+[node name="Bullet" type="Node3D" unique_id=2111859722]
+script = ExtResource("1_p5aa7")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=488424661]
+transform = Transform3D(0.043219276, 0, 0, 0, 0.05017313, 0, 0, 0, 0.024518328, 0, 0, 0)
+billboard = 1
+texture = ExtResource("1_hl25f")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1349114942]
+collision_mask = 13
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1910892075]
+shape = SubResource("SphereShape3D_yf5fn")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

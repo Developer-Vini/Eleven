@@ -8,7 +8,7 @@ var player = null
 
 @export var player_path: NodePath
 
-@onready var attack_collider = $AttackCollider
+@onready var attack_collider = $Area3D/AttackCollider
 
 @onready var nav_agent = $NavigationAgent3D
 

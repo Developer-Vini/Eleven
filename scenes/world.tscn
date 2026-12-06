@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://cupa8465at484"]
 
 [ext_resource type="Script" uid="uid://cg0fyaygr0yy1" path="res://scripts/world.gd" id="1_71j4m"]
-[ext_resource type="PackedScene" uid="uid://ew5bxhf5atni" path="res://scenes/player.tscn" id="1_nnsk1"]
+[ext_resource type="PackedScene" uid="uid://ew5bxhf5atni" path="res://scenes/player/player.tscn" id="1_nnsk1"]
 [ext_resource type="Texture2D" uid="uid://buqxjw7sxtrky" path="res://sprites/PNG/Green/texture_10.png" id="2_rwgxs"]
-[ext_resource type="PackedScene" uid="uid://cfdas211me32a" path="res://scenes/enemy_1.tscn" id="3_4wyf3"]
+[ext_resource type="PackedScene" uid="uid://cfdas211me32a" path="res://scenes/enemies/enemy_1.tscn" id="3_4wyf3"]
 [ext_resource type="Shader" uid="uid://blu7c046ip4vs" path="res://shaders/vignette.gdshader" id="4_k0juu"]
+[ext_resource type="PackedScene" uid="uid://ks00k8omy2hm" path="res://scenes/enemies/enemy_2.tscn" id="5_qfnet"]
 
 [sub_resource type="Environment" id="Environment_g4v7s"]
 
@@ -62,6 +63,10 @@ shape = SubResource("WorldBoundaryShape3D_g4v7s")
 [node name="Enemy1" parent="MAP/NavigationRegion3D" unique_id=1212307827 instance=ExtResource("3_4wyf3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9155841, 20.197895)
 speed = 10.0
+player_path = NodePath("../../Player")
+
+[node name="Enemy2" parent="MAP/NavigationRegion3D" unique_id=1277748998 instance=ExtResource("5_qfnet")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.63951, 2.5578537, 0)
 player_path = NodePath("../../Player")
 
 [node name="UI" type="Control" parent="." unique_id=1327562927]
