@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://cupa8465at484"]
 
+[ext_resource type="Script" uid="uid://cg0fyaygr0yy1" path="res://scripts/world.gd" id="1_71j4m"]
 [ext_resource type="PackedScene" uid="uid://ew5bxhf5atni" path="res://scenes/player.tscn" id="1_nnsk1"]
 [ext_resource type="Texture2D" uid="uid://buqxjw7sxtrky" path="res://sprites/PNG/Green/texture_10.png" id="2_rwgxs"]
 [ext_resource type="PackedScene" uid="uid://cfdas211me32a" path="res://scenes/enemy_1.tscn" id="3_4wyf3"]
+[ext_resource type="Shader" uid="uid://blu7c046ip4vs" path="res://shaders/vignette.gdshader" id="4_k0juu"]
 
 [sub_resource type="Environment" id="Environment_g4v7s"]
 
@@ -23,29 +25,65 @@ size = Vector2(200, 200)
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_g4v7s"]
 
-[node name="world" type="Node3D" unique_id=254903901]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4wyf3"]
+shader = ExtResource("4_k0juu")
+shader_parameter/vignette_color = Color(0.7, 0, 0, 1)
+shader_parameter/radius = 1.5
+shader_parameter/softness = 1.0
+shader_parameter/intensity = 0.1870000088825
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1701830124]
+[node name="world" type="Node3D" unique_id=254903901]
+script = ExtResource("1_71j4m")
+
+[node name="MAP" type="Node3D" parent="." unique_id=151393038]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="MAP" unique_id=1701830124]
 environment = SubResource("Environment_g4v7s")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=332805538]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="MAP" unique_id=332805538]
 transform = Transform3D(-0.6737084, 0.57158375, -0.46841118, 0, 0.63384694, 0.77345854, 0.7389973, 0.5210855, -0.427028, 0, 4.420928, 0)
 shadow_enabled = true
 
-[node name="Player" parent="." unique_id=69309832 instance=ExtResource("1_nnsk1")]
+[node name="Player" parent="MAP" unique_id=69309832 instance=ExtResource("1_nnsk1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.22876, 0)
 
-[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1579168804]
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="MAP" unique_id=1579168804]
 navigation_mesh = SubResource("NavigationMesh_rwgxs")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1416792426]
+[node name="StaticBody3D" type="StaticBody3D" parent="MAP/NavigationRegion3D" unique_id=1416792426]
+collision_mask = 7
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/StaticBody3D" unique_id=1519164932]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MAP/NavigationRegion3D/StaticBody3D" unique_id=1519164932]
 mesh = SubResource("PlaneMesh_yf5fn")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/StaticBody3D" unique_id=677656453]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MAP/NavigationRegion3D/StaticBody3D" unique_id=677656453]
 shape = SubResource("WorldBoundaryShape3D_g4v7s")
 
-[node name="Enemy1" parent="NavigationRegion3D" unique_id=1212307827 instance=ExtResource("3_4wyf3")]
+[node name="Enemy1" parent="MAP/NavigationRegion3D" unique_id=1212307827 instance=ExtResource("3_4wyf3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9155841, 20.197895)
+speed = 10.0
 player_path = NodePath("../../Player")
+
+[node name="UI" type="Control" parent="." unique_id=1327562927]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -600.0
+offset_bottom = -320.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="UI" unique_id=2117556499]
+visible = false
+material = SubResource("ShaderMaterial_4wyf3")
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 16.0
+anchor_bottom = 9.025001
+offset_bottom = -3.0517578e-05
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[connection signal="player_hit" from="MAP/Player" to="." method="_on_player_player_hit"]

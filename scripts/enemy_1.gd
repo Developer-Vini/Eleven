@@ -2,25 +2,55 @@ extends CharacterBody3D
 
 var player = null
 
-const SPEED = 5.0
+@export var speed = 5.0
 
 @export var health = 10
 
 @export var player_path: NodePath
 
+@onready var attack_collider = $AttackCollider
+
 @onready var nav_agent = $NavigationAgent3D
+
+@onready var anim = $AnimationPlayer
+
+var is_attacking = false
+
+var player_in_range = false
+
+
 
 func _ready() -> void:
 	player = get_node(player_path)
 
 func _physics_process(delta: float):
-	velocity = Vector3.ZERO
-	nav_agent.set_target_position(player.global_transform.origin)
-	var next_position = nav_agent.get_next_path_position()
-	velocity = (next_position - global_transform.origin).normalized() * SPEED
-	move_and_slide()
+	if player_in_range and not is_attacking:
+		attack(player)
+	if not is_attacking and not player_in_range:
+		velocity = Vector3.ZERO
+		nav_agent.set_target_position(player.global_transform.origin)
+		var next_position = nav_agent.get_next_path_position()
+		velocity = (next_position - global_transform.origin).normalized() * speed
+		move_and_slide()
 
 func take_damage(amount: int) -> void:
 	health -= amount
 	if health <= 0:
 		queue_free()
+
+func attack(target):
+	is_attacking = true
+	anim.play("attack")
+	await anim.animation_finished
+	if player_in_range:
+		target.take_damage(1)
+	is_attacking = false
+
+
+func _on_area_3d_body_entered(body: Node3D) -> void:
+	if body == player:
+		player_in_range = true
+
+func _on_area_3d_body_exited(body: Node3D) -> void:
+	if body == player:
+		player_in_range = false

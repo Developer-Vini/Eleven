@@ -7,9 +7,55 @@
 radius = 0.4
 height = 1.7
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_g4v7s"]
+radius = 1.2467468
+
+[sub_resource type="Animation" id="Animation_a1412"]
+length = 0.001
+tracks/0/type = "scale_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 1, 1, 1)
+
+[sub_resource type="Animation" id="Animation_ejytf"]
+resource_name = "attack"
+length = 0.36666667
+tracks/0/type = "scale_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0.033333335, 1, 1, 1, 1, 0.13333336, 1, 0.825, 3.64, 1, 0.23333335, 1, 1.32, 0.64, 1, 0.36666667, 1, 1, 1, 1)
+
+[sub_resource type="Animation" id="Animation_dq62l"]
+resource_name = "idle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D:transparent")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 1,
+"values": []
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dq62l"]
+_data = {
+&"RESET": SubResource("Animation_a1412"),
+&"attack": SubResource("Animation_ejytf"),
+&"idle": SubResource("Animation_dq62l")
+}
+
 [node name="Enemy1" type="CharacterBody3D" unique_id=1212307827]
 collision_layer = 2
-collision_mask = 3
+collision_mask = 7
 script = ExtResource("1_a1412")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=925434814]
@@ -20,3 +66,16 @@ shape = SubResource("CapsuleShape3D_g4v7s")
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=19856406]
 billboard = 2
 texture = ExtResource("1_tcmaw")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1373435236]
+collision_layer = 8
+collision_mask = 4
+
+[node name="AttackCollider" type="CollisionShape3D" parent="Area3D" unique_id=1610382895]
+shape = SubResource("SphereShape3D_g4v7s")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1557121185]
+libraries/ = SubResource("AnimationLibrary_dq62l")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]

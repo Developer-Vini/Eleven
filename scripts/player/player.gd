@@ -18,6 +18,13 @@ var dash_timer: float = 0.0
 var dash_cooldown_timer: float = 0.0
 var dash_direction: Vector3 = Vector3.ZERO
 
+@export_category("Combat")
+@export var health: int = 2
+
+#signal
+
+signal player_hit
+
 func _physics_process(delta: float) -> void:
 	update_airborne_state(delta)
 	handle_jump()
@@ -72,3 +79,10 @@ func start_dash() -> void:
 	is_dashing = true
 	dash_timer = dash_duration
 	dash_cooldown_timer = dash_cooldown
+
+func take_damage(amount: int):
+	emit_signal("player_hit")
+	health -= amount
+	if health <= 0:
+		print("Player has died.")
+		# game over signal
