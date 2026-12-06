@@ -1,11 +1,15 @@
 [gd_scene format=3 uid="uid://ew5bxhf5atni"]
 
-[ext_resource type="Script" uid="uid://03t0f7uysvy5" path="res://scripts/player.gd" id="1_3vyb7"]
-[ext_resource type="Script" uid="uid://c8ic2xelqunc6" path="res://scripts/camera_effects.gd" id="2_g2els"]
+[ext_resource type="Script" uid="uid://03t0f7uysvy5" path="res://scripts/player/player.gd" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://c8ic2xelqunc6" path="res://scripts/player/camera_effects.gd" id="2_g2els"]
+[ext_resource type="Script" uid="uid://bkivmtv1w4bnk" path="res://scripts/player/weapon.gd" id="3_qhqgy"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
 radius = 0.35
 height = 1.7
+
+[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
+size = Vector3(0.2052002, 0.19885254, 0.638916)
 
 [node name="Player" type="CharacterBody3D" unique_id=69309832]
 script = ExtResource("1_3vyb7")
@@ -28,6 +32,17 @@ weapon_holder = NodePath("../WeaponHolder")
 weapon_sway_amount = 0.2
 weapon_rotation_amount = 0.1
 
+[node name="Aim" type="RayCast3D" parent="CameraHolder/Camera3D" unique_id=1072600913]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+target_position = Vector3(0, 0, -1)
+collision_mask = 2
+hit_from_inside = true
+
 [node name="WeaponHolder" type="Node3D" parent="CameraHolder" unique_id=325989281]
+script = ExtResource("3_qhqgy")
 
 [node name="Weapon" type="Sprite3D" parent="CameraHolder/WeaponHolder" unique_id=421523457]
+
+[node name="WeaponMeshPH" type="MeshInstance3D" parent="CameraHolder/WeaponHolder" unique_id=1853079467]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3973999, -0.40057373, -0.41662598)
+mesh = SubResource("BoxMesh_g4v7s")

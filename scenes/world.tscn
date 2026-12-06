@@ -2,8 +2,16 @@
 
 [ext_resource type="PackedScene" uid="uid://ew5bxhf5atni" path="res://scenes/player.tscn" id="1_nnsk1"]
 [ext_resource type="Texture2D" uid="uid://buqxjw7sxtrky" path="res://sprites/PNG/Green/texture_10.png" id="2_rwgxs"]
+[ext_resource type="PackedScene" uid="uid://cfdas211me32a" path="res://scenes/enemy_1.tscn" id="3_4wyf3"]
 
 [sub_resource type="Environment" id="Environment_g4v7s"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_rwgxs"]
+vertices = PackedVector3Array(-99.5, 0.5, -99.5, -99.5, 0.5, 99.5, 99.5, 0.5, 99.5, 99.5, 0.5, -99.5)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
+agent_height = 1.7
+agent_radius = 0.4
+agent_max_slope = 60.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4wyf3"]
 albedo_texture = ExtResource("2_rwgxs")
@@ -27,10 +35,17 @@ shadow_enabled = true
 [node name="Player" parent="." unique_id=69309832 instance=ExtResource("1_nnsk1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.22876, 0)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1416792426]
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1579168804]
+navigation_mesh = SubResource("NavigationMesh_rwgxs")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1519164932]
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1416792426]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/StaticBody3D" unique_id=1519164932]
 mesh = SubResource("PlaneMesh_yf5fn")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=677656453]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/StaticBody3D" unique_id=677656453]
 shape = SubResource("WorldBoundaryShape3D_g4v7s")
+
+[node name="Enemy1" parent="NavigationRegion3D" unique_id=1212307827 instance=ExtResource("3_4wyf3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9155841, 20.197895)
+player_path = NodePath("../../Player")
