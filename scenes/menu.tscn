@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://dpvvc4xi1oowb"]
 
+[ext_resource type="Script" uid="uid://daekhedctwyrh" path="res://scripts/menu.gd" id="1_mhnvy"]
 [ext_resource type="Texture2D" uid="uid://0qc6c3lellqx" path="res://sprites/title_screen.png" id="1_yqeox"]
 [ext_resource type="PackedScene" uid="uid://cw332j20wjhpt" path="res://scenes/crank.tscn" id="2_vjb58"]
 [ext_resource type="FontFile" uid="uid://i2peojl1hxbk" path="res://fonts/augiepixel.ttf" id="3_con2f"]
 
 [node name="Menu" type="CanvasLayer" unique_id=2109494271]
+script = ExtResource("1_mhnvy")
 
 [node name="TitleScreen" type="Sprite2D" parent="." unique_id=431965340]
 texture_filter = 1
