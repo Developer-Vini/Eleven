@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://ew5bxhf5atni"]
+
+[ext_resource type="Script" uid="uid://03t0f7uysvy5" path="res://scripts/player.gd" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://c8ic2xelqunc6" path="res://scripts/camera_effects.gd" id="2_g2els"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
+radius = 0.35
+height = 1.7
+
+[node name="Player" type="CharacterBody3D" unique_id=69309832]
+script = ExtResource("1_3vyb7")
+air_acceleration = 15.0
+jump_velocity = 7.0
+dash_duration = 0.13
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1999153151]
+shape = SubResource("CapsuleShape3D_g4v7s")
+
+[node name="CameraHolder" type="Node3D" parent="." unique_id=624941689]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5231217, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CameraHolder" unique_id=1069137835 node_paths=PackedStringArray("weapon_holder")]
+script = ExtResource("2_g2els")
+dash_fov = 120.0
+dash_camera_kick = 1.0
+camera_tilt_amount = 0.03
+weapon_holder = NodePath("../WeaponHolder")
+weapon_sway_amount = 0.2
+weapon_rotation_amount = 0.1
+
+[node name="WeaponHolder" type="Node3D" parent="CameraHolder" unique_id=325989281]
+
+[node name="Weapon" type="Sprite3D" parent="CameraHolder/WeaponHolder" unique_id=421523457]
