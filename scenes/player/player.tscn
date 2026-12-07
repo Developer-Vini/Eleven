@@ -9,9 +9,6 @@
 radius = 0.35
 height = 1.7
 
-[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
-size = Vector3(0.2052002, 0.19885254, 0.638916)
-
 [sub_resource type="Animation" id="Animation_dqkch"]
 length = 0.001
 tracks/0/type = "value"
@@ -49,7 +46,7 @@ _data = {
 &"shoot": SubResource("Animation_qlg0r")
 }
 
-[node name="Player" type="CharacterBody3D" unique_id=69309832]
+[node name="Player" type="CharacterBody3D" unique_id=69309832 node_paths=PackedStringArray("label")]
 collision_layer = 4
 collision_mask = 7
 script = ExtResource("1_3vyb7")
@@ -58,6 +55,7 @@ ground_acceleration = 35.0
 air_acceleration = 15.0
 jump_velocity = 7.0
 dash_duration = 0.13
+label = NodePath("Control/Label")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1999153151]
 shape = SubResource("CapsuleShape3D_g4v7s")
@@ -68,12 +66,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5231217, 0)
 [node name="Camera3D" type="Camera3D" parent="CameraHolder" unique_id=1069137835 node_paths=PackedStringArray("weapon_holder")]
 fov = 90.0
 script = ExtResource("2_g2els")
-dash_fov = 120.0
+dash_fov = 110.0
 dash_camera_kick = 1.0
-camera_tilt_amount = 0.03
+speed_bob_amplitude = 0.15
+speed_bob_frequency = 10.0
+camera_tilt_amount = 0.06
 weapon_holder = NodePath("WeaponHolder")
 weapon_sway_amount = 0.02
-weapon_rotation_amount = 0.05
 
 [node name="Aim" type="RayCast3D" parent="CameraHolder/Camera3D" unique_id=1072600913]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
@@ -87,16 +86,25 @@ script = ExtResource("3_qhqgy")
 
 [node name="Weapon" type="Sprite3D" parent="CameraHolder/Camera3D/WeaponHolder" unique_id=421523457]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.205)
-offset = Vector2(180.43, -76.725)
+offset = Vector2(201.76, -91.73)
 billboard = 1
 no_depth_test = true
 texture_filter = 0
 texture = ExtResource("4_dqkch")
 
-[node name="WeaponMeshPH" type="MeshInstance3D" parent="CameraHolder/Camera3D/WeaponHolder" unique_id=1853079467]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3973999, -0.40057373, -0.41662598)
-visible = false
-mesh = SubResource("BoxMesh_g4v7s")
-
 [node name="GunAnimationPlayer" type="AnimationPlayer" parent="CameraHolder/Camera3D/WeaponHolder" unique_id=1446844211]
 libraries/ = SubResource("AnimationLibrary_tuyoq")
+
+[node name="Control" type="Control" parent="." unique_id=1625530735]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="Control" unique_id=1184517084]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 299.0
+offset_right = 119.0
+offset_bottom = 322.0
+text = "music level:"

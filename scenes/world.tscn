@@ -2,12 +2,29 @@
 
 [ext_resource type="Script" uid="uid://cg0fyaygr0yy1" path="res://scripts/world.gd" id="1_71j4m"]
 [ext_resource type="PackedScene" uid="uid://ew5bxhf5atni" path="res://scenes/player/player.tscn" id="1_nnsk1"]
-[ext_resource type="Texture2D" uid="uid://buqxjw7sxtrky" path="res://sprites/PNG/Green/texture_10.png" id="2_rwgxs"]
 [ext_resource type="PackedScene" uid="uid://cfdas211me32a" path="res://scenes/enemies/enemy_1.tscn" id="3_4wyf3"]
+[ext_resource type="Texture2D" uid="uid://cfk0d4cxf4ko7" path="res://sprites/PNG/Dark/texture_01.png" id="3_qfnet"]
 [ext_resource type="Shader" uid="uid://blu7c046ip4vs" path="res://shaders/vignette.gdshader" id="4_k0juu"]
 [ext_resource type="PackedScene" uid="uid://ks00k8omy2hm" path="res://scenes/enemies/enemy_2.tscn" id="5_qfnet"]
+[ext_resource type="Script" uid="uid://b7bh007tood5f" path="res://scripts/enemies/spawner.gd" id="6_i7141"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_i7141"]
+sky_top_color = Color(0, 0, 0, 1)
+sky_horizon_color = Color(1, 1, 1, 1)
+sky_curve = 0.9094286
+ground_bottom_color = Color(0, 0, 0, 1)
+ground_horizon_color = Color(1, 1, 1, 1)
+ground_curve = 0.04924603
+ground_energy_multiplier = 2.54
+sun_angle_max = 0.0
+sun_curve = 0.5407499
+
+[sub_resource type="Sky" id="Sky_qfnet"]
+sky_material = SubResource("ProceduralSkyMaterial_i7141")
 
 [sub_resource type="Environment" id="Environment_g4v7s"]
+background_mode = 2
+sky = SubResource("Sky_qfnet")
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_rwgxs"]
 vertices = PackedVector3Array(-99.5, 0.5, -99.5, -99.5, 0.5, 99.5, 99.5, 0.5, 99.5, 99.5, 0.5, -99.5)
@@ -16,15 +33,19 @@ agent_height = 1.7
 agent_radius = 0.4
 agent_max_slope = 60.0
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4wyf3"]
-albedo_texture = ExtResource("2_rwgxs")
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i7141"]
+albedo_texture = ExtResource("3_qfnet")
 uv1_triplanar = true
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_yf5fn"]
-material = SubResource("StandardMaterial3D_4wyf3")
-size = Vector2(200, 200)
+[sub_resource type="CylinderMesh" id="CylinderMesh_4mrxx"]
+material = SubResource("StandardMaterial3D_i7141")
+top_radius = 85.0
+bottom_radius = 85.0
+height = 1.0
 
-[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_g4v7s"]
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_qfnet"]
+height = 1.0
+radius = 85.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4wyf3"]
 shader = ExtResource("4_k0juu")
@@ -46,7 +67,7 @@ transform = Transform3D(-0.6737084, 0.57158375, -0.46841118, 0, 0.63384694, 0.77
 shadow_enabled = true
 
 [node name="Player" parent="MAP" unique_id=69309832 instance=ExtResource("1_nnsk1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.22876, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2183883, 0)
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="MAP" unique_id=1579168804]
 navigation_mesh = SubResource("NavigationMesh_rwgxs")
@@ -55,10 +76,12 @@ navigation_mesh = SubResource("NavigationMesh_rwgxs")
 collision_mask = 7
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="MAP/NavigationRegion3D/StaticBody3D" unique_id=1519164932]
-mesh = SubResource("PlaneMesh_yf5fn")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.48950195, 0)
+mesh = SubResource("CylinderMesh_4mrxx")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MAP/NavigationRegion3D/StaticBody3D" unique_id=677656453]
-shape = SubResource("WorldBoundaryShape3D_g4v7s")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5004883, 0)
+shape = SubResource("CylinderShape3D_qfnet")
 
 [node name="Enemy1" parent="MAP/NavigationRegion3D" unique_id=1212307827 instance=ExtResource("3_4wyf3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9155841, 20.197895)
@@ -68,6 +91,14 @@ player_path = NodePath("../../Player")
 [node name="Enemy2" parent="MAP/NavigationRegion3D" unique_id=1277748998 instance=ExtResource("5_qfnet")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.63951, 2.5578537, 0)
 player_path = NodePath("../../Player")
+
+[node name="Spawner" type="Node3D" parent="MAP/NavigationRegion3D" unique_id=1270851399]
+script = ExtResource("6_i7141")
+enemies = Array[PackedScene]([ExtResource("3_4wyf3"), ExtResource("5_qfnet")])
+player_path = NodePath("../../Player")
+
+[node name="SpawnCooldown" type="Timer" parent="MAP/NavigationRegion3D/Spawner" unique_id=1489360680]
+wait_time = 0.2
 
 [node name="UI" type="Control" parent="." unique_id=1327562927]
 layout_mode = 3
@@ -92,3 +123,4 @@ grow_vertical = 2
 mouse_filter = 2
 
 [connection signal="player_hit" from="MAP/Player" to="." method="_on_player_player_hit"]
+[connection signal="timeout" from="MAP/NavigationRegion3D/Spawner/SpawnCooldown" to="MAP/NavigationRegion3D/Spawner" method="_on_spawn_cooldown_timeout"]

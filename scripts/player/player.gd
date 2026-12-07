@@ -19,7 +19,8 @@ var dash_cooldown_timer: float = 0.0
 var dash_direction: Vector3 = Vector3.ZERO
 
 @export_category("Combat")
-@export var health: int = 2
+@export var health: float = 60
+@export var label: Label #trocar pelo sprite do nivel da musica
 
 #signal
 
@@ -32,6 +33,8 @@ func _physics_process(delta: float) -> void:
 	try_start_dash()
 	if process_dash(delta): return
 	apply_movement(delta)
+
+	label.text = str(health)
 
 func update_airborne_state(delta: float) -> void:
 	if is_on_floor():
@@ -80,7 +83,7 @@ func start_dash() -> void:
 	dash_timer = dash_duration
 	dash_cooldown_timer = dash_cooldown
 
-func take_damage(amount: int):
+func take_damage(amount: float):
 	emit_signal("player_hit")
 	health -= amount
 	if health <= 0:
