@@ -24,6 +24,14 @@ extends Camera3D
 @export var dash_recoil_amount: float = 0.055
 @export var dash_recoil_recovery: float = 14.0
 @export var camera_tilt_amount: float = 0.5
+@export var trauma_reduction_rate: float = 1.0
+var trauma = 0
+var time = 0.0
+@export var noise : FastNoiseLite
+@export var noise_speed: float = 50.0
+@export var max_x: float = 10
+@export var max_y: float = 10
+@export var max_z: float = 5
 
 @export var weapon_holder : Node3D
 @export var weapon_sway_amount : float = 5
@@ -31,6 +39,7 @@ extends Camera3D
 
 @onready var player: CharacterBody3D = get_parent().get_parent() as CharacterBody3D
 @onready var head: Node3D = get_parent() as Node3D
+@onready var initial_rotation = self.rotation_degrees as Vector3
 
 var camera_base_position: Vector3
 var head_base_position: Vector3
@@ -59,6 +68,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	var input_dir = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
+	trauma = max(trauma - delta * trauma_reduction_rate, 0.0)
+	time += delta
+	self.rotation_degrees.x = initial_rotation.x  + max_x * get_shake_intensity() * get_noise_from_seed(0)
+	self.rotation_degrees.y = initial_rotation.y  + max_y * get_shake_intensity() * get_noise_from_seed(1)
+	self.rotation_degrees.z = initial_rotation.z  + max_z * get_shake_intensity() * get_noise_from_seed(2)
 	update_fov(delta)
 	update_roll(delta)
 	update_turn_lag(delta)
@@ -117,3 +131,13 @@ func weapon_sway(delta):
 	mouse_input = lerp(mouse_input, Vector2.ZERO, 10 * delta)
 	weapon_holder.rotation.x = lerp(weapon_holder.rotation.x, mouse_input.y * weapon_sway_amount, 10 * delta)
 	weapon_holder.rotation.y = lerp(weapon_holder.rotation.y, mouse_input.x * weapon_sway_amount, 10 * delta)
+
+func add_trauma(amount: float):
+	trauma = clamp(trauma + amount, 0.0, 1.0)
+
+func get_shake_intensity() -> float:
+	return trauma * trauma
+
+func get_noise_from_seed(_seed: int) -> float:
+	noise.seed = _seed
+	return noise.get_noise_1d(time * noise_speed)

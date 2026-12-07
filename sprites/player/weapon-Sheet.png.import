@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bk36dqayrtpis"
-path.s3tc="res://.godot/imported/hand_gun-inverse.png-4cdcb1cf26be6fa2d305a4f0a3c2bdad.s3tc.ctex"
+uid="uid://ca0q1yo4xr0i1"
+path.s3tc="res://.godot/imported/weapon-Sheet.png-004b45f9cd44958ebb42ae442bb0d84b.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://sprites/player/hand_gun-inverse.png"
-dest_files=["res://.godot/imported/hand_gun-inverse.png-4cdcb1cf26be6fa2d305a4f0a3c2bdad.s3tc.ctex"]
+source_file="res://sprites/player/weapon-Sheet.png"
+dest_files=["res://.godot/imported/weapon-Sheet.png-004b45f9cd44958ebb42ae442bb0d84b.s3tc.ctex"]
 
 [params]
 

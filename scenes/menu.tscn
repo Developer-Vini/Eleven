@@ -4,6 +4,15 @@
 [ext_resource type="Texture2D" uid="uid://0qc6c3lellqx" path="res://sprites/title_screen.png" id="1_yqeox"]
 [ext_resource type="PackedScene" uid="uid://cw332j20wjhpt" path="res://scenes/crank.tscn" id="2_vjb58"]
 [ext_resource type="FontFile" uid="uid://i2peojl1hxbk" path="res://fonts/augiepixel.ttf" id="3_con2f"]
+[ext_resource type="Shader" uid="uid://rjm0q4qj0h70" path="res://scenes/player/crt.gdshader" id="5_4ytvr"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g3eks"]
+shader = ExtResource("5_4ytvr")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_v86rl"]
+size = Vector2(640, 360)
+center_offset = Vector3(320, 180, 0)
+orientation = 2
 
 [node name="Menu" type="CanvasLayer" unique_id=2109494271]
 script = ExtResource("1_mhnvy")
@@ -102,3 +111,7 @@ bbcode_enabled = true
 text = "Exit"
 horizontal_alignment = 1
 vertical_alignment = 2
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1625081890]
+material = SubResource("ShaderMaterial_g3eks")
+mesh = SubResource("PlaneMesh_v86rl")

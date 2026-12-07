@@ -2,7 +2,7 @@ extends CharacterBody3D
 
 var player = null
 
-@export var speed = 5.0
+@export var speed = 2.0
 
 @export var health = 10
 
@@ -17,8 +17,6 @@ var player = null
 var is_attacking = false
 
 var player_in_range = false
-
-
 
 func _ready() -> void:
 	player = get_node(player_path)

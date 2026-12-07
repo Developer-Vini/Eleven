@@ -7,6 +7,7 @@
 [ext_resource type="Shader" uid="uid://blu7c046ip4vs" path="res://shaders/vignette.gdshader" id="4_k0juu"]
 [ext_resource type="PackedScene" uid="uid://ks00k8omy2hm" path="res://scenes/enemies/enemy_2.tscn" id="5_qfnet"]
 [ext_resource type="Script" uid="uid://b7bh007tood5f" path="res://scripts/enemies/spawner.gd" id="6_i7141"]
+[ext_resource type="Script" uid="uid://br6mjmqupuxpr" path="res://Global.gd" id="8_4mrxx"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_i7141"]
 sky_top_color = Color(0, 0, 0, 1)
@@ -95,10 +96,13 @@ player_path = NodePath("../../Player")
 [node name="Spawner" type="Node3D" parent="MAP/NavigationRegion3D" unique_id=1270851399]
 script = ExtResource("6_i7141")
 enemies = Array[PackedScene]([ExtResource("3_4wyf3"), ExtResource("5_qfnet")])
+base_interval = 0.2
+max_extra = 5.0
 player_path = NodePath("../../Player")
 
 [node name="SpawnCooldown" type="Timer" parent="MAP/NavigationRegion3D/Spawner" unique_id=1489360680]
 wait_time = 0.2
+one_shot = true
 
 [node name="UI" type="Control" parent="." unique_id=1327562927]
 layout_mode = 3
@@ -121,6 +125,10 @@ offset_bottom = -3.0517578e-05
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="LevelControl" type="Node" parent="." unique_id=1045433958 node_paths=PackedStringArray("player")]
+script = ExtResource("8_4mrxx")
+player = NodePath("../MAP/Player")
 
 [connection signal="player_hit" from="MAP/Player" to="." method="_on_player_player_hit"]
 [connection signal="timeout" from="MAP/NavigationRegion3D/Spawner/SpawnCooldown" to="MAP/NavigationRegion3D/Spawner" method="_on_spawn_cooldown_timeout"]

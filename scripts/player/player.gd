@@ -19,7 +19,7 @@ var dash_cooldown_timer: float = 0.0
 var dash_direction: Vector3 = Vector3.ZERO
 
 @export_category("Combat")
-@export var health: float = 60
+@export var health: float = 11
 @export var label: Label #trocar pelo sprite do nivel da musica
 
 #signal
@@ -27,6 +27,7 @@ var dash_direction: Vector3 = Vector3.ZERO
 signal player_hit
 
 func _physics_process(delta: float) -> void:
+	health -= delta
 	update_airborne_state(delta)
 	handle_jump()
 	update_dash_cooldown(delta)
@@ -89,3 +90,6 @@ func take_damage(amount: float):
 	if health <= 0:
 		print("Player has died.")
 		# game over signal
+
+func _on_weapon_holder_killed_enemy() -> void:
+	health = clamp(health + 3, 0, 11)

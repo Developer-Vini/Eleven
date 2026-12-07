@@ -2,7 +2,7 @@ extends CharacterBody3D
 
 var player = null
 
-@export var speed = 5.0
+@export var speed = 2.0
 
 @export var health = 10
 
@@ -22,7 +22,6 @@ var player_in_sight = false
 
 var bullet = load("res://scenes/enemies/bullet.tscn")
 var instance_bullet = null
-
 
 func _ready() -> void:
 	player = get_node(player_path)
