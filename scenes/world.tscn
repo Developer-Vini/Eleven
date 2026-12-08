@@ -40,13 +40,16 @@ uv1_triplanar = true
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_4mrxx"]
 material = SubResource("StandardMaterial3D_i7141")
-top_radius = 85.0
-bottom_radius = 85.0
+top_radius = 30.0
+bottom_radius = 30.0
 height = 1.0
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_qfnet"]
 height = 1.0
-radius = 85.0
+radius = 30.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4mrxx"]
+size = Vector3(1.0336914, 7.0684814, 13.590088)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4wyf3"]
 shader = ExtResource("4_k0juu")
@@ -78,20 +81,110 @@ collision_mask = 7
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="MAP/NavigationRegion3D/StaticBody3D" unique_id=1519164932]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.48950195, 0)
+visible = false
 mesh = SubResource("CylinderMesh_4mrxx")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MAP/NavigationRegion3D/StaticBody3D" unique_id=677656453]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5004883, 0)
 shape = SubResource("CylinderShape3D_qfnet")
 
-[node name="Enemy1" parent="MAP/NavigationRegion3D" unique_id=1212307827 instance=ExtResource("3_4wyf3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9155841, 20.197895)
-speed = 10.0
-player_path = NodePath("../../Player")
+[node name="Barrier" type="StaticBody3D" parent="MAP/NavigationRegion3D/StaticBody3D" unique_id=869219545]
 
-[node name="Enemy2" parent="MAP/NavigationRegion3D" unique_id=1277748998 instance=ExtResource("5_qfnet")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.63951, 2.5578537, 0)
-player_path = NodePath("../../Player")
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="MAP/NavigationRegion3D/StaticBody3D/Barrier" unique_id=601451697]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.596897, 3.0342407, 0)
+shape = SubResource("BoxShape3D_4mrxx")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="MAP/NavigationRegion3D/StaticBody3D/Barrier" unique_id=102877908]
+transform = Transform3D(0.9241348, 0, -0.382067, 0, 1, 0, 0.382067, 0, 0.9241348, 28.861954, 3.0342407, 9.941088)
+shape = SubResource("BoxShape3D_4mrxx")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="MAP/NavigationRegion3D/StaticBody3D/Barrier" unique_id=36096174]
+transform = Transform3D(0.8105239, 0, -0.58570564, 0, 1, 0, 0.58570564, 0, 0.8105239, 24.708797, 3.0342407, 17.188585)
+shape = SubResource("BoxShape3D_4mrxx")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="MAP/NavigationRegion3D/StaticBody3D/Barrier" unique_id=1466509359]
+transform = Transform3D(0.6478809, 0, -0.76174164, 0, 1, 0, 0.76174164, 0, 0.6478809, 19.302828, 3.0342407, 23.195683)
+shape = SubResource("BoxShape3D_4mrxx")
+
+[node name="CollisionShape3D6" type="CollisionShape3D" parent="MAP/NavigationRegion3D/StaticBody3D/Barrier" unique_id=1789480758]
+transform = Transform3D(0.3076929, 0, -0.95148575, 0, 1, 0, 0.95148575, 0, 0.3076929, 10.606251, 3.0342407, 28.314745)
+shape = SubResource("BoxShape3D_4mrxx")
+
+[node name="CollisionShape3D7" type="CollisionShape3D" parent="MAP/NavigationRegion3D/StaticBody3D/Barrier" unique_id=688808849]
+transform = Transform3D(0.07896659, 0, -0.99687725, 0, 1, 0, 0.99687725, 0, 0.07896659, 2.3947792, 3.0342407, 29.846628)
+shape = SubResource("BoxShape3D_4mrxx")
+
+[node name="CollisionShape3D8" type="CollisionShape3D" parent="MAP/NavigationRegion3D/StaticBody3D/Barrier" unique_id=926249606]
+transform = Transform3D(-0.26030082, 0, -0.96552753, 0, 1, 0, 0.96552753, 0, -0.26030082, -8.225084, 3.0342407, 28.984924)
+shape = SubResource("BoxShape3D_4mrxx")
+
+[node name="CollisionShape3D9" type="CollisionShape3D" parent="MAP/NavigationRegion3D/StaticBody3D/Barrier" unique_id=2000256683]
+transform = Transform3D(-0.60944927, 0, -0.79282516, 0, 1, 0, 0.79282516, 0, -0.60944927, -17.371872, 3.0342407, 24.722115)
+shape = SubResource("BoxShape3D_4mrxx")
+
+[node name="CollisionShape3D10" type="CollisionShape3D" parent="MAP/NavigationRegion3D/StaticBody3D/Barrier" unique_id=1606133837]
+transform = Transform3D(-0.776495, 0, -0.63012356, 0, 1, 0, 0.63012356, 0, -0.776495, -23.288462, 3.0342407, 18.8256)
+shape = SubResource("BoxShape3D_4mrxx")
+
+[node name="CollisionShape3D11" type="CollisionShape3D" parent="MAP/NavigationRegion3D/StaticBody3D/Barrier" unique_id=1479030013]
+transform = Transform3D(-0.9041265, 0, -0.42726487, 0, 1, 0, 0.42726487, 0, -0.9041265, -27.681301, 3.0342407, 12.042334)
+shape = SubResource("BoxShape3D_4mrxx")
+
+[node name="CollisionShape3D12" type="CollisionShape3D" parent="MAP/NavigationRegion3D/StaticBody3D/Barrier" unique_id=756319229]
+transform = Transform3D(-0.99877846, 0, -0.04941345, 0, 1, 0, 0.04941345, 0, -0.99877846, -29.359219, 3.0342407, 2.3130531)
+shape = SubResource("BoxShape3D_4mrxx")
+
+[node name="CollisionShape3D13" type="CollisionShape3D" parent="MAP/NavigationRegion3D/StaticBody3D/Barrier" unique_id=1897357164]
+transform = Transform3D(-0.95769507, 0, 0.28778496, 0, 1, 0, -0.28778496, 0, -0.95769507, -29.701796, 3.0342407, -7.5925508)
+shape = SubResource("BoxShape3D_4mrxx")
+
+[node name="CollisionShape3D14" type="CollisionShape3D" parent="MAP/NavigationRegion3D/StaticBody3D/Barrier" unique_id=904165621]
+transform = Transform3D(-0.9766094, 0, -0.21502101, 0, 1, 0, 0.21502101, 0, -0.9766094, -29.808413, 3.0342407, 5.8962708)
+shape = SubResource("BoxShape3D_4mrxx")
+
+[node name="CollisionShape3D15" type="CollisionShape3D" parent="MAP/NavigationRegion3D/StaticBody3D/Barrier" unique_id=1120040351]
+transform = Transform3D(-0.98467106, 0, 0.1744218, 0, 1, 0, -0.1744218, 0, -0.98467106, -30.251595, 3.0342407, -4.185339)
+shape = SubResource("BoxShape3D_4mrxx")
+
+[node name="CollisionShape3D16" type="CollisionShape3D" parent="MAP/NavigationRegion3D/StaticBody3D/Barrier" unique_id=620880632]
+transform = Transform3D(-0.9175043, 0, 0.39772594, 0, 1, 0, -0.39772594, 0, -0.9175043, -27.753948, 3.0342407, -12.156329)
+shape = SubResource("BoxShape3D_4mrxx")
+
+[node name="CollisionShape3D17" type="CollisionShape3D" parent="MAP/NavigationRegion3D/StaticBody3D/Barrier" unique_id=2001678584]
+transform = Transform3D(-0.7965171, 0, 0.60461605, 0, 1, 0, -0.60461605, 0, -0.7965171, -23.76608, 3.0342407, -19.185314)
+shape = SubResource("BoxShape3D_4mrxx")
+
+[node name="CollisionShape3D18" type="CollisionShape3D" parent="MAP/NavigationRegion3D/StaticBody3D/Barrier" unique_id=682518028]
+transform = Transform3D(-0.60568804, 0, 0.79570216, 0, 1, 0, -0.79570216, 0, -0.60568804, -16.373627, 3.0342407, -26.054585)
+shape = SubResource("BoxShape3D_4mrxx")
+
+[node name="CollisionShape3D19" type="CollisionShape3D" parent="MAP/NavigationRegion3D/StaticBody3D/Barrier" unique_id=979146626]
+transform = Transform3D(-0.37935168, 0, 0.9252526, 0, 1, 0, -0.9252526, 0, -0.37935168, -8.683613, 3.0342407, -29.316277)
+shape = SubResource("BoxShape3D_4mrxx")
+
+[node name="CollisionShape3D20" type="CollisionShape3D" parent="MAP/NavigationRegion3D/StaticBody3D/Barrier" unique_id=1268876071]
+transform = Transform3D(-0.078114554, 0, 0.99694425, 0, 1, 0, -0.99694425, 0, -0.078114554, 1.229292, 3.0342407, -30.75822)
+shape = SubResource("BoxShape3D_4mrxx")
+
+[node name="CollisionShape3D21" type="CollisionShape3D" parent="MAP/NavigationRegion3D/StaticBody3D/Barrier" unique_id=1405110407]
+transform = Transform3D(0.2757986, 0, 0.9612155, 0, 1, 0, -0.9612155, 0, 0.2757986, 9.908834, 3.0342407, -28.92716)
+shape = SubResource("BoxShape3D_4mrxx")
+
+[node name="CollisionShape3D22" type="CollisionShape3D" parent="MAP/NavigationRegion3D/StaticBody3D/Barrier" unique_id=266676617]
+transform = Transform3D(0.62284255, 0, 0.7823473, 0, 1, 0, -0.7823473, 0, 0.62284255, 18.768635, 3.0342407, -24.075472)
+shape = SubResource("BoxShape3D_4mrxx")
+
+[node name="CollisionShape3D23" type="CollisionShape3D" parent="MAP/NavigationRegion3D/StaticBody3D/Barrier" unique_id=268796013]
+transform = Transform3D(0.79110754, 0, 0.61167705, 0, 1, 0, -0.61167705, 0, 0.79110754, 24.517267, 3.0342407, -18.395424)
+shape = SubResource("BoxShape3D_4mrxx")
+
+[node name="CollisionShape3D24" type="CollisionShape3D" parent="MAP/NavigationRegion3D/StaticBody3D/Barrier" unique_id=26967174]
+transform = Transform3D(0.9647915, 0, 0.263016, 0, 1, 0, -0.263016, 0, 0.9647915, 29.225477, 3.0342407, -9.46973)
+shape = SubResource("BoxShape3D_4mrxx")
+
+[node name="CollisionShape3D25" type="CollisionShape3D" parent="MAP/NavigationRegion3D/StaticBody3D/Barrier" unique_id=1002256918]
+transform = Transform3D(0.9994743, 0, 0.032422766, 0, 1, 0, -0.032422766, 0, 0.9994743, 30.373014, 3.0342407, -1.1957912)
+shape = SubResource("BoxShape3D_4mrxx")
 
 [node name="Spawner" type="Node3D" parent="MAP/NavigationRegion3D" unique_id=1270851399]
 script = ExtResource("6_i7141")

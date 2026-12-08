@@ -92,4 +92,4 @@ func take_damage(amount: float):
 		# game over signal
 
 func _on_weapon_holder_killed_enemy() -> void:
-	health = clamp(health + 3, 0, 11)
+	health = clamp(health + 2, 0, 11)
