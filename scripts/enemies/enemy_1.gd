@@ -22,6 +22,7 @@ func _ready() -> void:
 	player = get_node(player_path)
 
 func _physics_process(delta: float):
+	velocity += get_gravity() * delta
 	if player_in_range and not is_attacking:
 		attack(player)
 	if not is_attacking and not player_in_range:

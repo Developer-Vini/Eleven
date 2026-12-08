@@ -27,6 +27,7 @@ func _ready() -> void:
 	player = get_node(player_path)
 
 func _physics_process(delta: float):
+	velocity += get_gravity() * delta
 	if not is_shooting and not player_in_sight:
 		velocity = Vector3.ZERO
 		nav_agent.set_target_position(player.global_transform.origin)

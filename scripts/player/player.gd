@@ -50,7 +50,7 @@ func handle_jump() -> void:
 		jump_count -= 1
 
 func update_dash_cooldown(delta: float) -> void:
-	if dash_cooldown_timer > 0.0: dash_cooldown_timer -= delta
+	if dash_cooldown_timer > 0.0: dash_cooldown_timer -= (delta / 2)
 
 func try_start_dash() -> void:
 	if Input.is_action_just_pressed("dash") and not is_dashing: start_dash()
@@ -92,4 +92,4 @@ func take_damage(amount: float):
 		# game over signal
 
 func _on_weapon_holder_killed_enemy() -> void:
-	health = clamp(health + 2, 0, 11)
+	health = clamp(health + 1, 0, 11)

@@ -8,6 +8,10 @@
 
 config_version=5
 
+[addons]
+
+csg_blockout/material_preset=3
+
 [application]
 
 config/name="Eleven"
@@ -32,6 +36,10 @@ window/stretch/aspect="expand"
 [dotnet]
 
 project/assembly_name="Eleven"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/csg_blockout/plugin.cfg")
 
 [input]
 
