@@ -16,9 +16,13 @@ var player = null
 
 @onready var shooter_timer = $ShooterTimer
 
+@onready var raycast = $RayCast3D
+
 var is_shooting = false
 
-var player_in_sight = false
+var player_in_area = false
+
+var player_is_on_sight
 
 var bullet = load("res://scenes/enemies/bullet.tscn")
 var instance_bullet = null
@@ -27,9 +31,12 @@ func _ready() -> void:
 	player = get_node(player_path)
 
 func _physics_process(delta: float):
+	raycast.target_position = (player.global_position - global_position).normalized()
+	player_is_on_sight = _player_is_seen()
 	velocity += get_gravity() * delta
-	if not is_shooting and not player_in_sight:
-		velocity = Vector3.ZERO
+	if not is_shooting and not player_is_on_sight:
+		velocity.x = 0
+		velocity.y = 0
 		nav_agent.set_target_position(player.global_transform.origin)
 		var next_position = nav_agent.get_next_path_position()
 		velocity = (next_position - global_transform.origin).normalized() * speed
@@ -53,13 +60,20 @@ func attack(target):
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if body == player:
-		player_in_sight = true
+		player_in_area = true
 		shooter_timer.start()
 
 func _on_area_3d_body_exited(body: Node3D) -> void:
 	if body == player:
-		player_in_sight = false
+		player_in_area = false
 		shooter_timer.stop()
 
 func _on_shooter_timer_timeout() -> void:
 	attack(player)
+
+func _player_is_seen() -> bool:
+	if raycast.is_colliding():
+		var collider = raycast.get_collider()
+		return collider == player and player_in_area
+	else:
+		return false

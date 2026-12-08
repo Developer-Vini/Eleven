@@ -1,6 +1,7 @@
 extends Node3D
 
 @export var enemies: Array[PackedScene] = []
+@export var spawns: Array[Node3D] = []
 
 @onready var player = $"../../Player"
 
@@ -31,32 +32,13 @@ func spawn_enemy() -> void:
 	var random_enemy = randi_range(0, enemies.size() - 1)
 	var enemy_to_spawn = enemies[random_enemy]
 	var enemy_instance = enemy_to_spawn.instantiate()
-	var spawn_angle = randf_range(0, TAU)
-	var dir = Vector3(cos(spawn_angle), 0, sin(spawn_angle))
-	var spawn_distance = 30.0
-	var spawn_position = player.global_transform.origin + dir * spawn_distance
-
-	# limit radius of spawn
-	var arena_center = Vector3(0, 0, 0)
-	var arena_radius = 10.0 # the actual redius is 30 its just a nice gap between so it doesnt look weired
-
-	var flat_pos = Vector3(spawn_position.x, 0, spawn_position.z)
-	var rel = flat_pos - arena_center
-	var distance_from_center = rel.length()
-
-	if distance_from_center > arena_radius:
-		var direction_to_center = rel.normalized()
-		spawn_position.x = arena_center.x + direction_to_center.x * (arena_radius - 1.0)
-		spawn_position.z = arena_center.z + direction_to_center.z * (arena_radius - 1.0)
-		spawn_position.y = 2
-		if not is_spawn_pos_free(spawn_position, enemy_instance.get_node("CollisionShape3D").shape):
-			while not is_spawn_pos_free(spawn_position, enemy_instance.get_node("CollisionShape3D").shape):
-				spawn_position.y += 1
+	var random_spawn = randi_range(0, spawns.size() - 1)
+	var pos_to_spawn = spawns[random_spawn].position
 	
 	enemy_instance.player_path = player_path
 	
 	get_parent().add_child(enemy_instance)
-	enemy_instance.global_transform.origin = spawn_position
+	enemy_instance.global_transform.origin = pos_to_spawn
 	
 func is_spawn_pos_free(pos: Vector3, shape: Shape3D) -> bool:
 	var q := PhysicsShapeQueryParameters3D.new()

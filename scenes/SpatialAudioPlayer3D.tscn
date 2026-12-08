@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://cd3rk0ec1iym1"]
+
+[ext_resource type="Script" uid="uid://dkkqn72enr0ob" path="res://scripts/SpatialAudioPlayer3D.gd" id="1_lhway"]
+[ext_resource type="AudioStream" uid="uid://xyd50vl4dbrf" path="res://sfx/Boom2.wav" id="1_suctc"]
+
+[node name="SpatialAudioPlayer3d" type="AudioStreamPlayer3D" unique_id=508096537]
+stream = ExtResource("1_suctc")
+area_mask = 1
+script = ExtResource("1_lhway")
+metadata/_custom_type_script = "uid://dkkqn72enr0ob"
+
+[node name="RaycastDown" type="RayCast3D" parent="." unique_id=1153438072]
+target_position = Vector3(0, -100, 0)
+
+[node name="RaycastLeft" type="RayCast3D" parent="." unique_id=935660256]
+target_position = Vector3(100, 0, 0)
+
+[node name="RaycastRight" type="RayCast3D" parent="." unique_id=1038398564]
+target_position = Vector3(-100, 0, 0)
+
+[node name="RaycastForward" type="RayCast3D" parent="." unique_id=906945688]
+target_position = Vector3(0, 0, 100)
+
+[node name="RaycastForwardLeft" type="RayCast3D" parent="." unique_id=1076469972]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 0, 0)
+target_position = Vector3(0, 0, 100)
+
+[node name="RaycastForwardRight" type="RayCast3D" parent="." unique_id=1113587181]
+transform = Transform3D(0.7071067, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, 0.7071067, 0, 0, 0)
+target_position = Vector3(0, 0, 100)
+
+[node name="RaycastBackwardRight" type="RayCast3D" parent="." unique_id=827170456]
+transform = Transform3D(0.7071067, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, 0.7071067, 0, 0, 0)
+target_position = Vector3(0, 0, -100)
+
+[node name="RaycastBackwardLeft" type="RayCast3D" parent="." unique_id=1155902342]
+transform = Transform3D(0.7071067, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, 0.7071067, 0, 0, 0)
+target_position = Vector3(0, 0, -100)
+
+[node name="RaycastBackward" type="RayCast3D" parent="." unique_id=1768568002]
+transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0, 0, 0)
+target_position = Vector3(0, 0, -100)
+
+[node name="RaycastUp" type="RayCast3D" parent="." unique_id=539907094]
+transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0, 0, 0)
+target_position = Vector3(0, 100, 0)

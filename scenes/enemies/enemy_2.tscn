@@ -2,13 +2,14 @@
 
 [ext_resource type="Script" uid="uid://p4huhk2nt0b" path="res://scripts/enemies/enemy_2.gd" id="1_oj22f"]
 [ext_resource type="Texture2D" uid="uid://uxa0je2vfaw0" path="res://icon.svg" id="2_ngklj"]
+[ext_resource type="PackedScene" uid="uid://cd3rk0ec1iym1" path="res://scenes/SpatialAudioPlayer3D.tscn" id="3_4m1wf"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
 radius = 0.4
 height = 1.7
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_g4v7s"]
-radius = 24.022036
+radius = 7.4173
 
 [sub_resource type="Animation" id="Animation_a1412"]
 length = 0.001
@@ -81,6 +82,16 @@ shape = SubResource("SphereShape3D_g4v7s")
 libraries/ = SubResource("AnimationLibrary_dq62l")
 
 [node name="ShooterTimer" type="Timer" parent="." unique_id=1087206201]
+
+[node name="SpatialAudioPlayer3d" parent="." unique_id=508096537 instance=ExtResource("3_4m1wf")]
+unit_size = 100.0
+autoplay = true
+max_distance = 4096.0
+max_raycast_distance = 300.0
+
+[node name="RayCast3D" type="RayCast3D" parent="." unique_id=1398816765]
+target_position = Vector3(0, -20, 0)
+collision_mask = 15
 
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
 [connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]

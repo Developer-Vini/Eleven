@@ -14,6 +14,7 @@ var player = null
 
 @onready var anim = $AnimationPlayer
 
+
 var is_attacking = false
 
 var player_in_range = false

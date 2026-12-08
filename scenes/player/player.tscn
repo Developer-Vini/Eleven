@@ -306,4 +306,7 @@ position = Vector2(320, 180)
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("7_0owmy")
 
+[node name="AudioListener3D" type="AudioListener3D" parent="." unique_id=1876847305]
+doppler_tracking = 2
+
 [connection signal="killed_enemy" from="CameraHolder/Camera3D/WeaponHolder" to="." method="_on_weapon_holder_killed_enemy"]
