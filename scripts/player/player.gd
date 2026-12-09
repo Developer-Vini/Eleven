@@ -35,14 +35,11 @@ var is_sliding: bool = false
 signal player_hit
 
 func _physics_process(delta: float) -> void:
-<<<<<<< Updated upstream
 	health -= (delta /2)
-=======
-	if $AudioStreamPlayer2D.get_playback_position() >3.75:
-		$AudioStreamPlayer2D.play($AudioStreamPlayer2D.get_playback_position()-3.75)
+	if $AudioStreamPlayer2D.get_playback_position() >3.8:
+		$AudioStreamPlayer2D.play($AudioStreamPlayer2D.get_playback_position()-3.8)
 		
 	health -= delta
->>>>>>> Stashed changes
 	update_airborne_state(delta)
 	handle_jump()
 	update_dash_cooldown(delta)
