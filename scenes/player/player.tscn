@@ -9,6 +9,7 @@
 [ext_resource type="AudioStream" uid="uid://xyd50vl4dbrf" path="res://sfx/Boom2.wav" id="6_5gtgg"]
 [ext_resource type="Texture2D" uid="uid://c01yywjnsr0dk" path="res://sprites/PNG/Light/texture_04.png" id="6_75vfm"]
 [ext_resource type="Texture2D" uid="uid://c0oo0csb7kfjl" path="res://sprites/crosshair.png" id="9_5gtgg"]
+[ext_resource type="AudioStream" uid="uid://k35uv1aknlt5" path="res://2026-12-07T22_13_01.039Z.mp3" id="10_h17s1"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
 radius = 0.35
@@ -314,4 +315,18 @@ position = Vector2(320, 180)
 scale = Vector2(0.15625009, 0.15624985)
 texture = ExtResource("9_5gtgg")
 
+<<<<<<< Updated upstream
 [connection signal="killed_enemy" from="SpringArm3D/CameraHolder/Camera3D/WeaponHolder" to="." method="_on_weapon_holder_killed_enemy"]
+=======
+[node name="AudioListener3D" type="AudioListener3D" parent="." unique_id=1876847305]
+doppler_tracking = 2
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1900066870]
+stream = ExtResource("10_h17s1")
+autoplay = true
+attenuation = 0.032352023
+bus = &"Music"
+playback_type = 1
+
+[connection signal="killed_enemy" from="CameraHolder/Camera3D/WeaponHolder" to="." method="_on_weapon_holder_killed_enemy"]
+>>>>>>> Stashed changes
