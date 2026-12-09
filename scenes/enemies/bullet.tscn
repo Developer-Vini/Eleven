@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://svcf2pk21quw"]
 
-[ext_resource type="Texture2D" uid="uid://cp1wqmubqvd7e" path="res://sprites/PNG/Red/texture_03.png" id="1_hl25f"]
+[ext_resource type="Texture2D" uid="uid://cp1wqmubqvd7e" path="res://sprites/Map Textures/Red/texture_03.png" id="1_hl25f"]
 [ext_resource type="Script" uid="uid://cs3a8jjdvw48v" path="res://scripts/enemies/bullet.gd" id="1_p5aa7"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_yf5fn"]

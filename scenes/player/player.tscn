@@ -6,9 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://bm75mo4dcm2ck" path="res://scenes/player/bullet_trail.tscn" id="4_h17s1"]
 [ext_resource type="Texture2D" uid="uid://ca0q1yo4xr0i1" path="res://sprites/player/weapon-Sheet.png" id="4_lvxji"]
 [ext_resource type="Shader" uid="uid://rjm0q4qj0h70" path="res://scenes/player/crt.gdshader" id="5_p47bc"]
-[ext_resource type="Texture2D" uid="uid://cw57uj0wgy1bq" path="res://sprites/PNG/Green/texture_01.png" id="5_qek5x"]
+[ext_resource type="Texture2D" uid="uid://cw57uj0wgy1bq" path="res://sprites/Map Textures/Green/texture_01.png" id="5_qek5x"]
 [ext_resource type="AudioStream" uid="uid://xyd50vl4dbrf" path="res://sfx/Boom2.wav" id="6_5gtgg"]
-[ext_resource type="Texture2D" uid="uid://c01yywjnsr0dk" path="res://sprites/PNG/Light/texture_04.png" id="6_75vfm"]
 [ext_resource type="Texture2D" uid="uid://c0oo0csb7kfjl" path="res://sprites/crosshair.png" id="9_5gtgg"]
 [ext_resource type="AudioStream" uid="uid://k35uv1aknlt5" path="res://2026-12-07T22_13_01.039Z.mp3" id="11_je7p5"]
 
@@ -302,26 +301,9 @@ text = "music level:"
 material = SubResource("ShaderMaterial_lvxji")
 mesh = SubResource("PlaneMesh_yf5fn")
 
-[node name="Crosshair" type="TextureRect" parent="CanvasLayer" unique_id=1722005427]
-visible = false
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -5.0
-offset_top = -5.0
-offset_right = 5.0
-offset_bottom = 5.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("6_75vfm")
-expand_mode = 1
-
 [node name="Sprite2D" type="Sprite2D" parent="CanvasLayer" unique_id=1459638227]
 texture_filter = 1
 position = Vector2(320, 180)
-scale = Vector2(0.15625009, 0.15624985)
 texture = ExtResource("9_5gtgg")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1739541886]

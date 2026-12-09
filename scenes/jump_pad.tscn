@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cqujf2jbtyl7o"]
 
-[ext_resource type="Texture2D" uid="uid://cw57uj0wgy1bq" path="res://sprites/PNG/Green/texture_01.png" id="1_7e8al"]
+[ext_resource type="Texture2D" uid="uid://cw57uj0wgy1bq" path="res://sprites/Map Textures/Green/texture_01.png" id="1_7e8al"]
 [ext_resource type="Script" uid="uid://cn8vbqwmqm8qc" path="res://scripts/jump_pad.gd" id="1_kabc6"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]

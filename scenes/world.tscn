@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cg0fyaygr0yy1" path="res://scripts/world.gd" id="1_71j4m"]
 [ext_resource type="PackedScene" uid="uid://ew5bxhf5atni" path="res://scenes/player/player.tscn" id="1_nnsk1"]
-[ext_resource type="Texture2D" uid="uid://72kafe73dluq" path="res://sprites/PNG/Dark/texture_07.png" id="2_w7kh3"]
+[ext_resource type="Texture2D" uid="uid://72kafe73dluq" path="res://sprites/Map Textures/Dark/texture_07.png" id="2_w7kh3"]
 [ext_resource type="PackedScene" uid="uid://cfdas211me32a" path="res://scenes/enemies/enemy_1.tscn" id="3_4wyf3"]
 [ext_resource type="PackedScene" uid="uid://cqujf2jbtyl7o" path="res://scenes/jump_pad.tscn" id="4_e3hyu"]
 [ext_resource type="Shader" uid="uid://blu7c046ip4vs" path="res://shaders/vignette.gdshader" id="4_k0juu"]
@@ -10,7 +10,7 @@
 [ext_resource type="Script" uid="uid://b7bh007tood5f" path="res://scripts/enemies/spawner.gd" id="6_i7141"]
 [ext_resource type="Script" uid="uid://br6mjmqupuxpr" path="res://Global.gd" id="8_4mrxx"]
 [ext_resource type="PackedScene" uid="uid://8v07gqqyrjil" path="res://scenes/enemies/enemy_3.tscn" id="8_q5onr"]
-[ext_resource type="Texture2D" uid="uid://4tq8nvacm0u3" path="res://sprites/PNG/Dark/texture_05.png" id="8_w7kh3"]
+[ext_resource type="Texture2D" uid="uid://4tq8nvacm0u3" path="res://sprites/Map Textures/Dark/texture_05.png" id="8_w7kh3"]
 [ext_resource type="Script" uid="uid://b15drdvx3xqyh" path="res://addons/csg_blockout/scripts/csg_stairs_3d.gd" id="9_q5onr"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_w7kh3"]
