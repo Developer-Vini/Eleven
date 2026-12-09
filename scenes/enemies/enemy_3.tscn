@@ -5,8 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://cd3rk0ec1iym1" path="res://scenes/SpatialAudioPlayer3D.tscn" id="3_4i8vg"]
 [ext_resource type="AudioStream" uid="uid://og7dsdsfcwt8" path="res://sfx/enemySpawn.wav" id="4_28rdh"]
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_g4v7s"]
-radius = 1.0
+[sub_resource type="SphereShape3D" id="SphereShape3D_28rdh"]
+radius = 2.0
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_bf8l3"]
 radius = 1.7127963
@@ -87,10 +87,12 @@ speed = 6.0
 health = 20
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=925434814]
-shape = SubResource("SphereShape3D_g4v7s")
+shape = SubResource("SphereShape3D_28rdh")
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=19856406]
+pixel_size = 0.02
 billboard = 1
+texture_filter = 0
 texture = ExtResource("2_ofsh2")
 hframes = 5
 vframes = 2
