@@ -56,6 +56,8 @@ var mouse_input : Vector2
 
 var mouse_delta := Vector2.ZERO
 
+var pitch: float = 0.0
+
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	camera_base_position = position
@@ -69,10 +71,13 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
 	player.rotate_y(-mouse_delta.x * mouse_sensitivity)
-	head.rotate_x(-mouse_delta.y * mouse_sensitivity)
-	head.rotation.x = clampf(head.rotation.x, deg_to_rad(-89.0), deg_to_rad(89.0))
+	
+	pitch -= mouse_delta.y * mouse_sensitivity
+	pitch = clampf(pitch, deg_to_rad(-90.0), deg_to_rad(90.0))
+	head.rotation = Vector3(pitch, 0.0, 0.0)
+	
 	mouse_delta = Vector2.ZERO
-	player.move_and_slide()   
+	player.move_and_slide()
 
 func _process(delta: float) -> void:
 	var input_dir = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
@@ -119,7 +124,6 @@ func update_fov(delta: float) -> void:
 		target_pos = camera_base_position.y
 	fov = lerpf(fov, target_fov, 1.0 - exp(-transition_speed * delta))
 	position.y = lerpf(position.y, target_pos, 4 * delta)
-	print(position.y)
 	#global_position.y = lerpf(global_position.y, 0, 6.0 * delta)
 
 func update_roll(delta: float) -> void:

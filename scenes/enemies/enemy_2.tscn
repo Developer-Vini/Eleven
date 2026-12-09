@@ -9,7 +9,7 @@ radius = 0.4
 height = 1.7
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_g4v7s"]
-radius = 11.417877
+radius = 17.89494
 
 [sub_resource type="Animation" id="Animation_a1412"]
 length = 0.001
@@ -29,7 +29,7 @@ tracks/0/imported = false
 tracks/0/enabled = true
 tracks/0/path = NodePath("Sprite3D")
 tracks/0/interp = 2
-tracks/0/loop_wrap = true
+tracks/0/loop_wrap = false
 tracks/0/keys = PackedFloat32Array(0.033333335, 1, 1, 1, 1, 0.13333336, 1, 0.825, 3.64, 1, 0.23333335, 1, 1.32, 0.64, 1, 0.36666667, 1, 1, 1, 1)
 
 [sub_resource type="Animation" id="Animation_dq62l"]
@@ -60,6 +60,7 @@ collision_mask = 15
 script = ExtResource("1_oj22f")
 speed = 6.0
 health = 30
+step_out_delay = 0.5
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=925434814]
 shape = SubResource("CapsuleShape3D_g4v7s")
@@ -90,8 +91,9 @@ max_distance = 4096.0
 max_raycast_distance = 300.0
 
 [node name="RayCast3D" type="RayCast3D" parent="." unique_id=1398816765]
-target_position = Vector3(0, -20, 0)
-collision_mask = 15
+target_position = Vector3(0, 0, -100)
+collision_mask = 3
+collide_with_areas = true
 
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
 [connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]

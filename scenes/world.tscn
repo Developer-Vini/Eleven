@@ -75,8 +75,10 @@ environment = SubResource("Environment_g4v7s")
 
 [node name="Player" parent="MAP" unique_id=69309832 instance=ExtResource("1_nnsk1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 20, 0)
-floor_max_angle = 1.0471976
 floor_snap_length = 0.5
+dash_speed = 10.0
+slide_deceleration = 12.0
+slope_speed_multiplier = 2.0
 health = 10.0
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="MAP" unique_id=1579168804]

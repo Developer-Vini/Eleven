@@ -3,13 +3,13 @@
 [ext_resource type="Script" uid="uid://03t0f7uysvy5" path="res://scripts/player/player.gd" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://c8ic2xelqunc6" path="res://scripts/player/camera_effects.gd" id="2_g2els"]
 [ext_resource type="Script" uid="uid://bkivmtv1w4bnk" path="res://scripts/player/weapon.gd" id="3_qhqgy"]
+[ext_resource type="PackedScene" uid="uid://bm75mo4dcm2ck" path="res://scenes/player/bullet_trail.tscn" id="4_h17s1"]
 [ext_resource type="Texture2D" uid="uid://ca0q1yo4xr0i1" path="res://sprites/player/weapon-Sheet.png" id="4_lvxji"]
 [ext_resource type="Shader" uid="uid://rjm0q4qj0h70" path="res://scenes/player/crt.gdshader" id="5_p47bc"]
 [ext_resource type="Texture2D" uid="uid://cw57uj0wgy1bq" path="res://sprites/PNG/Green/texture_01.png" id="5_qek5x"]
 [ext_resource type="AudioStream" uid="uid://xyd50vl4dbrf" path="res://sfx/Boom2.wav" id="6_5gtgg"]
 [ext_resource type="Texture2D" uid="uid://c01yywjnsr0dk" path="res://sprites/PNG/Light/texture_04.png" id="6_75vfm"]
 [ext_resource type="Texture2D" uid="uid://c0oo0csb7kfjl" path="res://sprites/crosshair.png" id="9_5gtgg"]
-[ext_resource type="AudioStream" uid="uid://k35uv1aknlt5" path="res://2026-12-07T22_13_01.039Z.mp3" id="10_h17s1"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
 radius = 0.35
@@ -202,18 +202,22 @@ camera_slide_pos = -6.0
 speed_bob_amplitude = 0.15
 speed_bob_frequency = 10.0
 camera_tilt_amount = 0.08
+trauma_reduction_rate = 0.3
 noise = SubResource("FastNoiseLite_lvxji")
 noise_speed = 20.0
-max_x = 12.69
-max_y = 14.335
-max_z = 13.555
+max_x = 29.0
+max_y = 30.0
+max_z = 15.0
 weapon_holder = NodePath("WeaponHolder")
 weapon_sway_amount = 0.02
 weapon_rotation_amount = 0.1
 
-[node name="WeaponHolder" type="Node3D" parent="SpringArm3D/CameraHolder/Camera3D" unique_id=325989281]
+[node name="WeaponHolder" type="Node3D" parent="SpringArm3D/CameraHolder/Camera3D" unique_id=325989281 node_paths=PackedStringArray("gun_muzzle")]
 script = ExtResource("3_qhqgy")
 damage = 7
+spread = 15
+gun_muzzle = NodePath("Muzzle")
+bullet_trail_prefab = ExtResource("4_h17s1")
 
 [node name="Weapon" type="Sprite3D" parent="SpringArm3D/CameraHolder/Camera3D/WeaponHolder" unique_id=421523457]
 transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 1, 1.6, -1.8, -1.5)
@@ -234,6 +238,10 @@ stream = ExtResource("6_5gtgg")
 
 [node name="GunAnimationPlayer" type="AnimationPlayer" parent="SpringArm3D/CameraHolder/Camera3D/WeaponHolder" unique_id=1446844211]
 libraries/ = SubResource("AnimationLibrary_tuyoq")
+
+[node name="Muzzle" type="Marker3D" parent="SpringArm3D/CameraHolder/Camera3D/WeaponHolder" unique_id=143939007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0315318, -0.1966294, -1.541702)
+gizmo_extents = 1.04
 
 [node name="RayContainer" type="Node3D" parent="SpringArm3D/CameraHolder" unique_id=1907000483]
 
@@ -315,18 +323,4 @@ position = Vector2(320, 180)
 scale = Vector2(0.15625009, 0.15624985)
 texture = ExtResource("9_5gtgg")
 
-<<<<<<< Updated upstream
 [connection signal="killed_enemy" from="SpringArm3D/CameraHolder/Camera3D/WeaponHolder" to="." method="_on_weapon_holder_killed_enemy"]
-=======
-[node name="AudioListener3D" type="AudioListener3D" parent="." unique_id=1876847305]
-doppler_tracking = 2
-
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1900066870]
-stream = ExtResource("10_h17s1")
-autoplay = true
-attenuation = 0.032352023
-bus = &"Music"
-playback_type = 1
-
-[connection signal="killed_enemy" from="CameraHolder/Camera3D/WeaponHolder" to="." method="_on_weapon_holder_killed_enemy"]
->>>>>>> Stashed changes

@@ -28,7 +28,7 @@ func _physics_process(delta: float):
 		attack(player)
 	if not is_attacking and not player_in_range:
 		velocity = Vector3.ZERO
-		nav_agent.set_target_position(player.global_transform.origin)
+		nav_agent.set_target_position(player.global_position + (player.velocity * 0.5))
 		var next_position = nav_agent.get_next_path_position()
 		velocity = (next_position - global_transform.origin).normalized() * speed
 		move_and_slide()

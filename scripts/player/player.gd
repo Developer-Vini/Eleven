@@ -35,14 +35,12 @@ var is_sliding: bool = false
 signal player_hit
 
 func _physics_process(delta: float) -> void:
-<<<<<<< Updated upstream
 	health -= (delta /2)
-=======
-	if $AudioStreamPlayer2D.get_playback_position() >3.75:
-		$AudioStreamPlayer2D.play($AudioStreamPlayer2D.get_playback_position()-3.75)
+#	if $AudioStreamPlayer2D.get_playback_position() >3.75:
+#		$AudioStreamPlayer2D.play($AudioStreamPlayer2D.get_playback_position()-3.75)
+# não tem adioStreamPlayer2D na cena fix pls
 		
 	health -= delta
->>>>>>> Stashed changes
 	update_airborne_state(delta)
 	handle_jump()
 	update_dash_cooldown(delta)
@@ -79,8 +77,8 @@ func try_start_slide() -> void:
 func process_dash(delta: float) -> bool:
 	if not is_dashing: return false
 	dash_timer -= delta
-	velocity.x = dash_direction.x * dash_speed
-	velocity.z = dash_direction.z * dash_speed
+	velocity.x =+ dash_direction.x * dash_speed
+	velocity.z =+ dash_direction.z * dash_speed
 	if dash_timer <= 0.0: is_dashing = false
 	move_and_slide()
 	return true

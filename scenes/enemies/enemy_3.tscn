@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://8v07gqqyrjil"]
 
 [ext_resource type="Script" uid="uid://p3g3sx2yee35" path="res://scripts/enemies/enemy_3.gd" id="1_ofsh2"]
-[ext_resource type="Texture2D" uid="uid://uxa0je2vfaw0" path="res://icon.svg" id="2_28rdh"]
+[ext_resource type="Texture2D" uid="uid://c0g4ymriafs74" path="res://sprites/enemies/flying-Sheet.png" id="2_ofsh2"]
 [ext_resource type="PackedScene" uid="uid://cd3rk0ec1iym1" path="res://scenes/SpatialAudioPlayer3D.tscn" id="3_4i8vg"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_g4v7s"]
@@ -58,14 +58,16 @@ collision_layer = 4
 collision_mask = 15
 script = ExtResource("1_ofsh2")
 speed = 6.0
+health = 20
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=925434814]
 shape = SubResource("SphereShape3D_g4v7s")
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=19856406]
-modulate = Color(1, 0.13333333, 0, 1)
 billboard = 1
-texture = ExtResource("2_28rdh")
+texture = ExtResource("2_ofsh2")
+hframes = 5
+vframes = 2
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1373435236]
 collision_layer = 4

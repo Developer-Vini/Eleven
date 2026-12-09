@@ -7,6 +7,9 @@ var player = null
 @export var health = 10
 
 @export var player_path: NodePath
+@export var step_out_delay: float = 0.25
+
+var sight_timer: float = 0.0
 
 @onready var sight_range = $Area3D/SightRange
 
@@ -31,19 +34,30 @@ func _ready() -> void:
 	player = get_node(player_path)
 
 func _physics_process(delta: float):
-	raycast.target_position = (player.global_position - global_position).normalized()
-	player_is_on_sight = _player_is_seen()
-	velocity += get_gravity() * delta
-	if not is_shooting and not player_is_on_sight:
-		velocity.x = 0
-		velocity.y = 0
+	if _player_is_seen():
+		sight_timer += delta
+	else:
+		sight_timer = 0.0
+
+	raycast.target_position = (player.global_position - global_position)
+	if sight_timer < step_out_delay:
 		nav_agent.set_target_position(player.global_transform.origin)
 		var next_position = nav_agent.get_next_path_position()
-		velocity = (next_position - global_transform.origin).normalized() * speed
-		move_and_slide()
+		var dir = (next_position - global_transform.origin).normalized()
+		velocity.x = dir.x * speed
+		velocity.z = dir.z * speed
+	else:
+		velocity.x = 0
+		velocity.z = 0
+
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+	
+	move_and_slide()
 
 func take_damage(amount: int) -> void:
 	health -= amount
+	#hit effect
 	if health <= 0:
 		queue_free()
 
@@ -59,9 +73,9 @@ func attack(target):
 
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
-	if body == player:
+	if body == player and velocity.length() > 0:
 		player_in_area = true
-		shooter_timer.start()
+		shooter_timer.start(1)
 
 func _on_area_3d_body_exited(body: Node3D) -> void:
 	if body == player:
@@ -74,6 +88,11 @@ func _on_shooter_timer_timeout() -> void:
 func _player_is_seen() -> bool:
 	if raycast.is_colliding():
 		var collider = raycast.get_collider()
-		return collider == player and player_in_area
+		print(collider == player)
+		if collider == player and player_in_area:
+			return true
+		else:
+			return false
 	else:
+		print("nothing")
 		return false

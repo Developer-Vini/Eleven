@@ -21,7 +21,7 @@ func _process(delta: float) -> void:
 	pass
 
 func calc_timer() -> float:
-	var ratio = 1.0 - (player.health / 11)  # 0 = full health, 1 = low health
+	var ratio = clampf(player.health / 11.0, 0.0, 1.0)  # 0 = low health, 1 = full health
 	return base_interval + ratio * max_extra
 
 func _on_spawn_cooldown_timeout() -> void:
