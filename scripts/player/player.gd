@@ -36,7 +36,6 @@ signal player_hit
 
 func _physics_process(delta: float) -> void:
 	health -= (delta /2)
-	health -= delta
 	update_airborne_state(delta)
 	handle_jump()
 	update_dash_cooldown(delta)
