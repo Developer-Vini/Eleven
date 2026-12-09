@@ -105,18 +105,22 @@ func on_landed(impact_multiplier: float) -> void:
 func update_fov(delta: float) -> void:
 	var target_fov := normal_fov
 	var transition_speed := fov_transition_speed
+	var target_pos := camera_base_position.y
 	if player.is_dashing:
 		on_dash_started(1, 1)
 		target_fov = dash_fov
 		transition_speed = dash_fov_transition_speed
-	if player.is_sliding:
-			global_position.y = lerpf(global_position.y, camera_slide_pos, 6.0 * delta)
+	elif player.is_sliding:
+			target_pos = camera_slide_pos
 			rotation.z = lerp_angle(rotation.z, deg_to_rad(Input.get_vector("move_left", "move_right", "move_forward", "move_backward").x * 5.0), 5.0 * delta)
 			target_fov = clamp(105.0 * (player.velocity.length() / 3.0), normal_fov, slide_fov)
-			fov = lerpf(fov, target_fov, 8.0 * delta)
 	else:
 		target_fov = normal_fov
+		target_pos = camera_base_position.y
 	fov = lerpf(fov, target_fov, 1.0 - exp(-transition_speed * delta))
+	position.y = lerpf(position.y, target_pos, 4 * delta)
+	print(position.y)
+	#global_position.y = lerpf(global_position.y, 0, 6.0 * delta)
 
 func update_roll(delta: float) -> void:
 	var target_roll := -dash_lateral * dash_camera_roll if player.is_dashing else 0.0

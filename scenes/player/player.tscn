@@ -14,7 +14,8 @@
 radius = 0.35
 height = 1.7
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_5gtgg"]
+[sub_resource type="SphereShape3D" id="SphereShape3D_fm80t"]
+margin = 0.1
 radius = 0.35
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_lvxji"]
@@ -167,7 +168,9 @@ center_offset = Vector3(320, 180, 0)
 orientation = 2
 
 [node name="Player" type="CharacterBody3D" unique_id=69309832 node_paths=PackedStringArray("label")]
-collision_mask = 7
+collision_layer = 2
+collision_mask = 13
+floor_max_angle = 1.0471976
 script = ExtResource("1_3vyb7")
 walk_speed = 8.0
 ground_acceleration = 35.0
@@ -175,23 +178,26 @@ air_acceleration = 15.0
 jump_velocity = 7.0
 dash_duration = 0.13
 dash_cooldown = 0.2
+slide_speed = 15.0
 label = NodePath("Control/Label")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1999153151]
 shape = SubResource("CapsuleShape3D_g4v7s")
 
-[node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=1968162904]
-shape = SubResource("SphereShape3D_5gtgg")
+[node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=1614082858]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("SphereShape3D_fm80t")
 
 [node name="CameraHolder" type="Node3D" parent="SpringArm3D" unique_id=1811978490]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
 [node name="Camera3D" type="Camera3D" parent="SpringArm3D/CameraHolder" unique_id=1069137835 node_paths=PackedStringArray("weapon_holder")]
 fov = 90.0
+near = 0.001
 script = ExtResource("2_g2els")
 dash_fov = 110.0
 dash_camera_kick = 1.0
-camera_slide_pos = -1.0
+slide_fov = 95.0
+camera_slide_pos = -6.0
 speed_bob_amplitude = 0.15
 speed_bob_frequency = 10.0
 camera_tilt_amount = 0.08
@@ -233,44 +239,38 @@ libraries/ = SubResource("AnimationLibrary_tuyoq")
 [node name="Aim" type="RayCast3D" parent="SpringArm3D/CameraHolder/RayContainer" unique_id=1072600913]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
 target_position = Vector3(0, 0, -1000000)
-collision_mask = 2
+collision_mask = 13
 hit_from_inside = true
-collide_with_areas = true
 
 [node name="Aim2" type="RayCast3D" parent="SpringArm3D/CameraHolder/RayContainer" unique_id=1568399604]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
 target_position = Vector3(0, 0, -1000000)
-collision_mask = 2
+collision_mask = 13
 hit_from_inside = true
-collide_with_areas = true
 
 [node name="Aim3" type="RayCast3D" parent="SpringArm3D/CameraHolder/RayContainer" unique_id=2028877143]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
 target_position = Vector3(0, 0, -1000000)
-collision_mask = 2
+collision_mask = 13
 hit_from_inside = true
-collide_with_areas = true
 
 [node name="Aim4" type="RayCast3D" parent="SpringArm3D/CameraHolder/RayContainer" unique_id=521501841]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
 target_position = Vector3(0, 0, -1000000)
-collision_mask = 2
+collision_mask = 13
 hit_from_inside = true
-collide_with_areas = true
 
 [node name="Aim5" type="RayCast3D" parent="SpringArm3D/CameraHolder/RayContainer" unique_id=1984235142]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
 target_position = Vector3(0, 0, -1000000)
-collision_mask = 2
+collision_mask = 13
 hit_from_inside = true
-collide_with_areas = true
 
 [node name="Aim6" type="RayCast3D" parent="SpringArm3D/CameraHolder/RayContainer" unique_id=1368945118]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
 target_position = Vector3(0, 0, -1000000)
-collision_mask = 2
+collision_mask = 13
 hit_from_inside = true
-collide_with_areas = true
 
 [node name="Control" type="Control" parent="." unique_id=1625530735]
 layout_mode = 3
