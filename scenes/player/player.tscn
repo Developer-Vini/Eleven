@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://cw57uj0wgy1bq" path="res://sprites/PNG/Green/texture_01.png" id="5_qek5x"]
 [ext_resource type="AudioStream" uid="uid://xyd50vl4dbrf" path="res://sfx/Boom2.wav" id="6_5gtgg"]
 [ext_resource type="Texture2D" uid="uid://c01yywjnsr0dk" path="res://sprites/PNG/Light/texture_04.png" id="6_75vfm"]
-[ext_resource type="Texture2D" uid="uid://uxa0je2vfaw0" path="res://icon.svg" id="7_0owmy"]
+[ext_resource type="Texture2D" uid="uid://c0oo0csb7kfjl" path="res://sprites/crosshair.png" id="9_5gtgg"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
 radius = 0.35
@@ -287,6 +287,7 @@ material = SubResource("ShaderMaterial_lvxji")
 mesh = SubResource("PlaneMesh_yf5fn")
 
 [node name="Crosshair" type="TextureRect" parent="CanvasLayer" unique_id=1722005427]
+visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -302,9 +303,10 @@ texture = ExtResource("6_75vfm")
 expand_mode = 1
 
 [node name="Sprite2D" type="Sprite2D" parent="CanvasLayer" unique_id=1459638227]
+texture_filter = 1
 position = Vector2(320, 180)
-scale = Vector2(0.1, 0.1)
-texture = ExtResource("7_0owmy")
+scale = Vector2(0.15625009, 0.15624985)
+texture = ExtResource("9_5gtgg")
 
 [node name="AudioListener3D" type="AudioListener3D" parent="." unique_id=1876847305]
 doppler_tracking = 2
