@@ -23,6 +23,7 @@ config/icon="res://icon.svg"
 
 TransitionManager="*uid://kqbn20lmwmn"
 Global="*uid://br6mjmqupuxpr"
+Settings="*uid://c7wkdobnu5a2q"
 
 [display]
 

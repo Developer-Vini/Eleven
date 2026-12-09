@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://ckv5smpuky3gd" path="res://scripts/setting_menu.gd" id="1_vproo"]
 [ext_resource type="FontFile" uid="uid://i2peojl1hxbk" path="res://fonts/augiepixel.ttf" id="2_pgfik"]
 
-[node name="SettingMenu" type="Control" unique_id=612077776]
+[node name="SettingsMenu" type="Control" unique_id=612077776]
 texture_filter = 1
 layout_mode = 3
 anchors_preset = 15
@@ -34,36 +34,40 @@ offset_left = 60.0
 offset_top = 70.0
 offset_right = 100.0
 offset_bottom = 110.0
-theme_override_constants/separation = 14
+theme_override_constants/separation = 18
 
 [node name="VolumeLabel" type="Label" parent="Options" unique_id=1023187018]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0.28786394, 0.009992966, 0.2577783, 1)
-theme_override_constants/outline_size = 6
+theme_override_constants/outline_size = 10
 theme_override_fonts/font = ExtResource("2_pgfik")
+theme_override_font_sizes/font_size = 45
 text = "Volume"
 
 [node name="SensLabel" type="Label" parent="Options" unique_id=758641915]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0.28786394, 0.009992966, 0.2577783, 1)
-theme_override_constants/outline_size = 6
+theme_override_constants/outline_size = 10
 theme_override_fonts/font = ExtResource("2_pgfik")
+theme_override_font_sizes/font_size = 45
 text = "Sensintivity"
 
 [node name="FullscreenLabel" type="Label" parent="Options" unique_id=1182741815]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0.28786394, 0.009992966, 0.2577783, 1)
-theme_override_constants/outline_size = 6
+theme_override_constants/outline_size = 10
 theme_override_fonts/font = ExtResource("2_pgfik")
+theme_override_font_sizes/font_size = 45
 text = "fullscreen"
 
 [node name="BackLabel" type="Label" parent="Options" unique_id=2122678059]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0.28786394, 0.009992966, 0.2577783, 1)
-theme_override_constants/outline_size = 6
+theme_override_constants/outline_size = 10
 theme_override_fonts/font = ExtResource("2_pgfik")
+theme_override_font_sizes/font_size = 45
 text = "back"
