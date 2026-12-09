@@ -5,6 +5,7 @@
 [ext_resource type="FontFile" uid="uid://i2peojl1hxbk" path="res://fonts/augiepixel.ttf" id="2_pgfik"]
 
 [node name="SettingsMenu" type="Control" unique_id=612077776]
+visible = false
 texture_filter = 1
 layout_mode = 3
 anchors_preset = 15
