@@ -6,17 +6,25 @@ extends CharacterBody3D
 @export var air_acceleration: float = 5.0
 @export var jump_velocity: float = 4.0
 @export var max_jump_count: int = 3
+var jump_count: int = 0
 
 @export_category("Dash")
 @export var dash_speed: float = 20.0
 @export var dash_duration: float = 0.2
 @export var dash_cooldown: float = 0.7
-
-var jump_count: int = 0
-var is_dashing: bool = false
-var dash_timer: float = 0.0
 var dash_cooldown_timer: float = 0.0
 var dash_direction: Vector3 = Vector3.ZERO
+var is_dashing: bool = false
+var dash_timer: float = 0.0
+
+@export_category("Slide")
+@export var slide_speed: float = 20.0
+@export var slide_deceleration: float = 10
+@export var slope_speed_multiplier: float = 1.4
+#@export var slide_duration: float = 0.2
+var current_slide_speed: float = 0.0
+var slide_direction : Vector3 = Vector3.ZERO
+var is_sliding: bool = false
 
 @export_category("Combat")
 @export var health: float = 11
@@ -27,13 +35,23 @@ var dash_direction: Vector3 = Vector3.ZERO
 signal player_hit
 
 func _physics_process(delta: float) -> void:
+<<<<<<< Updated upstream
+	health -= (delta /2)
+=======
+	if $AudioStreamPlayer2D.get_playback_position() >3.75:
+		$AudioStreamPlayer2D.play($AudioStreamPlayer2D.get_playback_position()-3.75)
+		
 	health -= delta
+>>>>>>> Stashed changes
 	update_airborne_state(delta)
 	handle_jump()
 	update_dash_cooldown(delta)
 	try_start_dash()
+	try_start_slide()
 	if process_dash(delta): return
+	if process_slide(delta): return
 	apply_movement(delta)
+	
 
 	label.text = str(health)
 
@@ -55,12 +73,31 @@ func update_dash_cooldown(delta: float) -> void:
 func try_start_dash() -> void:
 	if Input.is_action_just_pressed("dash") and not is_dashing: start_dash()
 
+func try_start_slide() -> void:
+	if Input.is_action_just_pressed("slide") and not is_sliding and is_on_floor(): start_slide() 
+
 func process_dash(delta: float) -> bool:
 	if not is_dashing: return false
 	dash_timer -= delta
 	velocity.x = dash_direction.x * dash_speed
 	velocity.z = dash_direction.z * dash_speed
 	if dash_timer <= 0.0: is_dashing = false
+	move_and_slide()
+	return true
+
+func process_slide(delta: float) -> bool:
+	if not is_sliding: return false
+	if velocity.length() <= 3 :is_sliding = false; return false
+	if not Input.is_action_pressed("slide"):
+		is_sliding = false
+		return false
+	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_backward").normalized()
+	if input_dir != Vector2.ZERO:
+		var steer := (transform.basis * Vector3(input_dir.x, 0.0, input_dir.y)).normalized()
+		slide_direction = slide_direction.lerp(steer, 4.0 * delta).normalized()
+	current_slide_speed = clamp(current_slide_speed - slide_deceleration * delta, 3, current_slide_speed)
+	velocity.x =+ slide_direction.x * current_slide_speed
+	velocity.z =+ slide_direction.z * current_slide_speed
 	move_and_slide()
 	return true
 
@@ -83,6 +120,12 @@ func start_dash() -> void:
 	is_dashing = true
 	dash_timer = dash_duration
 	dash_cooldown_timer = dash_cooldown
+
+func start_slide() -> void:
+	if velocity.length() < 3.0: return
+	current_slide_speed = maxf(velocity.length(), slide_speed)
+	slide_direction = velocity.normalized()
+	is_sliding = true
 
 func take_damage(amount: float):
 	emit_signal("player_hit")

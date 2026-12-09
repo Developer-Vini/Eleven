@@ -12,6 +12,8 @@ extends Camera3D
 @export var dash_camera_roll: float = 0.06
 @export var dash_camera_kick: float = 0.08
 @export var dash_camera_transition_speed: float = 22.0
+@export var slide_fov = 120.0
+@export var camera_slide_pos = 0.5
 @export var camera_turn_lag_strength: float = 2.0
 @export var camera_turn_lag_max: float = 0.06
 @export var camera_turn_lag_recovery: float = 16.0
@@ -37,7 +39,7 @@ var time = 0.0
 @export var weapon_sway_amount : float = 5
 @export var weapon_rotation_amount : float = 1
 
-@onready var player: CharacterBody3D = get_parent().get_parent() as CharacterBody3D
+@onready var player: CharacterBody3D = get_parent().get_parent().get_parent() as CharacterBody3D
 @onready var head: Node3D = get_parent() as Node3D
 @onready var initial_rotation = self.rotation_degrees as Vector3
 
@@ -52,6 +54,8 @@ var dash_recoil_offset: Vector3 = Vector3.ZERO
 var def_weapon_pos : Vector3
 var mouse_input : Vector2
 
+var mouse_delta := Vector2.ZERO
+
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	camera_base_position = position
@@ -61,10 +65,14 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
-		player.rotate_y(-event.relative.x * mouse_sensitivity)
-		head.rotate_x(-event.relative.y * mouse_sensitivity)
-		head.rotation.x = clampf(head.rotation.x, deg_to_rad(-89.0), deg_to_rad(89.0))
-		mouse_input = event.relative
+		mouse_delta += event.relative  # += not =, in case multiple events fire in one frame
+
+func _physics_process(delta: float) -> void:
+	player.rotate_y(-mouse_delta.x * mouse_sensitivity)
+	head.rotate_x(-mouse_delta.y * mouse_sensitivity)
+	head.rotation.x = clampf(head.rotation.x, deg_to_rad(-89.0), deg_to_rad(89.0))
+	mouse_delta = Vector2.ZERO
+	player.move_and_slide()   
 
 func _process(delta: float) -> void:
 	var input_dir = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
@@ -86,6 +94,10 @@ func on_dash_started(lateral: float, forward: float) -> void:
 	dash_lateral = lateral
 	dash_recoil_offset = Vector3(-lateral, 0.0, forward) * dash_recoil_amount
 
+func on_slide_started(lateral: float, forward: float) -> void:
+	dash_lateral = lateral
+	dash_recoil_offset = Vector3(-lateral, 0.0, forward) * dash_recoil_amount
+
 
 func on_landed(impact_multiplier: float) -> void:
 	landing_dip = maxf(landing_dip, landing_dip_amount * impact_multiplier)
@@ -93,10 +105,22 @@ func on_landed(impact_multiplier: float) -> void:
 func update_fov(delta: float) -> void:
 	var target_fov := normal_fov
 	var transition_speed := fov_transition_speed
+	var target_pos := camera_base_position.y
 	if player.is_dashing:
+		on_dash_started(1, 1)
 		target_fov = dash_fov
 		transition_speed = dash_fov_transition_speed
+	elif player.is_sliding:
+			target_pos = camera_slide_pos
+			rotation.z = lerp_angle(rotation.z, deg_to_rad(Input.get_vector("move_left", "move_right", "move_forward", "move_backward").x * 5.0), 5.0 * delta)
+			target_fov = clamp(105.0 * (player.velocity.length() / 3.0), normal_fov, slide_fov)
+	else:
+		target_fov = normal_fov
+		target_pos = camera_base_position.y
 	fov = lerpf(fov, target_fov, 1.0 - exp(-transition_speed * delta))
+	position.y = lerpf(position.y, target_pos, 4 * delta)
+	print(position.y)
+	#global_position.y = lerpf(global_position.y, 0, 6.0 * delta)
 
 func update_roll(delta: float) -> void:
 	var target_roll := -dash_lateral * dash_camera_roll if player.is_dashing else 0.0

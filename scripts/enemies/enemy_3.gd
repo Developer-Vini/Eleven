@@ -1,0 +1,52 @@
+extends CharacterBody3D
+
+var player = null
+
+@export var speed = 2.0
+
+@export var health = 10
+
+@export var player_path: NodePath
+
+@onready var attack_collider = $Area3D/AttackCollider
+
+@onready var anim = $AnimationPlayer
+
+
+var is_attacking = false
+
+var player_in_range = false
+
+func _ready() -> void:
+	player = get_node(player_path)
+
+func _physics_process(delta: float):
+	if player_in_range and not is_attacking:
+		attack(player)
+	if not is_attacking and not player_in_range:
+		var dir = player.global_position - global_position
+		dir = dir.normalized()
+		velocity = dir * speed
+		move_and_slide()
+
+func take_damage(amount: int) -> void:
+	health -= amount
+	if health <= 0:
+		queue_free()
+
+func attack(target):
+	is_attacking = true
+	anim.play("attack")
+	await anim.animation_finished
+	if player_in_range:
+		target.take_damage(1)
+	is_attacking = false
+
+
+func _on_area_3d_body_entered(body: Node3D) -> void:
+	if body == player:
+		player_in_range = true
+
+func _on_area_3d_body_exited(body: Node3D) -> void:
+	if body == player:
+		player_in_range = false

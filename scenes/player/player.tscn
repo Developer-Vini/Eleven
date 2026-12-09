@@ -9,10 +9,15 @@
 [ext_resource type="AudioStream" uid="uid://xyd50vl4dbrf" path="res://sfx/Boom2.wav" id="6_5gtgg"]
 [ext_resource type="Texture2D" uid="uid://c01yywjnsr0dk" path="res://sprites/PNG/Light/texture_04.png" id="6_75vfm"]
 [ext_resource type="Texture2D" uid="uid://c0oo0csb7kfjl" path="res://sprites/crosshair.png" id="9_5gtgg"]
+[ext_resource type="AudioStream" uid="uid://k35uv1aknlt5" path="res://2026-12-07T22_13_01.039Z.mp3" id="10_h17s1"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
 radius = 0.35
 height = 1.7
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_fm80t"]
+margin = 0.1
+radius = 0.35
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_lvxji"]
 noise_type = 0
@@ -164,8 +169,9 @@ center_offset = Vector3(320, 180, 0)
 orientation = 2
 
 [node name="Player" type="CharacterBody3D" unique_id=69309832 node_paths=PackedStringArray("label")]
-collision_layer = 4
-collision_mask = 7
+collision_layer = 2
+collision_mask = 13
+floor_max_angle = 1.0471976
 script = ExtResource("1_3vyb7")
 walk_speed = 8.0
 ground_acceleration = 35.0
@@ -173,22 +179,29 @@ air_acceleration = 15.0
 jump_velocity = 7.0
 dash_duration = 0.13
 dash_cooldown = 0.2
+slide_speed = 15.0
 label = NodePath("Control/Label")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1999153151]
 shape = SubResource("CapsuleShape3D_g4v7s")
 
-[node name="CameraHolder" type="Node3D" parent="." unique_id=624941689]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5231217, 0)
+[node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=1614082858]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("SphereShape3D_fm80t")
 
-[node name="Camera3D" type="Camera3D" parent="CameraHolder" unique_id=1069137835 node_paths=PackedStringArray("weapon_holder")]
+[node name="CameraHolder" type="Node3D" parent="SpringArm3D" unique_id=1811978490]
+
+[node name="Camera3D" type="Camera3D" parent="SpringArm3D/CameraHolder" unique_id=1069137835 node_paths=PackedStringArray("weapon_holder")]
 fov = 90.0
+near = 0.001
 script = ExtResource("2_g2els")
 dash_fov = 110.0
 dash_camera_kick = 1.0
+slide_fov = 95.0
+camera_slide_pos = -6.0
 speed_bob_amplitude = 0.15
 speed_bob_frequency = 10.0
-camera_tilt_amount = 0.06
+camera_tilt_amount = 0.08
 noise = SubResource("FastNoiseLite_lvxji")
 noise_speed = 20.0
 max_x = 12.69
@@ -198,11 +211,11 @@ weapon_holder = NodePath("WeaponHolder")
 weapon_sway_amount = 0.02
 weapon_rotation_amount = 0.1
 
-[node name="WeaponHolder" type="Node3D" parent="CameraHolder/Camera3D" unique_id=325989281]
+[node name="WeaponHolder" type="Node3D" parent="SpringArm3D/CameraHolder/Camera3D" unique_id=325989281]
 script = ExtResource("3_qhqgy")
 damage = 7
 
-[node name="Weapon" type="Sprite3D" parent="CameraHolder/Camera3D/WeaponHolder" unique_id=421523457]
+[node name="Weapon" type="Sprite3D" parent="SpringArm3D/CameraHolder/Camera3D/WeaponHolder" unique_id=421523457]
 transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 1, 1.6, -1.8, -1.5)
 offset = Vector2(-100, 180)
 no_depth_test = true
@@ -210,61 +223,55 @@ texture_filter = 0
 texture = ExtResource("4_lvxji")
 vframes = 3
 
-[node name="MuzzleFlash" type="Sprite3D" parent="CameraHolder/Camera3D/WeaponHolder/Weapon" unique_id=1698253437]
+[node name="MuzzleFlash" type="Sprite3D" parent="SpringArm3D/CameraHolder/Camera3D/WeaponHolder/Weapon" unique_id=1698253437]
 transform = Transform3D(0.0424335, 3.7252903e-09, 0, -1.8626451e-09, 0.03582285, 0, 0, 0, 1, -0.8466661, 1.3239653, -0.02702117)
 visible = false
 fixed_size = true
 texture = ExtResource("5_qek5x")
 
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="CameraHolder/Camera3D/WeaponHolder/Weapon" unique_id=1575213356]
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="SpringArm3D/CameraHolder/Camera3D/WeaponHolder/Weapon" unique_id=1575213356]
 stream = ExtResource("6_5gtgg")
 
-[node name="GunAnimationPlayer" type="AnimationPlayer" parent="CameraHolder/Camera3D/WeaponHolder" unique_id=1446844211]
+[node name="GunAnimationPlayer" type="AnimationPlayer" parent="SpringArm3D/CameraHolder/Camera3D/WeaponHolder" unique_id=1446844211]
 libraries/ = SubResource("AnimationLibrary_tuyoq")
 
-[node name="RayContainer" type="Node3D" parent="CameraHolder" unique_id=1907000483]
+[node name="RayContainer" type="Node3D" parent="SpringArm3D/CameraHolder" unique_id=1907000483]
 
-[node name="Aim" type="RayCast3D" parent="CameraHolder/RayContainer" unique_id=1072600913]
+[node name="Aim" type="RayCast3D" parent="SpringArm3D/CameraHolder/RayContainer" unique_id=1072600913]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
 target_position = Vector3(0, 0, -1000000)
-collision_mask = 2
+collision_mask = 13
 hit_from_inside = true
-collide_with_areas = true
 
-[node name="Aim2" type="RayCast3D" parent="CameraHolder/RayContainer" unique_id=1568399604]
+[node name="Aim2" type="RayCast3D" parent="SpringArm3D/CameraHolder/RayContainer" unique_id=1568399604]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
 target_position = Vector3(0, 0, -1000000)
-collision_mask = 2
+collision_mask = 13
 hit_from_inside = true
-collide_with_areas = true
 
-[node name="Aim3" type="RayCast3D" parent="CameraHolder/RayContainer" unique_id=2028877143]
+[node name="Aim3" type="RayCast3D" parent="SpringArm3D/CameraHolder/RayContainer" unique_id=2028877143]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
 target_position = Vector3(0, 0, -1000000)
-collision_mask = 2
+collision_mask = 13
 hit_from_inside = true
-collide_with_areas = true
 
-[node name="Aim4" type="RayCast3D" parent="CameraHolder/RayContainer" unique_id=521501841]
+[node name="Aim4" type="RayCast3D" parent="SpringArm3D/CameraHolder/RayContainer" unique_id=521501841]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
 target_position = Vector3(0, 0, -1000000)
-collision_mask = 2
+collision_mask = 13
 hit_from_inside = true
-collide_with_areas = true
 
-[node name="Aim5" type="RayCast3D" parent="CameraHolder/RayContainer" unique_id=1984235142]
+[node name="Aim5" type="RayCast3D" parent="SpringArm3D/CameraHolder/RayContainer" unique_id=1984235142]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
 target_position = Vector3(0, 0, -1000000)
-collision_mask = 2
+collision_mask = 13
 hit_from_inside = true
-collide_with_areas = true
 
-[node name="Aim6" type="RayCast3D" parent="CameraHolder/RayContainer" unique_id=1368945118]
+[node name="Aim6" type="RayCast3D" parent="SpringArm3D/CameraHolder/RayContainer" unique_id=1368945118]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
 target_position = Vector3(0, 0, -1000000)
-collision_mask = 2
+collision_mask = 13
 hit_from_inside = true
-collide_with_areas = true
 
 [node name="Control" type="Control" parent="." unique_id=1625530735]
 layout_mode = 3
@@ -308,7 +315,18 @@ position = Vector2(320, 180)
 scale = Vector2(0.15625009, 0.15624985)
 texture = ExtResource("9_5gtgg")
 
+<<<<<<< Updated upstream
+[connection signal="killed_enemy" from="SpringArm3D/CameraHolder/Camera3D/WeaponHolder" to="." method="_on_weapon_holder_killed_enemy"]
+=======
 [node name="AudioListener3D" type="AudioListener3D" parent="." unique_id=1876847305]
 doppler_tracking = 2
 
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1900066870]
+stream = ExtResource("10_h17s1")
+autoplay = true
+attenuation = 0.032352023
+bus = &"Music"
+playback_type = 1
+
 [connection signal="killed_enemy" from="CameraHolder/Camera3D/WeaponHolder" to="." method="_on_weapon_holder_killed_enemy"]
+>>>>>>> Stashed changes
