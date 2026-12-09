@@ -59,7 +59,10 @@ var mouse_delta := Vector2.ZERO
 var pitch: float = 0.0
 
 func _ready() -> void:
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if Global.paused:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	else:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	camera_base_position = position
 	head_base_position = head.position
 	last_body_yaw = player.rotation.y
