@@ -31,6 +31,9 @@ func _process(delta: float) -> void:
 		reload()
 
 func shoot()-> void:
+	if Global.first_shot == false:
+		Global.first_shot = true
+		Global.first_shot_fired.emit()
 	if !anim.is_playing():
 		anim.play("shoot")
 		ammo -= 1
@@ -43,7 +46,7 @@ func shoot()-> void:
 					if r.get_collider().health <= 10:
 						emit_signal("killed_enemy")
 					r.get_collider().take_damage(damage)
-		camera.add_trauma(0.2)
+		camera.add_trauma(0.2) 
 
 func reload():
 	if anim.is_playing():
