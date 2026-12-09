@@ -36,10 +36,6 @@ signal player_hit
 
 func _physics_process(delta: float) -> void:
 	health -= (delta /2)
-#	if $AudioStreamPlayer2D.get_playback_position() >3.75:
-#		$AudioStreamPlayer2D.play($AudioStreamPlayer2D.get_playback_position()-3.75)
-# não tem adioStreamPlayer2D na cena fix pls
-		
 	health -= delta
 	update_airborne_state(delta)
 	handle_jump()
