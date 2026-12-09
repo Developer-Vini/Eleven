@@ -1,0 +1,27 @@
+extends Node3D
+@onready var Text_label: Label3D = $"Main Text Label"
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	$Player/Control/Label.hide()
+	Text_label.text = "Welcome to Eleven FPS!"
+	await get_tree().create_timer(3).timeout
+	Text_label.text = "You can move your character with W A S D"
+	await get_tree().create_timer(2.5).timeout # Will change for check movement
+	Text_label.text = "You see this on your hand? Shoot it! Press LMB to Shoot!"
+	if Global.first_shot == false:
+		await Global.first_shot_fired
+	await get_tree().create_timer(0.5).timeout
+	Text_label.text = "Good Job!"
+	await get_tree().create_timer(1.5).timeout
+	Text_label.text = "You can dash with SHIFT"
+	await get_tree().create_timer(3).timeout
+	Text_label.text = "Seems like you learnt the basics! Kill 3 {placeholder} to survive!"
+	Global.tut_done.emit()
+	await Global.killed_3
+	get_tree().change_scene_to_file("res://scenes/world.tscn")
+	
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass

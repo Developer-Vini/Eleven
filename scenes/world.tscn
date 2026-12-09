@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://ks00k8omy2hm" path="res://scenes/enemies/enemy_2.tscn" id="5_qfnet"]
 [ext_resource type="Script" uid="uid://b7bh007tood5f" path="res://scripts/enemies/spawner.gd" id="6_i7141"]
 [ext_resource type="Script" uid="uid://br6mjmqupuxpr" path="res://Global.gd" id="8_4mrxx"]
+[ext_resource type="PackedScene" uid="uid://8v07gqqyrjil" path="res://scenes/enemies/enemy_3.tscn" id="8_q5onr"]
 [ext_resource type="Texture2D" uid="uid://4tq8nvacm0u3" path="res://sprites/PNG/Dark/texture_05.png" id="8_w7kh3"]
 [ext_resource type="Script" uid="uid://b15drdvx3xqyh" path="res://addons/csg_blockout/scripts/csg_stairs_3d.gd" id="9_q5onr"]
 
@@ -16,12 +17,12 @@
 panorama = ExtResource("2_w7kh3")
 energy_multiplier = 117.49
 
-[sub_resource type="Sky" id="Sky_qfnet"]
+[sub_resource type="Sky" id="Sky_e3hyu"]
 sky_material = SubResource("PanoramaSkyMaterial_w7kh3")
 
 [sub_resource type="Environment" id="Environment_g4v7s"]
 background_mode = 2
-sky = SubResource("Sky_qfnet")
+sky = SubResource("Sky_e3hyu")
 fog_enabled = true
 fog_mode = 1
 fog_light_color = Color(0, 0, 0, 1)
@@ -66,24 +67,29 @@ script = ExtResource("1_71j4m")
 
 [node name="MAP" type="Node3D" parent="." unique_id=151393038]
 
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="MAP" unique_id=2089226270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14.745504, 0)
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="MAP" unique_id=1701830124]
 environment = SubResource("Environment_g4v7s")
 
 [node name="Player" parent="MAP" unique_id=69309832 instance=ExtResource("1_nnsk1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6664486, 5.9392366, 12.286918)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 20, 0)
+floor_max_angle = 1.0471976
+floor_snap_length = 0.5
 health = 10.0
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="MAP" unique_id=1579168804]
 navigation_mesh = SubResource("NavigationMesh_rwgxs")
 
 [node name="JumpPad" parent="MAP/NavigationRegion3D" unique_id=1038982411 node_paths=PackedStringArray("player") instance=ExtResource("4_e3hyu")]
-transform = Transform3D(10.750926, 0, 0, 0, 0.17999998, 0, 0, 0, 2.1735864, 10.222404, 1.5, 6.581457)
+transform = Transform3D(10.750926, 0, 0, 0, 0.17999998, 0, 0, 0, 2.1735864, 10.222404, 1.0286393, 6.581457)
 collision_mask = 7
 force = 18.0
 player = NodePath("../../Player")
 
 [node name="JumpPad2" parent="MAP/NavigationRegion3D" unique_id=495718175 node_paths=PackedStringArray("player") instance=ExtResource("4_e3hyu")]
-transform = Transform3D(7.931488, 0, 0, 0, 0.17999998, 0, 0, 0, 2.1735864, -9.834221, 1.5, -14.418543)
+transform = Transform3D(7.931488, 0, 0, 0, 0.17999998, 0, 0, 0, 2.1735864, -9.834221, 1.1063898, -14.418543)
 collision_mask = 7
 force = 18.0
 player = NodePath("../../Player")
@@ -91,7 +97,7 @@ player = NodePath("../../Player")
 [node name="Spawner" type="Node3D" parent="MAP/NavigationRegion3D" unique_id=1270851399 node_paths=PackedStringArray("spawns")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 script = ExtResource("6_i7141")
-enemies = Array[PackedScene]([ExtResource("3_4wyf3"), ExtResource("5_qfnet")])
+enemies = Array[PackedScene]([ExtResource("3_4wyf3"), ExtResource("5_qfnet"), ExtResource("8_q5onr")])
 spawns = [NodePath("../SpawnPoints/Point"), NodePath("../SpawnPoints/Point2"), NodePath("../SpawnPoints/Point3"), NodePath("../SpawnPoints/Point4"), NodePath("../SpawnPoints/Point5"), NodePath("../SpawnPoints/Point6"), NodePath("../SpawnPoints/Point7"), NodePath("../SpawnPoints/Point8"), NodePath("../SpawnPoints/Point9"), NodePath("../SpawnPoints/Point10")]
 base_interval = 0.5
 max_extra = 2.0
@@ -106,114 +112,133 @@ one_shot = true
 [node name="Box" type="CSGBox3D" parent="MAP/NavigationRegion3D/Layout" unique_id=83540404]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -9, 0)
 use_collision = true
+collision_mask = 30
 size = Vector3(40, 20, 40)
 material = SubResource("StandardMaterial3D_7r4gi")
 
 [node name="Box_02" type="CSGBox3D" parent="MAP/NavigationRegion3D/Layout" unique_id=1806180408]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 2.5, 14)
 use_collision = true
+collision_mask = 30
 size = Vector3(32, 3, 12)
 material = SubResource("StandardMaterial3D_7r4gi")
 
 [node name="Box_03" type="CSGBox3D" parent="MAP/NavigationRegion3D/Layout" unique_id=1101987076]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 6, 6)
 use_collision = true
+collision_mask = 30
 size = Vector3(4, 10, 4)
 material = SubResource("StandardMaterial3D_7r4gi")
 
 [node name="Box_15" type="CSGBox3D" parent="MAP/NavigationRegion3D/Layout" unique_id=1520575633]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 6.5, -6)
 use_collision = true
+collision_mask = 30
 size = Vector3(4, 11, 4)
 material = SubResource("StandardMaterial3D_7r4gi")
 
 [node name="Box_18" type="CSGBox3D" parent="MAP/NavigationRegion3D/Layout" unique_id=1813629696]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 4, -9.5)
 use_collision = true
+collision_mask = 30
 size = Vector3(4, 6, 3)
 material = SubResource("StandardMaterial3D_7r4gi")
 
 [node name="Box_21" type="CSGBox3D" parent="MAP/NavigationRegion3D/Layout" unique_id=904774725]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 5.5, -9.5)
 use_collision = true
+collision_mask = 30
 size = Vector3(3, 9, 3)
 material = SubResource("StandardMaterial3D_7r4gi")
 
 [node name="Box_22" type="CSGBox3D" parent="MAP/NavigationRegion3D/Layout" unique_id=1601398855]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 5.5, -6.5)
 use_collision = true
+collision_mask = 30
 size = Vector3(3, 9, 3)
 material = SubResource("StandardMaterial3D_7r4gi")
 
 [node name="Box_23" type="CSGBox3D" parent="MAP/NavigationRegion3D/Layout" unique_id=1198649120]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 6.5, -4.5)
 use_collision = true
+collision_mask = 30
 size = Vector3(3, 11, 1)
 material = SubResource("StandardMaterial3D_7r4gi")
 
 [node name="Box_20" type="CSGBox3D" parent="MAP/NavigationRegion3D/Layout" unique_id=932494301]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 4, -9.5)
 use_collision = true
+collision_mask = 30
 size = Vector3(4, 6, 3)
 material = SubResource("StandardMaterial3D_7r4gi")
 
 [node name="Box_24" type="CSGBox3D" parent="MAP/NavigationRegion3D/Layout" unique_id=1502315504]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 2.5, -4.5)
 use_collision = true
+collision_mask = 30
 size = Vector3(3, 3, 7)
 material = SubResource("StandardMaterial3D_7r4gi")
 
 [node name="Box_11" type="CSGBox3D" parent="MAP/NavigationRegion3D/Layout" unique_id=1420891610]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 6, 2)
 use_collision = true
+collision_mask = 30
 size = Vector3(4, 10, 6)
 material = SubResource("StandardMaterial3D_7r4gi")
 
 [node name="Box_19" type="CSGBox3D" parent="MAP/NavigationRegion3D/Layout" unique_id=382640329]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 6, -12.5)
 use_collision = true
+collision_mask = 30
 size = Vector3(2, 10, 5)
 material = SubResource("StandardMaterial3D_7r4gi")
 
 [node name="Box_16" type="CSGBox3D" parent="MAP/NavigationRegion3D/Layout" unique_id=2109360057]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 7, -11.5)
 use_collision = true
+collision_mask = 30
 size = Vector3(4, 2, 3)
 material = SubResource("StandardMaterial3D_7r4gi")
 
 [node name="Box_17" type="CSGBox3D" parent="MAP/NavigationRegion3D/Layout" unique_id=1664988900]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 3.5, -14)
 use_collision = true
+collision_mask = 30
 size = Vector3(4, 5, 8)
 material = SubResource("StandardMaterial3D_7r4gi")
 
 [node name="Box_07" type="CSGBox3D" parent="MAP/NavigationRegion3D/Layout" unique_id=2035350033]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 7.5, 14)
 use_collision = true
+collision_mask = 30
 size = Vector3(4, 7, 4)
 material = SubResource("StandardMaterial3D_7r4gi")
 
 [node name="Box_08" type="CSGBox3D" parent="MAP/NavigationRegion3D/Layout" unique_id=137333646]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 2, -9.5)
 use_collision = true
+collision_mask = 30
 size = Vector3(6, 4, 5)
 material = SubResource("StandardMaterial3D_7r4gi")
 
 [node name="Box_04" type="CSGBox3D" parent="MAP/NavigationRegion3D/Layout" unique_id=56086006]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.998237, 6.5, 14.021617)
 use_collision = true
+collision_mask = 30
 size = Vector3(4, 5, 12.043234)
 material = SubResource("StandardMaterial3D_7r4gi")
 
 [node name="Box_05" type="CSGBox3D" parent="MAP/NavigationRegion3D/Layout" unique_id=1639990233]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.999119, 4, 17.021618)
 use_collision = true
+collision_mask = 30
 size = Vector3(8.001763, 6, 6.043235)
 material = SubResource("StandardMaterial3D_7r4gi")
 
 [node name="Box_06" type="CSGBox3D" parent="MAP/NavigationRegion3D/Layout" unique_id=435475284]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.999119, 3, 11.021618)
 use_collision = true
+collision_mask = 30
 size = Vector3(8.001763, 4, 6.043235)
 material = SubResource("StandardMaterial3D_7r4gi")
 
@@ -221,6 +246,7 @@ material = SubResource("StandardMaterial3D_7r4gi")
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -20, 1, 2)
 autosmooth = true
 use_collision = true
+collision_mask = 30
 polygon = PackedVector2Array(0, 0, 6, 3, 6, 0)
 depth = 20.0
 material = SubResource("StandardMaterial3D_7r4gi")
@@ -235,6 +261,7 @@ is_ramp = true
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -14, 1, -3)
 autosmooth = true
 use_collision = true
+collision_mask = 30
 polygon = PackedVector2Array(0, 0, 4, 3, 4, 0)
 depth = 6.0
 material = SubResource("StandardMaterial3D_7r4gi")
@@ -248,6 +275,7 @@ is_ramp = true
 [node name="Box_09" type="CSGBox3D" parent="MAP/NavigationRegion3D/Layout" unique_id=34752714]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 3, -14)
 use_collision = true
+collision_mask = 30
 size = Vector3(6, 6, 4)
 material = SubResource("StandardMaterial3D_7r4gi")
 
@@ -255,6 +283,7 @@ material = SubResource("StandardMaterial3D_7r4gi")
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -14, 4, -9)
 autosmooth = true
 use_collision = true
+collision_mask = 30
 polygon = PackedVector2Array(0, 0, 3, 2, 3, 0)
 depth = 6.0
 material = SubResource("StandardMaterial3D_7r4gi")
@@ -266,6 +295,7 @@ is_ramp = true
 [node name="Box_10" type="CSGBox3D" parent="MAP/NavigationRegion3D/Layout" unique_id=1855109029]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 4, -18)
 use_collision = true
+collision_mask = 30
 size = Vector3(6, 8, 4)
 material = SubResource("StandardMaterial3D_7r4gi")
 
@@ -273,6 +303,7 @@ material = SubResource("StandardMaterial3D_7r4gi")
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -14, 6, -14)
 autosmooth = true
 use_collision = true
+collision_mask = 30
 polygon = PackedVector2Array(0, 0, 2, 2, 2, 0)
 depth = 6.0
 material = SubResource("StandardMaterial3D_7r4gi")
@@ -286,6 +317,7 @@ is_ramp = true
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -8, 6, -20)
 autosmooth = true
 use_collision = true
+collision_mask = 30
 polygon = PackedVector2Array(0, 0, 3, 2, 3, 0)
 depth = 4.0
 material = SubResource("StandardMaterial3D_7r4gi")
@@ -298,6 +330,7 @@ is_ramp = true
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2, 4, -20)
 autosmooth = true
 use_collision = true
+collision_mask = 30
 polygon = PackedVector2Array(0, 0, 3, 2, 3, 0)
 depth = 4.0
 material = SubResource("StandardMaterial3D_7r4gi")
@@ -310,6 +343,7 @@ is_ramp = true
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5, 1, -20)
 autosmooth = true
 use_collision = true
+collision_mask = 30
 polygon = PackedVector2Array(0, 0, 4, 3, 4, 0)
 depth = 4.0
 material = SubResource("StandardMaterial3D_7r4gi")
@@ -324,6 +358,7 @@ is_ramp = true
 transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 14, 6, -18)
 autosmooth = true
 use_collision = true
+collision_mask = 30
 polygon = PackedVector2Array(0, 0, 5, 2, 5, 0)
 depth = 4.0
 material = SubResource("StandardMaterial3D_7r4gi")
@@ -337,6 +372,7 @@ is_ramp = true
 transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, 8, 1, -15)
 autosmooth = true
 use_collision = true
+collision_mask = 30
 polygon = PackedVector2Array(0, 0, 6, 5, 6, 0)
 depth = 3.0
 material = SubResource("StandardMaterial3D_7r4gi")
@@ -351,6 +387,7 @@ is_ramp = true
 transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, -3, 1, -1)
 autosmooth = true
 use_collision = true
+collision_mask = 30
 polygon = PackedVector2Array(0, 0, 4, 3, 4, 0)
 depth = 3.0
 material = SubResource("StandardMaterial3D_7r4gi")
@@ -365,6 +402,7 @@ is_ramp = true
 transform = Transform3D(-2.1855695e-07, 0, 1, 0, 1, 0, -1, 0, -2.1855695e-07, 4, 4, -4)
 autosmooth = true
 use_collision = true
+collision_mask = 30
 polygon = PackedVector2Array(0, 0, 4, 3, 4, 0)
 depth = 3.0
 material = SubResource("StandardMaterial3D_7r4gi")
@@ -379,6 +417,7 @@ is_ramp = true
 transform = Transform3D(-1, 0, -2.6226834e-07, 0, 1, 0, 2.6226834e-07, 0, -1, 1, 7, -11)
 autosmooth = true
 use_collision = true
+collision_mask = 30
 polygon = PackedVector2Array(0, 0, 4, 3, 4, 0)
 depth = 3.0
 material = SubResource("StandardMaterial3D_7r4gi")
@@ -393,6 +432,7 @@ is_ramp = true
 transform = Transform3D(3.0597974e-07, 0, -1, 0, 1, 0, 1, 0, 3.0597974e-07, -6, 10, -8)
 autosmooth = true
 use_collision = true
+collision_mask = 30
 polygon = PackedVector2Array(0, 0, 3, 2, 3, 0)
 depth = 3.0
 material = SubResource("StandardMaterial3D_7r4gi")
@@ -404,18 +444,21 @@ is_ramp = true
 [node name="Box_12" type="CSGBox3D" parent="MAP/NavigationRegion3D/Layout" unique_id=268498646]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -12.5, 4, -18)
 use_collision = true
+collision_mask = 30
 size = Vector3(4, 8, 3.0000005)
 material = SubResource("StandardMaterial3D_7r4gi")
 
 [node name="Box_13" type="CSGBox3D" parent="MAP/NavigationRegion3D/Layout" unique_id=1803685353]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8, 3, -18)
 use_collision = true
+collision_mask = 30
 size = Vector3(4, 6, 6.0000005)
 material = SubResource("StandardMaterial3D_7r4gi")
 
 [node name="Box_14" type="CSGBox3D" parent="MAP/NavigationRegion3D/Layout" unique_id=1380225247]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 2, -18)
 use_collision = true
+collision_mask = 30
 size = Vector3(4, 4, 6.0000005)
 material = SubResource("StandardMaterial3D_7r4gi")
 
@@ -423,6 +466,7 @@ material = SubResource("StandardMaterial3D_7r4gi")
 transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, 0, 4, 20)
 autosmooth = true
 use_collision = true
+collision_mask = 30
 polygon = PackedVector2Array(0, 0, 8, 5, 8, 0)
 depth = 12.0
 material = SubResource("StandardMaterial3D_7r4gi")
@@ -437,6 +481,7 @@ is_ramp = true
 transform = Transform3D(-1, 0, 2.6226832e-07, 0, 1, 0, -2.6226832e-07, 0, -1, 16.999998, 7, 14.000001)
 autosmooth = true
 use_collision = true
+collision_mask = 30
 polygon = PackedVector2Array(0, 0, 4.999997, 2, 4.999997, 0)
 depth = 5.999999
 material = SubResource("StandardMaterial3D_7r4gi")
@@ -450,6 +495,7 @@ is_ramp = true
 transform = Transform3D(-2.1855692e-07, 0, -1, 0, 1, 0, 1, 0, -2.1855692e-07, 12, 5, 8)
 autosmooth = true
 use_collision = true
+collision_mask = 30
 polygon = PackedVector2Array(0, 0, 5.999999, 2, 5.999999, 0)
 depth = 8.000001
 material = SubResource("StandardMaterial3D_7r4gi")
@@ -463,6 +509,7 @@ is_ramp = true
 transform = Transform3D(-2.1855692e-07, 0, -1, 0, 1, 0, 1, 0, -2.1855692e-07, 16, 1, -0.99999905)
 autosmooth = true
 use_collision = true
+collision_mask = 30
 polygon = PackedVector2Array(0, 0, 8.999998, 4, 8.999998, 0)
 depth = 4.0
 material = SubResource("StandardMaterial3D_7r4gi")

@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://8v07gqqyrjil"]
+
+[ext_resource type="Script" uid="uid://p3g3sx2yee35" path="res://scripts/enemies/enemy_3.gd" id="1_ofsh2"]
+[ext_resource type="Texture2D" uid="uid://uxa0je2vfaw0" path="res://icon.svg" id="2_28rdh"]
+[ext_resource type="PackedScene" uid="uid://cd3rk0ec1iym1" path="res://scenes/SpatialAudioPlayer3D.tscn" id="3_4i8vg"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_g4v7s"]
+radius = 1.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_bf8l3"]
+radius = 1.7127963
+
+[sub_resource type="Animation" id="Animation_a1412"]
+length = 0.001
+tracks/0/type = "scale_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 1, 1, 1)
+
+[sub_resource type="Animation" id="Animation_ejytf"]
+resource_name = "attack"
+length = 0.36666667
+tracks/0/type = "scale_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0.033333335, 1, 1, 1, 1, 0.13333336, 1, 0.825, 3.64, 1, 0.23333335, 1, 1.32, 0.64, 1, 0.36666667, 1, 1, 1, 1)
+
+[sub_resource type="Animation" id="Animation_dq62l"]
+resource_name = "idle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D:transparent")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 1,
+"values": []
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dq62l"]
+_data = {
+&"RESET": SubResource("Animation_a1412"),
+&"attack": SubResource("Animation_ejytf"),
+&"idle": SubResource("Animation_dq62l")
+}
+
+[node name="Enemy3" type="CharacterBody3D" unique_id=1212307827]
+collision_layer = 4
+collision_mask = 15
+script = ExtResource("1_ofsh2")
+speed = 6.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=925434814]
+shape = SubResource("SphereShape3D_g4v7s")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=19856406]
+modulate = Color(1, 0.13333333, 0, 1)
+billboard = 1
+texture = ExtResource("2_28rdh")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1373435236]
+collision_layer = 4
+collision_mask = 2
+
+[node name="AttackCollider" type="CollisionShape3D" parent="Area3D" unique_id=1610382895]
+shape = SubResource("SphereShape3D_bf8l3")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1557121185]
+libraries/ = SubResource("AnimationLibrary_dq62l")
+
+[node name="SpatialAudioPlayer3d" parent="." unique_id=508096537 instance=ExtResource("3_4i8vg")]
+attenuation_model = 2
+unit_size = 100.0
+max_db = 6.0
+autoplay = true
+max_distance = 4096.0
+update_frequency_seconds = 100.0
+max_reverb_wetness = 100.0
+wall_lowpass_cutoff_amount = 0
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]
