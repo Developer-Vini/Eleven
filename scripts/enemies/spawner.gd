@@ -3,7 +3,7 @@ extends Node3D
 @export var enemies: Array[PackedScene] = []
 @export var spawns: Array[Node3D] = []
 
-@onready var player = $"../Player" # n é melhor colocar isso como packed scene?
+@onready var player = $"../../Player" # n é melhor colocar isso como packed scene? R: n pq ele usa os valores que estão na cena atual, como o health
 
 @onready var spawn_cooldown_timer = $SpawnCooldown
 

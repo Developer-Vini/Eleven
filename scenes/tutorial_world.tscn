@@ -35,6 +35,9 @@ uv1_triplanar = true
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_es2mj"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_wd5x6"]
+size = Vector3(7.1901245, 0.75896835, 18.988281)
+
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_gxb6x"]
 
 [node name="Tutorial World" type="Node3D" unique_id=542909079]
@@ -73,20 +76,27 @@ material = SubResource("StandardMaterial3D_p8cgg")
 transform = Transform3D(0.028553018, -0.9995923, 0, 0.9995923, 0.028553018, 0, 0, 0, 1, -0.95622826, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MAP/NavigationRegion3D/limit" unique_id=155408478]
-transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 1, 0.04700768, -1.6456585, 0)
+transform = Transform3D(0.9999998, 0, 0, 0, 0.9999998, 0, 0, 0, 1, 0.03630179, -1.2708637, 0)
 shape = SubResource("WorldBoundaryShape3D_es2mj")
+
+[node name="limit4" type="StaticBody3D" parent="MAP/NavigationRegion3D" unique_id=755978406]
+transform = Transform3D(0.028553018, -0.9995923, 0, 0.9995923, 0.028553018, 0, 0, 0, 1, -0.95622826, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MAP/NavigationRegion3D/limit4" unique_id=591685688]
+transform = Transform3D(0.9999603, 8.0280006e-07, 0, -8.0280006e-07, 0.9999603, 0, 0, 0, 1, 5.979935, 10.382574, 8.87158)
+shape = SubResource("BoxShape3D_wd5x6")
 
 [node name="limit2" type="StaticBody3D" parent="MAP/NavigationRegion3D" unique_id=1075016713]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MAP/NavigationRegion3D/limit2" unique_id=499996174]
-transform = Transform3D(-0.009383027, 0.06257262, 0.99799645, 0.9998479, -0.014085859, 0.010283619, 0.0147010535, 0.99794126, -0.062430866, -5.6165404, 0, -0.5184779)
+transform = Transform3D(-0.009383027, 0.06257262, 0.99799645, 0.9998479, -0.014085859, 0.010283619, 0.0147010535, 0.99794126, -0.062430866, -5.6165404, 0, 0.37212586)
 shape = SubResource("WorldBoundaryShape3D_gxb6x")
 
 [node name="limit3" type="StaticBody3D" parent="MAP/NavigationRegion3D" unique_id=1545631242]
 transform = Transform3D(-0.9989954, 0, 0.04481356, 0, 1, 0, -0.04481356, 0, -0.9989954, -7.5555725, 0, 16.85061)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MAP/NavigationRegion3D/limit3" unique_id=1983887927]
-transform = Transform3D(-0.009383027, 0.06257262, 0.99799645, 0.9998479, -0.014085859, 0.010283619, 0.0147010535, 0.99794126, -0.062430866, -5.6165404, 0, -0.5184779)
+transform = Transform3D(-0.009383027, 0.06257262, 0.99799645, 0.9998479, -0.014085859, 0.010283619, 0.0147010535, 0.99794126, -0.062430866, -5.5757103, 0, 0.391716)
 shape = SubResource("WorldBoundaryShape3D_gxb6x")
 
 [node name="Main Text Label" type="Label3D" parent="MAP" unique_id=1672444735]

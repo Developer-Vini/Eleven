@@ -121,6 +121,8 @@ offset_left = 138.5
 offset_top = 278.0
 offset_right = 138.5
 offset_bottom = 328.0
+grow_horizontal = 1
+grow_vertical = 1
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1625081890]
 material = SubResource("ShaderMaterial_g3eks")
