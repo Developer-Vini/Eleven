@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://ch7wccc2bcg5n"]
+
+[ext_resource type="Script" uid="uid://b0c18gcqoyjqb" path="res://scripts/map.gd" id="1_65co3"]
+[ext_resource type="Texture2D" uid="uid://72kafe73dluq" path="res://sprites/PNG/Dark/texture_07.png" id="1_fn58k"]
+[ext_resource type="PackedScene" uid="uid://ew5bxhf5atni" path="res://scenes/player/player.tscn" id="2_15jgd"]
+[ext_resource type="AudioStream" uid="uid://cvomqocka5bf8" path="res://sfx/tut_song.mp3" id="2_wd5x6"]
+[ext_resource type="PackedScene" uid="uid://cfdas211me32a" path="res://scenes/enemies/enemy_1.tscn" id="5_8ap3v"]
+[ext_resource type="Script" uid="uid://ebjti2orha5p" path="res://scripts/spawner_alt.gd" id="5_gxgrr"]
+[ext_resource type="Texture2D" uid="uid://4tq8nvacm0u3" path="res://sprites/PNG/Dark/texture_05.png" id="7_y6qrh"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_15jgd"]
+panorama = ExtResource("1_fn58k")
+energy_multiplier = 117.49
+
+[sub_resource type="Sky" id="Sky_qfnet"]
+sky_material = SubResource("PanoramaSkyMaterial_15jgd")
+
+[sub_resource type="Environment" id="Environment_p8cgg"]
+background_mode = 2
+sky = SubResource("Sky_qfnet")
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0, 0, 0, 1)
+fog_density = 1.0
+fog_height = 1.0
+fog_height_density = 0.3
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_65co3"]
+vertices = PackedVector3Array(-10.5, 4.5, 0, -10.5, 4.5, 16.5, 0, 4.5, 16.5, 0, 4.5, 0)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p8cgg"]
+albedo_texture = ExtResource("7_y6qrh")
+uv1_triplanar = true
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_es2mj"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_gxb6x"]
+
+[node name="Tutorial World" type="Node3D" unique_id=542909079]
+
+[node name="MAP" type="Node3D" parent="." unique_id=794290661]
+script = ExtResource("1_65co3")
+
+[node name="TutSong" type="AudioStreamPlayer" parent="MAP" unique_id=1301072326]
+stream = ExtResource("2_wd5x6")
+volume_db = -10.0
+pitch_scale = 1.1
+autoplay = true
+parameters/looping = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="MAP" unique_id=1527126311]
+environment = SubResource("Environment_p8cgg")
+
+[node name="Player" parent="MAP" unique_id=69309832 instance=ExtResource("2_15jgd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6664486, 5.9392366, 12.286918)
+health = 10.0
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="MAP" unique_id=884333373]
+navigation_mesh = SubResource("NavigationMesh_65co3")
+
+[node name="Layout" type="Node3D" parent="MAP/NavigationRegion3D" unique_id=1516778816]
+
+[node name="SpawnPoints" type="Node3D" parent="MAP/NavigationRegion3D" unique_id=980190247]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="MAP/NavigationRegion3D" unique_id=191199469]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.25, 1.75, 8.25)
+use_collision = true
+size = Vector3(11.5, 4.5, 17.5)
+material = SubResource("StandardMaterial3D_p8cgg")
+
+[node name="limit" type="StaticBody3D" parent="MAP/NavigationRegion3D" unique_id=600085538]
+transform = Transform3D(0.028553018, -0.9995923, 0, 0.9995923, 0.028553018, 0, 0, 0, 1, -0.95622826, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MAP/NavigationRegion3D/limit" unique_id=155408478]
+transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 1, 0.04700768, -1.6456585, 0)
+shape = SubResource("WorldBoundaryShape3D_es2mj")
+
+[node name="limit2" type="StaticBody3D" parent="MAP/NavigationRegion3D" unique_id=1075016713]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MAP/NavigationRegion3D/limit2" unique_id=499996174]
+transform = Transform3D(-0.009383027, 0.06257262, 0.99799645, 0.9998479, -0.014085859, 0.010283619, 0.0147010535, 0.99794126, -0.062430866, -5.6165404, 0, -0.5184779)
+shape = SubResource("WorldBoundaryShape3D_gxb6x")
+
+[node name="limit3" type="StaticBody3D" parent="MAP/NavigationRegion3D" unique_id=1545631242]
+transform = Transform3D(-0.9989954, 0, 0.04481356, 0, 1, 0, -0.04481356, 0, -0.9989954, -7.5555725, 0, 16.85061)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MAP/NavigationRegion3D/limit3" unique_id=1983887927]
+transform = Transform3D(-0.009383027, 0.06257262, 0.99799645, 0.9998479, -0.014085859, 0.010283619, 0.0147010535, 0.99794126, -0.062430866, -5.6165404, 0, -0.5184779)
+shape = SubResource("WorldBoundaryShape3D_gxb6x")
+
+[node name="Main Text Label" type="Label3D" parent="MAP" unique_id=1672444735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8744605, 6.456507, 0)
+render_priority = 1
+font_size = 133
+
+[node name="Spawner" type="Node3D" parent="MAP" unique_id=282853846 node_paths=PackedStringArray("spawns")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("5_gxgrr")
+enemies = Array[PackedScene]([ExtResource("5_8ap3v")])
+spawns = [NodePath("../../SpawnPoints/Point")]
+player_path = NodePath("../Player")
+
+[node name="SpawnCooldown" type="Timer" parent="MAP/Spawner" unique_id=888038847]
+wait_time = 0.2
+one_shot = true
+
+[node name="SpawnPoints" type="Node3D" parent="." unique_id=469755935]
+
+[node name="Point" type="Node3D" parent="SpawnPoints" unique_id=1300961219]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6661873, 4.6889377, 0.6495714)
+
+[connection signal="timeout" from="MAP/Spawner/SpawnCooldown" to="MAP/Spawner" method="_on_spawn_cooldown_timeout"]

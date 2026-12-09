@@ -3,7 +3,7 @@ extends Node3D
 @export var enemies: Array[PackedScene] = []
 @export var spawns: Array[Node3D] = []
 
-@onready var player = $"../../Player"
+@onready var player = $"../Player" # n é melhor colocar isso como packed scene?
 
 @onready var spawn_cooldown_timer = $SpawnCooldown
 
@@ -11,6 +11,7 @@ extends Node3D
 @export var max_extra := 3.0
 
 @export var player_path: NodePath
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

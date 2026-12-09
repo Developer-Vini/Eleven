@@ -17,12 +17,12 @@
 panorama = ExtResource("2_w7kh3")
 energy_multiplier = 117.49
 
-[sub_resource type="Sky" id="Sky_qfnet"]
+[sub_resource type="Sky" id="Sky_e3hyu"]
 sky_material = SubResource("PanoramaSkyMaterial_w7kh3")
 
 [sub_resource type="Environment" id="Environment_g4v7s"]
 background_mode = 2
-sky = SubResource("Sky_qfnet")
+sky = SubResource("Sky_e3hyu")
 fog_enabled = true
 fog_mode = 1
 fog_light_color = Color(0, 0, 0, 1)

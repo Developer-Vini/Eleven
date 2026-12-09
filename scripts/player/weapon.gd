@@ -33,7 +33,10 @@ func _process(delta: float) -> void:
 	if ammo <= 0:
 		reload()
 
-func shoot() -> void:
+func shoot()-> void:
+	if Global.first_shot == false:
+		Global.first_shot = true
+		Global.first_shot_fired.emit()
 	if !anim.is_playing():
 		anim.play("shoot")
 		ammo -= 1
@@ -61,7 +64,6 @@ func shoot() -> void:
 				target_point = r.to_global(r.target_position)
 
 			bullet_trail.max_distance = r.global_position.distance_to(target_point)
-			
 
 			get_tree().current_scene.add_child(bullet_trail)
 			bullet_trail.global_position = gun_muzzle.global_position

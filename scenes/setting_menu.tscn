@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://gl1jeyifetue"]
+
+[ext_resource type="Texture2D" uid="uid://bd3665nedcup0" path="res://sprites/mainmenu.png" id="1_ogw40"]
+[ext_resource type="Script" uid="uid://ckv5smpuky3gd" path="res://scripts/setting_menu.gd" id="1_vproo"]
+[ext_resource type="FontFile" uid="uid://i2peojl1hxbk" path="res://fonts/augiepixel.ttf" id="2_pgfik"]
+
+[node name="SettingsMenu" type="Control" unique_id=612077776]
+visible = false
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vproo")
+metadata/_edit_use_anchors_ = true
+
+[node name="Background" type="TextureRect" parent="." unique_id=318130672]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_ogw40")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Options" type="VBoxContainer" parent="." unique_id=1057273745]
+layout_mode = 1
+offset_left = 60.0
+offset_top = 70.0
+offset_right = 100.0
+offset_bottom = 110.0
+theme_override_constants/separation = 18
+
+[node name="VolumeLabel" type="Label" parent="Options" unique_id=1023187018]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.28786394, 0.009992966, 0.2577783, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("2_pgfik")
+theme_override_font_sizes/font_size = 45
+text = "Volume"
+
+[node name="SensLabel" type="Label" parent="Options" unique_id=758641915]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.28786394, 0.009992966, 0.2577783, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("2_pgfik")
+theme_override_font_sizes/font_size = 45
+text = "Sensintivity"
+
+[node name="FullscreenLabel" type="Label" parent="Options" unique_id=1182741815]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.28786394, 0.009992966, 0.2577783, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("2_pgfik")
+theme_override_font_sizes/font_size = 45
+text = "fullscreen"
+
+[node name="BackLabel" type="Label" parent="Options" unique_id=2122678059]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.28786394, 0.009992966, 0.2577783, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("2_pgfik")
+theme_override_font_sizes/font_size = 45
+text = "back"
