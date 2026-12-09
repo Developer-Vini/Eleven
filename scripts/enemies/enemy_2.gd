@@ -88,11 +88,9 @@ func _on_shooter_timer_timeout() -> void:
 func _player_is_seen() -> bool:
 	if raycast.is_colliding():
 		var collider = raycast.get_collider()
-		print(collider == player)
 		if collider == player and player_in_area:
 			return true
 		else:
 			return false
 	else:
-		print("nothing")
 		return false

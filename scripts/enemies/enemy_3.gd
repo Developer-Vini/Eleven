@@ -24,6 +24,7 @@ func _physics_process(delta: float):
 	if player_in_range and not is_attacking:
 		attack(player)
 	if not is_attacking and not player_in_range:
+		anim.play("idle")
 		var dir = player.global_position - global_position
 		dir = dir.normalized()
 		velocity = dir * speed

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://0wr4u638o0h1" path="res://scripts/enemies/enemy_1.gd" id="1_a1412"]
 [ext_resource type="Texture2D" uid="uid://uxa0je2vfaw0" path="res://icon.svg" id="1_tcmaw"]
 [ext_resource type="PackedScene" uid="uid://cd3rk0ec1iym1" path="res://scenes/SpatialAudioPlayer3D.tscn" id="3_j430y"]
+[ext_resource type="AudioStream" uid="uid://og7dsdsfcwt8" path="res://sfx/enemySpawn.wav" id="4_j430y"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
 radius = 0.4
@@ -81,14 +82,13 @@ shape = SubResource("SphereShape3D_bf8l3")
 libraries/ = SubResource("AnimationLibrary_dq62l")
 
 [node name="SpatialAudioPlayer3d" parent="." unique_id=508096537 instance=ExtResource("3_j430y")]
-attenuation_model = 2
+stream = ExtResource("4_j430y")
 unit_size = 100.0
-max_db = 6.0
 autoplay = true
-max_distance = 4096.0
+max_distance = 300.0
 update_frequency_seconds = 100.0
 max_reverb_wetness = 100.0
-wall_lowpass_cutoff_amount = 0
+wall_lowpass_cutoff_amount = 200
 
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
 [connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]

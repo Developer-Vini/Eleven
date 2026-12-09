@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://p4huhk2nt0b" path="res://scripts/enemies/enemy_2.gd" id="1_oj22f"]
 [ext_resource type="Texture2D" uid="uid://uxa0je2vfaw0" path="res://icon.svg" id="2_ngklj"]
 [ext_resource type="PackedScene" uid="uid://cd3rk0ec1iym1" path="res://scenes/SpatialAudioPlayer3D.tscn" id="3_4m1wf"]
+[ext_resource type="AudioStream" uid="uid://og7dsdsfcwt8" path="res://sfx/enemySpawn.wav" id="4_4m1wf"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
 radius = 0.4
@@ -85,10 +86,12 @@ libraries/ = SubResource("AnimationLibrary_dq62l")
 [node name="ShooterTimer" type="Timer" parent="." unique_id=1087206201]
 
 [node name="SpatialAudioPlayer3d" parent="." unique_id=508096537 instance=ExtResource("3_4m1wf")]
+stream = ExtResource("4_4m1wf")
 unit_size = 100.0
 autoplay = true
-max_distance = 4096.0
+max_distance = 300.0
 max_raycast_distance = 300.0
+wall_lowpass_cutoff_amount = 200
 
 [node name="RayCast3D" type="RayCast3D" parent="." unique_id=1398816765]
 target_position = Vector3(0, 0, -100)
