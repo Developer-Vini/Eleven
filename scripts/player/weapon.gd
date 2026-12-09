@@ -1,5 +1,4 @@
 extends Node3D
-@onready var aim = $"../../Aim"
 
 @onready var anim = $GunAnimationPlayer
 

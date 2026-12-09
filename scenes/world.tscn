@@ -66,24 +66,29 @@ script = ExtResource("1_71j4m")
 
 [node name="MAP" type="Node3D" parent="." unique_id=151393038]
 
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="MAP" unique_id=2089226270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14.745504, 0)
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="MAP" unique_id=1701830124]
 environment = SubResource("Environment_g4v7s")
 
 [node name="Player" parent="MAP" unique_id=69309832 instance=ExtResource("1_nnsk1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6664486, 5.9392366, 12.286918)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 20, 0)
+floor_max_angle = 1.0471976
+floor_snap_length = 0.5
 health = 10.0
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="MAP" unique_id=1579168804]
 navigation_mesh = SubResource("NavigationMesh_rwgxs")
 
 [node name="JumpPad" parent="MAP/NavigationRegion3D" unique_id=1038982411 node_paths=PackedStringArray("player") instance=ExtResource("4_e3hyu")]
-transform = Transform3D(10.750926, 0, 0, 0, 0.17999998, 0, 0, 0, 2.1735864, 10.222404, 1.5, 6.581457)
+transform = Transform3D(10.750926, 0, 0, 0, 0.17999998, 0, 0, 0, 2.1735864, 10.222404, 1.0286393, 6.581457)
 collision_mask = 7
 force = 18.0
 player = NodePath("../../Player")
 
 [node name="JumpPad2" parent="MAP/NavigationRegion3D" unique_id=495718175 node_paths=PackedStringArray("player") instance=ExtResource("4_e3hyu")]
-transform = Transform3D(7.931488, 0, 0, 0, 0.17999998, 0, 0, 0, 2.1735864, -9.834221, 1.5, -14.418543)
+transform = Transform3D(7.931488, 0, 0, 0, 0.17999998, 0, 0, 0, 2.1735864, -9.834221, 1.1063898, -14.418543)
 collision_mask = 7
 force = 18.0
 player = NodePath("../../Player")

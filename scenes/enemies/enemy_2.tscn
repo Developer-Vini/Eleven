@@ -9,7 +9,7 @@ radius = 0.4
 height = 1.7
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_g4v7s"]
-radius = 7.4173
+radius = 11.417877
 
 [sub_resource type="Animation" id="Animation_a1412"]
 length = 0.001
