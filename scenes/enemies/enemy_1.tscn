@@ -61,7 +61,7 @@ _data = {
 
 [node name="Enemy1" type="CharacterBody3D" unique_id=1212307827 node_paths=PackedStringArray("blood_effect") groups=["enemies"]]
 collision_layer = 4
-collision_mask = 15
+collision_mask = 9
 script = ExtResource("1_a1412")
 speed = 4.0
 health = 2
@@ -106,7 +106,7 @@ autoplay = true
 max_distance = 300.0
 update_frequency_seconds = 100.0
 max_reverb_wetness = 100.0
-wall_lowpass_cutoff_amount = 200
+wall_lowpass_cutoff_amount = 100
 
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
 [connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]
