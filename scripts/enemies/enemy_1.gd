@@ -39,31 +39,41 @@ func _ready() -> void:
 	player = get_node(player_path)
 
 func _physics_process(delta: float):
-	velocity += get_gravity() * delta
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+
 	if is_leaping:
-		velocity = leap_dir * leaping_speed
-		velocity.y += get_gravity().y * delta # mantém a gravidade se quiser
-		move_and_slide()
+		velocity.x = leap_dir.x * leaping_speed
+		velocity.z = leap_dir.z * leaping_speed
 		
 		leaping_timer -= delta
 		if leaping_timer <= 0.0:
 			is_leaping = false
 			is_attacking = false
+			velocity.x = 0
+			velocity.z = 0
 			if player_in_attack_range:
 				player.take_damage(1)
-			#await get_tree().create_timer(1.0).timeout
 			leaping_cooldown_timer = leaping_cooldown
-		return
-	if player_in_sight and not is_attacking and leaping_cooldown_timer <= 0:
-		attack(player, delta)
-	if not is_leaping:
+			
+	else:
 		leaping_cooldown_timer -= delta
-	if not is_attacking and not player_in_sight:
-		velocity = Vector3.ZERO
-		nav_agent.set_target_position(player.global_position + (player.velocity * 0.5))
-		var next_position = nav_agent.get_next_path_position()
-		velocity = (next_position - global_transform.origin).normalized() * speed
-		move_and_slide()
+		
+		if player_in_sight and not is_attacking and leaping_cooldown_timer <= 0:
+			attack(player, delta)
+			
+		elif not is_attacking and not player_in_sight:
+			nav_agent.set_target_position(player.global_position + (player.velocity * 0.5))
+			var next_position = nav_agent.get_next_path_position()
+			var dir = (next_position - global_transform.origin).normalized()
+			
+			velocity.x = dir.x * speed
+			velocity.z = dir.z * speed
+		else:
+			velocity.x = move_toward(velocity.x, 0, speed)
+			velocity.z = move_toward(velocity.z, 0, speed)
+
+	move_and_slide()
 
 func take_damage(amount: float) -> void:
 	blood_effect.restart()

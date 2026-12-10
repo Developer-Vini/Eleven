@@ -56,10 +56,10 @@ cap_bottom = false
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4wyf3"]
 shader = ExtResource("4_k0juu")
-shader_parameter/vignette_color = Color(0.7, 0, 0, 1)
+shader_parameter/vignette_color = Color(0.87, 0, 0, 1)
 shader_parameter/radius = 1.5
-shader_parameter/softness = 1.0
-shader_parameter/intensity = 0.1870000088825
+shader_parameter/softness = 0.51500002376398
+shader_parameter/intensity = 1.0
 
 [node name="world" type="Node3D" unique_id=254903901]
 script = ExtResource("1_71j4m")
