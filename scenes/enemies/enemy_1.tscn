@@ -2,12 +2,13 @@
 
 [ext_resource type="Script" uid="uid://0wr4u638o0h1" path="res://scripts/enemies/enemy_1.gd" id="1_a1412"]
 [ext_resource type="Texture2D" uid="uid://uxa0je2vfaw0" path="res://icon.svg" id="1_tcmaw"]
+[ext_resource type="PackedScene" uid="uid://b6ul16p086iy0" path="res://scenes/blood.tscn" id="2_wjupi"]
 [ext_resource type="PackedScene" uid="uid://cd3rk0ec1iym1" path="res://scenes/SpatialAudioPlayer3D.tscn" id="3_j430y"]
 [ext_resource type="AudioStream" uid="uid://og7dsdsfcwt8" path="res://sfx/enemySpawn.wav" id="4_j430y"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
-radius = 0.4
-height = 1.7
+radius = 0.815
+height = 1.78
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_bf8l3"]
 radius = 1.7127963
@@ -55,12 +56,16 @@ _data = {
 &"idle": SubResource("Animation_dq62l")
 }
 
-[node name="Enemy1" type="CharacterBody3D" unique_id=1212307827]
+[node name="Enemy1" type="CharacterBody3D" unique_id=1212307827 node_paths=PackedStringArray("blood_effect")]
 collision_layer = 4
 collision_mask = 15
 script = ExtResource("1_a1412")
 speed = 10.0
 health = 40
+blood_effect = NodePath("GPUParticles3D")
+death_effect = ExtResource("2_wjupi")
+
+[node name="GPUParticles3D" parent="." unique_id=625253012 instance=ExtResource("2_wjupi")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=925434814]
 shape = SubResource("CapsuleShape3D_g4v7s")

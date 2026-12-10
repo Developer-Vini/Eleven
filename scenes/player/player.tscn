@@ -215,7 +215,7 @@ weapon_rotation_amount = 0.1
 [node name="WeaponHolder" type="Node3D" parent="SpringArm3D/CameraHolder/Camera3D" unique_id=325989281 node_paths=PackedStringArray("gun_muzzle")]
 script = ExtResource("3_qhqgy")
 damage = 7
-spread = 15
+spread = 10
 gun_muzzle = NodePath("Muzzle")
 bullet_trail_prefab = ExtResource("4_h17s1")
 
@@ -276,6 +276,36 @@ collision_mask = 13
 hit_from_inside = true
 
 [node name="Aim6" type="RayCast3D" parent="SpringArm3D/CameraHolder/RayContainer" unique_id=1368945118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+target_position = Vector3(0, 0, -1000000)
+collision_mask = 13
+hit_from_inside = true
+
+[node name="Aim7" type="RayCast3D" parent="SpringArm3D/CameraHolder/RayContainer" unique_id=1386707037]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+target_position = Vector3(0, 0, -1000000)
+collision_mask = 13
+hit_from_inside = true
+
+[node name="Aim8" type="RayCast3D" parent="SpringArm3D/CameraHolder/RayContainer" unique_id=43388019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+target_position = Vector3(0, 0, -1000000)
+collision_mask = 13
+hit_from_inside = true
+
+[node name="Aim9" type="RayCast3D" parent="SpringArm3D/CameraHolder/RayContainer" unique_id=668633835]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+target_position = Vector3(0, 0, -1000000)
+collision_mask = 13
+hit_from_inside = true
+
+[node name="Aim10" type="RayCast3D" parent="SpringArm3D/CameraHolder/RayContainer" unique_id=1069069460]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+target_position = Vector3(0, 0, -1000000)
+collision_mask = 13
+hit_from_inside = true
+
+[node name="Aim11" type="RayCast3D" parent="SpringArm3D/CameraHolder/RayContainer" unique_id=2056325009]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
 target_position = Vector3(0, 0, -1000000)
 collision_mask = 13

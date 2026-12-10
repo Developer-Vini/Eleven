@@ -2,36 +2,39 @@
 
 [ext_resource type="Script" uid="uid://p4huhk2nt0b" path="res://scripts/enemies/enemy_2.gd" id="1_oj22f"]
 [ext_resource type="Texture2D" uid="uid://dl1r58x6xjeia" path="res://sprites/enemies/Skeleton-Sheet.png" id="2_4m1wf"]
+[ext_resource type="PackedScene" uid="uid://b6ul16p086iy0" path="res://scenes/blood.tscn" id="2_voq6e"]
 [ext_resource type="PackedScene" uid="uid://cd3rk0ec1iym1" path="res://scenes/SpatialAudioPlayer3D.tscn" id="3_4m1wf"]
 [ext_resource type="Texture2D" uid="uid://bg78jsl8s2hlw" path="res://sprites/enemies/head.png" id="3_m80vh"]
 [ext_resource type="AudioStream" uid="uid://og7dsdsfcwt8" path="res://sfx/enemySpawn.wav" id="4_4m1wf"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
+radius = 0.8
+height = 2.2685547
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_g4v7s"]
 radius = 20.053196
 
 [sub_resource type="Animation" id="Animation_a1412"]
 length = 0.001
-tracks/0/type = "scale_3d"
+tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite3D")
+tracks/0/path = NodePath("Sprite3D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
-tracks/0/keys = PackedFloat32Array(0, 1, 1, 1, 1)
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite3D:frame")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
+tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
+"update": 0,
 "values": [0]
 }
+tracks/1/type = "scale_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite3D")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 1, 1, 1)
 
 [sub_resource type="Animation" id="Animation_ejytf"]
 resource_name = "attack"
@@ -41,7 +44,7 @@ tracks/0/imported = false
 tracks/0/enabled = true
 tracks/0/path = NodePath("Sprite3D")
 tracks/0/interp = 2
-tracks/0/loop_wrap = false
+tracks/0/loop_wrap = true
 tracks/0/keys = PackedFloat32Array(0.033333335, 1, 1, 1, 1, 0.13333336, 1, 0.825, 3.64, 1, 0.23333335, 1, 1.32, 0.64, 1, 0.36666667, 1, 1, 1, 1)
 
 [sub_resource type="Animation" id="Animation_dq62l"]
@@ -52,11 +55,11 @@ tracks/0/imported = false
 tracks/0/enabled = true
 tracks/0/path = NodePath("Sprite3D:frame")
 tracks/0/interp = 1
-tracks/0/loop_wrap = false
+tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.13333334, 0.26666668, 0.4, 0.53333336),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 1,
+"update": 0,
 "values": [0, 1, 2, 3, 2]
 }
 
@@ -67,7 +70,7 @@ _data = {
 &"idle": SubResource("Animation_dq62l")
 }
 
-[node name="Enemy2" type="CharacterBody3D" unique_id=1212307827 node_paths=PackedStringArray("bullet_pos")]
+[node name="Enemy2" type="CharacterBody3D" unique_id=1212307827 node_paths=PackedStringArray("blood_effect", "bullet_pos")]
 collision_layer = 4
 collision_mask = 15
 floor_max_angle = 1.0471976
@@ -76,10 +79,14 @@ script = ExtResource("1_oj22f")
 speed = 6.0
 health = 30
 step_out_delay = 0.5
+blood_effect = NodePath("GPUParticles3D")
+death_effect = ExtResource("2_voq6e")
 bullet_pos = NodePath("BulletSpawnPos")
 
+[node name="GPUParticles3D" parent="." unique_id=625253012 instance=ExtResource("2_voq6e")]
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=925434814]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83126104, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9655384, 0)
 shape = SubResource("CapsuleShape3D_g4v7s")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1624836319]
