@@ -59,6 +59,7 @@ var mouse_delta := Vector2.ZERO
 var pitch: float = 0.0
 
 func _ready() -> void:
+	mouse_sensitivity = Global.sensi
 	if Global.paused:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	else:
