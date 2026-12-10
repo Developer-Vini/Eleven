@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://br6mjmqupuxpr" path="res://Global.gd" id="8_4mrxx"]
 [ext_resource type="PackedScene" uid="uid://8v07gqqyrjil" path="res://scenes/enemies/enemy_3.tscn" id="8_q5onr"]
 [ext_resource type="Texture2D" uid="uid://4tq8nvacm0u3" path="res://sprites/Map Textures/Dark/texture_05.png" id="8_w7kh3"]
+[ext_resource type="PackedScene" uid="uid://7laps5hlcqys" path="res://scenes/enemies/enemy_4.tscn" id="9_o8fc1"]
 [ext_resource type="Script" uid="uid://b15drdvx3xqyh" path="res://addons/csg_blockout/scripts/csg_stairs_3d.gd" id="9_q5onr"]
 [ext_resource type="Script" uid="uid://bebaanpxrudaw" path="res://scripts/gameover.gd" id="12_jhx03"]
 
@@ -99,7 +100,7 @@ player = NodePath("../../Player")
 [node name="Spawner" type="Node3D" parent="MAP/NavigationRegion3D" unique_id=1270851399 node_paths=PackedStringArray("spawns")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 script = ExtResource("6_i7141")
-enemies = Array[PackedScene]([ExtResource("3_4wyf3"), ExtResource("5_qfnet"), ExtResource("8_q5onr")])
+enemies = Array[PackedScene]([ExtResource("3_4wyf3"), ExtResource("5_qfnet"), ExtResource("8_q5onr"), ExtResource("9_o8fc1")])
 spawns = [NodePath("../SpawnPoints/Point"), NodePath("../SpawnPoints/Point2"), NodePath("../SpawnPoints/Point3"), NodePath("../SpawnPoints/Point4"), NodePath("../SpawnPoints/Point5"), NodePath("../SpawnPoints/Point6"), NodePath("../SpawnPoints/Point7"), NodePath("../SpawnPoints/Point8"), NodePath("../SpawnPoints/Point9"), NodePath("../SpawnPoints/Point10")]
 base_interval = 0.2
 max_extra = 2.0

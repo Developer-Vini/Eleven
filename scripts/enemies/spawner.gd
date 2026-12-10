@@ -38,10 +38,13 @@ func spawn_enemy() -> void:
 		return
 	var random_enemy = randi_range(0, enemies.size() - 1)
 	var enemy_to_spawn = enemies[random_enemy]
+	if enemy_to_spawn == enemies[3] and all_enemies.size() < 1: #the support enemy
+		return
 	var enemy_instance = enemy_to_spawn.instantiate()
 	var random_spawn = randi_range(0, spawns.size() - 1)
 	var pos_to_spawn = spawns[random_spawn].position
 	
+
 	enemy_instance.player_path = player_path
 	
 	get_parent().add_child(enemy_instance)

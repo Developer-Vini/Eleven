@@ -68,7 +68,7 @@ _data = {
 &"idle": SubResource("Animation_dq62l")
 }
 
-[node name="Enemy2" type="CharacterBody3D" unique_id=1212307827 node_paths=PackedStringArray("blood_effect", "bullet_pos")]
+[node name="Enemy2" type="CharacterBody3D" unique_id=1212307827 node_paths=PackedStringArray("blood_effect", "bullet_pos") groups=["enemies"]]
 collision_layer = 4
 collision_mask = 15
 floor_max_angle = 1.0471976
