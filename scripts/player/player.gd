@@ -131,5 +131,5 @@ func take_damage(amount: float):
 	health -= amount
 
 func _on_weapon_holder_killed_enemy() -> void:
-	health += 0.2
+	health += 0.5
 	health = clampf(health, 0, 11)

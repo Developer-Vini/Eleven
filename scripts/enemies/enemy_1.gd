@@ -8,7 +8,17 @@ var player = null
 
 @export var player_path: NodePath
 
-@onready var attack_collider = $Area3D/AttackCollider
+@export var leaping_speed: float = 20
+@export var leaping_duration: float = 0.5  
+@export var leaping_cooldown: float = 1
+var leaping_cooldown_timer: float = 0
+var leaping_timer: float = 0
+var is_leaping = false
+var leap_dir: Vector3 = Vector3.ZERO
+
+@onready var sight_collider = $Area3D/SightCollider
+
+@onready var damage_collider = $Area3D2/AttackCollider
 
 @onready var nav_agent = $NavigationAgent3D
 
@@ -20,16 +30,35 @@ var player = null
 
 var is_attacking = false
 
-var player_in_range = false
+var player_in_sight = false
+
+var player_in_attack_range = false
+
 
 func _ready() -> void:
 	player = get_node(player_path)
 
 func _physics_process(delta: float):
 	velocity += get_gravity() * delta
-	if player_in_range and not is_attacking:
-		attack(player)
-	if not is_attacking and not player_in_range:
+	if is_leaping:
+		velocity = leap_dir * leaping_speed
+		velocity.y += get_gravity().y * delta # mantém a gravidade se quiser
+		move_and_slide()
+		
+		leaping_timer -= delta
+		if leaping_timer <= 0.0:
+			is_leaping = false
+			is_attacking = false
+			if player_in_attack_range:
+				player.take_damage(1)
+			#await get_tree().create_timer(1.0).timeout
+			leaping_cooldown_timer = leaping_cooldown
+		return
+	if player_in_sight and not is_attacking and leaping_cooldown_timer <= 0:
+		attack(player, delta)
+	if not is_leaping:
+		leaping_cooldown_timer -= delta
+	if not is_attacking and not player_in_sight:
 		velocity = Vector3.ZERO
 		nav_agent.set_target_position(player.global_position + (player.velocity * 0.5))
 		var next_position = nav_agent.get_next_path_position()
@@ -48,20 +77,35 @@ func take_damage(amount: float) -> void:
 		self.get_parent().add_child(effect_instance)
 		queue_free()
 
-func attack(target):
-	
+func attack(target, delta):
 	is_attacking = true
 	anim.play("attack")
 	await anim.animation_finished
-	if player_in_range:
-		target.take_damage(1)
-	is_attacking = false
+	
+	if not is_inside_tree():
+		return
+		
+	leap_dir = global_position.direction_to(target.global_position)
+	leap_dir.y = 0
+	leap_dir = leap_dir.normalized()
+	
+	leaping_timer = leaping_duration
+	is_leaping = true
 
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if body == player:
-		player_in_range = true
+		player_in_sight = true
 
 func _on_area_3d_body_exited(body: Node3D) -> void:
 	if body == player:
-		player_in_range = false
+		player_in_sight = false
+
+func _on_area_3d_2_body_entered(body: Node3D) -> void:
+	if body == player:
+		player_in_attack_range = true
+
+
+func _on_area_3d_2_body_exited(body: Node3D) -> void:
+	if body == player:
+		player_in_attack_range = false

@@ -215,7 +215,7 @@ weapon_rotation_amount = 0.1
 
 [node name="WeaponHolder" type="Node3D" parent="SpringArm3D/CameraHolder/Camera3D" unique_id=325989281 node_paths=PackedStringArray("gun_muzzle")]
 script = ExtResource("3_qhqgy")
-damage = 0.5
+damage = 0.25
 spread = 10
 gun_muzzle = NodePath("Muzzle")
 bullet_trail_prefab = ExtResource("4_h17s1")

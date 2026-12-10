@@ -11,7 +11,10 @@ radius = 0.815
 height = 1.78
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_bf8l3"]
-radius = 1.7127963
+radius = 4.386288
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_g4v7s"]
+radius = 1.875405
 
 [sub_resource type="Animation" id="Animation_a1412"]
 length = 0.001
@@ -60,7 +63,10 @@ _data = {
 collision_layer = 4
 collision_mask = 15
 script = ExtResource("1_a1412")
-speed = 10.0
+speed = 4.0
+health = 2
+leaping_speed = 30.0
+leaping_duration = 0.2
 blood_effect = NodePath("GPUParticles3D")
 death_effect = ExtResource("2_wjupi")
 
@@ -80,8 +86,15 @@ texture = ExtResource("1_tcmaw")
 collision_layer = 4
 collision_mask = 2
 
-[node name="AttackCollider" type="CollisionShape3D" parent="Area3D" unique_id=1610382895]
+[node name="SightCollider" type="CollisionShape3D" parent="Area3D" unique_id=1610382895]
 shape = SubResource("SphereShape3D_bf8l3")
+
+[node name="Area3D2" type="Area3D" parent="." unique_id=766116570]
+collision_layer = 4
+collision_mask = 2
+
+[node name="AttackCollider" type="CollisionShape3D" parent="Area3D2" unique_id=704364239]
+shape = SubResource("SphereShape3D_g4v7s")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1557121185]
 libraries/ = SubResource("AnimationLibrary_dq62l")
@@ -97,3 +110,5 @@ wall_lowpass_cutoff_amount = 200
 
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
 [connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]
+[connection signal="body_entered" from="Area3D2" to="." method="_on_area_3d_2_body_entered"]
+[connection signal="body_exited" from="Area3D2" to="." method="_on_area_3d_2_body_exited"]

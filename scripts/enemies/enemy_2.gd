@@ -83,7 +83,7 @@ func attack(target):
 	await anim.animation_finished
 	instance_bullet = bullet.instantiate()
 	instance_bullet.position = bullet_pos.global_transform.origin
-	instance_bullet.direction = (player.global_position - global_position).normalized()
+	instance_bullet.direction = (player.global_position - bullet_pos.global_position).normalized()
 	get_parent().add_child(instance_bullet)
 	anim.play("RESET")
 	is_shooting = false
