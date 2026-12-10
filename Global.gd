@@ -6,7 +6,7 @@ signal first_shot_fired
 @onready var player_level
 signal tut_done
 signal killed_3
-
+var paused := false
 func _process(delta: float) -> void:
 #	player_level = player.health / 10
 	pass
