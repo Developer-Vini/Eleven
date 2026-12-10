@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://c8ic2xelqunc6" path="res://scripts/player/camera_effects.gd" id="2_g2els"]
 [ext_resource type="Script" uid="uid://bkivmtv1w4bnk" path="res://scripts/player/weapon.gd" id="3_qhqgy"]
 [ext_resource type="PackedScene" uid="uid://bm75mo4dcm2ck" path="res://scenes/player/bullet_trail.tscn" id="4_h17s1"]
-[ext_resource type="Texture2D" uid="uid://ca0q1yo4xr0i1" path="res://sprites/player/weapon-Sheet.png" id="4_lvxji"]
+[ext_resource type="Texture2D" uid="uid://b5mippr64e5le" path="res://sprites/player/guitar.png" id="5_h17s1"]
 [ext_resource type="Shader" uid="uid://rjm0q4qj0h70" path="res://scenes/player/crt.gdshader" id="5_p47bc"]
 [ext_resource type="Texture2D" uid="uid://cw57uj0wgy1bq" path="res://sprites/Map Textures/Green/texture_01.png" id="5_qek5x"]
 [ext_resource type="AudioStream" uid="uid://xyd50vl4dbrf" path="res://sfx/Boom2.wav" id="6_5gtgg"]
@@ -164,14 +164,15 @@ _data = {
 shader = ExtResource("5_p47bc")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_yf5fn"]
-size = Vector2(640, 360)
-center_offset = Vector3(320, 180, 0)
+size = Vector2(680, 360)
+center_offset = Vector3(340, 180, 0)
 orientation = 2
 
 [node name="Player" type="CharacterBody3D" unique_id=69309832 node_paths=PackedStringArray("label")]
 collision_layer = 2
 collision_mask = 13
 floor_max_angle = 1.0471976
+platform_floor_layers = 4294967291
 script = ExtResource("1_3vyb7")
 walk_speed = 8.0
 ground_acceleration = 35.0
@@ -214,18 +215,17 @@ weapon_rotation_amount = 0.1
 
 [node name="WeaponHolder" type="Node3D" parent="SpringArm3D/CameraHolder/Camera3D" unique_id=325989281 node_paths=PackedStringArray("gun_muzzle")]
 script = ExtResource("3_qhqgy")
-damage = 7
+damage = 0.5
 spread = 10
 gun_muzzle = NodePath("Muzzle")
 bullet_trail_prefab = ExtResource("4_h17s1")
 
 [node name="Weapon" type="Sprite3D" parent="SpringArm3D/CameraHolder/Camera3D/WeaponHolder" unique_id=421523457]
 transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 1, 1.6, -1.8, -1.5)
-offset = Vector2(-100, 180)
+offset = Vector2(-100, 100)
 no_depth_test = true
 texture_filter = 0
-texture = ExtResource("4_lvxji")
-vframes = 3
+texture = ExtResource("5_h17s1")
 
 [node name="MuzzleFlash" type="Sprite3D" parent="SpringArm3D/CameraHolder/Camera3D/WeaponHolder/Weapon" unique_id=1698253437]
 transform = Transform3D(0.0424335, 3.7252903e-09, 0, -1.8626451e-09, 0.03582285, 0, 0, 0, 1, -0.8466661, 1.3239653, -0.02702117)

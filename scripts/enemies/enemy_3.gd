@@ -33,7 +33,8 @@ func _physics_process(delta: float):
 		velocity = dir * speed
 		move_and_slide()
 
-func take_damage(amount: int) -> void:
+func take_damage(amount: float) -> void:
+	blood_effect.restart()
 	blood_effect.emitting = true
 	health -= amount
 	if health <= 0:

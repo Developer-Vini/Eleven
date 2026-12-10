@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://8v07gqqyrjil" path="res://scenes/enemies/enemy_3.tscn" id="8_q5onr"]
 [ext_resource type="Texture2D" uid="uid://4tq8nvacm0u3" path="res://sprites/Map Textures/Dark/texture_05.png" id="8_w7kh3"]
 [ext_resource type="Script" uid="uid://b15drdvx3xqyh" path="res://addons/csg_blockout/scripts/csg_stairs_3d.gd" id="9_q5onr"]
+[ext_resource type="Script" uid="uid://bebaanpxrudaw" path="res://scripts/gameover.gd" id="12_jhx03"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_w7kh3"]
 panorama = ExtResource("2_w7kh3")
@@ -71,13 +72,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14.745504, 0)
 [node name="WorldEnvironment" type="WorldEnvironment" parent="MAP" unique_id=1701830124]
 environment = SubResource("Environment_g4v7s")
 
-[node name="Player" parent="MAP" unique_id=69309832 instance=ExtResource("1_nnsk1")]
+[node name="Player" parent="MAP" unique_id=69309832 node_paths=PackedStringArray("gameover_screen") instance=ExtResource("1_nnsk1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 20, 0)
 floor_snap_length = 0.5
 dash_speed = 10.0
 slide_deceleration = 12.0
 slope_speed_multiplier = 2.0
 health = 10.0
+gameover_screen = NodePath("../../UI/Gameover")
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="MAP" unique_id=1579168804]
 navigation_mesh = SubResource("NavigationMesh_rwgxs")
@@ -85,13 +87,13 @@ navigation_mesh = SubResource("NavigationMesh_rwgxs")
 [node name="JumpPad" parent="MAP/NavigationRegion3D" unique_id=1038982411 node_paths=PackedStringArray("player") instance=ExtResource("4_e3hyu")]
 transform = Transform3D(10.750926, 0, 0, 0, 0.17999998, 0, 0, 0, 2.1735864, 10.222404, 1.0286393, 6.581457)
 collision_mask = 7
-force = 18.0
+force = 14.0
 player = NodePath("../../Player")
 
 [node name="JumpPad2" parent="MAP/NavigationRegion3D" unique_id=495718175 node_paths=PackedStringArray("player") instance=ExtResource("4_e3hyu")]
 transform = Transform3D(7.931488, 0, 0, 0, 0.17999998, 0, 0, 0, 2.1735864, -9.834221, 1.1063898, -14.418543)
 collision_mask = 7
-force = 18.0
+force = 14.0
 player = NodePath("../../Player")
 
 [node name="Spawner" type="Node3D" parent="MAP/NavigationRegion3D" unique_id=1270851399 node_paths=PackedStringArray("spawns")]
@@ -99,7 +101,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 script = ExtResource("6_i7141")
 enemies = Array[PackedScene]([ExtResource("3_4wyf3"), ExtResource("5_qfnet"), ExtResource("8_q5onr")])
 spawns = [NodePath("../SpawnPoints/Point"), NodePath("../SpawnPoints/Point2"), NodePath("../SpawnPoints/Point3"), NodePath("../SpawnPoints/Point4"), NodePath("../SpawnPoints/Point5"), NodePath("../SpawnPoints/Point6"), NodePath("../SpawnPoints/Point7"), NodePath("../SpawnPoints/Point8"), NodePath("../SpawnPoints/Point9"), NodePath("../SpawnPoints/Point10")]
-base_interval = 0.5
+base_interval = 0.2
 max_extra = 2.0
 player_path = NodePath("../../Player")
 
@@ -578,9 +580,36 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
+[node name="Gameover" type="Control" parent="UI" unique_id=1756677042]
+process_mode = 2
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("12_jhx03")
+
+[node name="Retry" type="Button" parent="UI/Gameover" unique_id=1655450854]
+layout_mode = 0
+offset_left = 300.0
+offset_top = 230.0
+offset_right = 356.0
+offset_bottom = 261.0
+text = "RETRY"
+
+[node name="Quit" type="Button" parent="UI/Gameover" unique_id=805847166]
+layout_mode = 0
+offset_left = 302.0
+offset_top = 280.0
+offset_right = 358.0
+offset_bottom = 311.0
+text = "QUIT
+"
+
 [node name="LevelControl" type="Node" parent="." unique_id=1045433958 node_paths=PackedStringArray("player")]
 script = ExtResource("8_4mrxx")
 player = NodePath("../MAP/Player")
 
 [connection signal="player_hit" from="MAP/Player" to="." method="_on_player_player_hit"]
 [connection signal="timeout" from="MAP/NavigationRegion3D/Spawner/SpawnCooldown" to="MAP/NavigationRegion3D/Spawner" method="_on_spawn_cooldown_timeout"]
+[connection signal="pressed" from="UI/Gameover/Retry" to="UI/Gameover" method="_on_retry_pressed"]
+[connection signal="pressed" from="UI/Gameover/Quit" to="UI/Gameover" method="_on_quit_pressed"]

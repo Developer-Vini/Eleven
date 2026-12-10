@@ -32,10 +32,16 @@ var is_sliding: bool = false
 
 #signal
 
+@export var gameover_screen: Control
 signal player_hit
 
 func _physics_process(delta: float) -> void:
 	health -= (delta /2)
+	if health <= 0:
+		gameover_screen.visible = true
+		Global.paused = true
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		get_tree().paused = true
 	update_airborne_state(delta)
 	handle_jump()
 	update_dash_cooldown(delta)
@@ -123,9 +129,7 @@ func start_slide() -> void:
 func take_damage(amount: float):
 	emit_signal("player_hit")
 	health -= amount
-	if health <= 0:
-		print("Player has died.")
-		# game over signal
 
 func _on_weapon_holder_killed_enemy() -> void:
-	health = clamp(health + 1, 0, 11)
+	health += 0.2
+	health = clampf(health, 0, 11)

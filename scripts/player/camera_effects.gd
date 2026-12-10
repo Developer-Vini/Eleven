@@ -83,6 +83,8 @@ func _physics_process(delta: float) -> void:
 	player.move_and_slide()
 
 func _process(delta: float) -> void:
+	if Global.paused:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	var input_dir = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 	trauma = max(trauma - delta * trauma_reduction_rate, 0.0)
 	time += delta

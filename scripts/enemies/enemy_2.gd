@@ -49,7 +49,8 @@ func _physics_process(delta: float):
 		sight_timer = 0.0
 
 	if sight_timer < step_out_delay:
-		#anim.play("idle")
+		
+		anim.play("idle")
 		nav_agent.set_target_position(player.global_transform.origin)
 		var next_position = nav_agent.get_next_path_position()
 		var dir = (next_position - global_transform.origin).normalized()
@@ -64,7 +65,8 @@ func _physics_process(delta: float):
 	
 	move_and_slide()
 
-func take_damage(amount: int) -> void:
+func take_damage(amount: float) -> void:
+	blood_effect.restart()
 	blood_effect.emitting = true
 	health -= amount
 	if health <= 0:
@@ -83,6 +85,7 @@ func attack(target):
 	instance_bullet.position = bullet_pos.global_transform.origin
 	instance_bullet.direction = (player.global_position - global_position).normalized()
 	get_parent().add_child(instance_bullet)
+	anim.play("RESET")
 	is_shooting = false
 
 

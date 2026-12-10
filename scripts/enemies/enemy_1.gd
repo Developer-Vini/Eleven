@@ -36,7 +36,8 @@ func _physics_process(delta: float):
 		velocity = (next_position - global_transform.origin).normalized() * speed
 		move_and_slide()
 
-func take_damage(amount: int) -> void:
+func take_damage(amount: float) -> void:
+	blood_effect.restart()
 	blood_effect.emitting = true
 	health -= amount
 	if health <= 0:
@@ -48,6 +49,7 @@ func take_damage(amount: int) -> void:
 		queue_free()
 
 func attack(target):
+	
 	is_attacking = true
 	anim.play("attack")
 	await anim.animation_finished

@@ -31,6 +31,7 @@ amount = 24
 lifetime = 0.5
 one_shot = true
 explosiveness = 1.0
+randomness = 0.35
 fixed_fps = 60
 process_material = SubResource("ParticleProcessMaterial_n086e")
 draw_pass_1 = SubResource("CylinderMesh_n086e")
