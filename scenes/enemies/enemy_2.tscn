@@ -1,16 +1,15 @@
 [gd_scene format=3 uid="uid://ks00k8omy2hm"]
 
 [ext_resource type="Script" uid="uid://p4huhk2nt0b" path="res://scripts/enemies/enemy_2.gd" id="1_oj22f"]
-[ext_resource type="Texture2D" uid="uid://uxa0je2vfaw0" path="res://icon.svg" id="2_ngklj"]
+[ext_resource type="Texture2D" uid="uid://dl1r58x6xjeia" path="res://sprites/enemies/Skeleton-Sheet.png" id="2_4m1wf"]
 [ext_resource type="PackedScene" uid="uid://cd3rk0ec1iym1" path="res://scenes/SpatialAudioPlayer3D.tscn" id="3_4m1wf"]
+[ext_resource type="Texture2D" uid="uid://bg78jsl8s2hlw" path="res://sprites/enemies/head.png" id="3_m80vh"]
 [ext_resource type="AudioStream" uid="uid://og7dsdsfcwt8" path="res://sfx/enemySpawn.wav" id="4_4m1wf"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
-radius = 0.4
-height = 1.7
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_g4v7s"]
-radius = 17.89494
+radius = 20.053196
 
 [sub_resource type="Animation" id="Animation_a1412"]
 length = 0.001
@@ -21,6 +20,18 @@ tracks/0/path = NodePath("Sprite3D")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = PackedFloat32Array(0, 1, 1, 1, 1)
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite3D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
 
 [sub_resource type="Animation" id="Animation_ejytf"]
 resource_name = "attack"
@@ -35,17 +46,18 @@ tracks/0/keys = PackedFloat32Array(0.033333335, 1, 1, 1, 1, 0.13333336, 1, 0.825
 
 [sub_resource type="Animation" id="Animation_dq62l"]
 resource_name = "idle"
+length = 0.6666667
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite3D:transparent")
+tracks/0/path = NodePath("Sprite3D:frame")
 tracks/0/interp = 1
-tracks/0/loop_wrap = true
+tracks/0/loop_wrap = false
 tracks/0/keys = {
-"times": PackedFloat32Array(),
-"transitions": PackedFloat32Array(),
+"times": PackedFloat32Array(0, 0.13333334, 0.26666668, 0.4, 0.53333336),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
-"values": []
+"values": [0, 1, 2, 3, 2]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_dq62l"]
@@ -55,26 +67,43 @@ _data = {
 &"idle": SubResource("Animation_dq62l")
 }
 
-[node name="Enemy2" type="CharacterBody3D" unique_id=1212307827]
+[node name="Enemy2" type="CharacterBody3D" unique_id=1212307827 node_paths=PackedStringArray("bullet_pos")]
 collision_layer = 4
 collision_mask = 15
+floor_max_angle = 1.0471976
+floor_snap_length = 0.5
 script = ExtResource("1_oj22f")
 speed = 6.0
 health = 30
 step_out_delay = 0.5
+bullet_pos = NodePath("BulletSpawnPos")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=925434814]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83126104, 0)
 shape = SubResource("CapsuleShape3D_g4v7s")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1624836319]
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=19856406]
-modulate = Color(0, 1, 0.16666651, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1812854, 0)
+modulate = Color(0, 1, 0.4666667, 1)
+pixel_size = 0.02
+billboard = 2
+texture_filter = 0
+texture = ExtResource("2_4m1wf")
+hframes = 11
+vframes = 2
+
+[node name="Sprite3D2" type="Sprite3D" parent="." unique_id=438691941]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7238905, 0)
+modulate = Color(0, 1, 0.4666667, 1)
+pixel_size = 0.02
 billboard = 1
 texture_filter = 0
-texture = ExtResource("2_ngklj")
+texture = ExtResource("3_m80vh")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1373435236]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1812854, 0)
 collision_layer = 4
 collision_mask = 2
 
@@ -87,6 +116,7 @@ libraries/ = SubResource("AnimationLibrary_dq62l")
 [node name="ShooterTimer" type="Timer" parent="." unique_id=1087206201]
 
 [node name="SpatialAudioPlayer3d" parent="." unique_id=508096537 instance=ExtResource("3_4m1wf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1812854, 0)
 stream = ExtResource("4_4m1wf")
 unit_size = 100.0
 autoplay = true
@@ -95,9 +125,13 @@ max_raycast_distance = 300.0
 wall_lowpass_cutoff_amount = 200
 
 [node name="RayCast3D" type="RayCast3D" parent="." unique_id=1398816765]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1812854, 0)
 target_position = Vector3(0, 0, -100)
 collision_mask = 3
 collide_with_areas = true
+
+[node name="BulletSpawnPos" type="Marker3D" parent="." unique_id=1726310023]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1277018, 0)
 
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
 [connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]

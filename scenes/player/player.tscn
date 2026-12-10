@@ -8,7 +8,7 @@
 [ext_resource type="Shader" uid="uid://rjm0q4qj0h70" path="res://scenes/player/crt.gdshader" id="5_p47bc"]
 [ext_resource type="Texture2D" uid="uid://cw57uj0wgy1bq" path="res://sprites/Map Textures/Green/texture_01.png" id="5_qek5x"]
 [ext_resource type="AudioStream" uid="uid://xyd50vl4dbrf" path="res://sfx/Boom2.wav" id="6_5gtgg"]
-[ext_resource type="Texture2D" uid="uid://c0oo0csb7kfjl" path="res://sprites/crosshair.png" id="9_5gtgg"]
+[ext_resource type="Texture2D" uid="uid://c0oo0csb7kfjl" path="res://sprites/player/crosshair.png" id="9_5gtgg"]
 [ext_resource type="AudioStream" uid="uid://k35uv1aknlt5" path="res://2026-12-07T22_13_01.039Z.mp3" id="11_je7p5"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]

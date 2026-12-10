@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c0oo0csb7kfjl"
-path="res://.godot/imported/crosshair.png-1281ee32d6777347e0f43a202c603c1b.ctex"
+uid="uid://c0brwk3qqpm0u"
+path="res://.godot/imported/crank.png-c5bb82d4c3622e4eced8cc6ac4da0a00.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/crosshair.png"
-dest_files=["res://.godot/imported/crosshair.png-1281ee32d6777347e0f43a202c603c1b.ctex"]
+source_file="res://sprites/menu/crank.png"
+dest_files=["res://.godot/imported/crank.png-c5bb82d4c3622e4eced8cc6ac4da0a00.ctex"]
 
 [params]
 

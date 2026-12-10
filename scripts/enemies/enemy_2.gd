@@ -9,6 +9,8 @@ var player = null
 @export var player_path: NodePath
 @export var step_out_delay: float = 0.25
 
+@export var bullet_pos: Marker3D
+
 var sight_timer: float = 0.0
 
 @onready var sight_range = $Area3D/SightRange
@@ -32,15 +34,18 @@ var instance_bullet = null
 
 func _ready() -> void:
 	player = get_node(player_path)
+	randomize()
 
 func _physics_process(delta: float):
+	raycast.target_position = (player.global_position - bullet_pos.global_position)
+
 	if _player_is_seen():
 		sight_timer += delta
 	else:
 		sight_timer = 0.0
 
-	raycast.target_position = (player.global_position - global_position)
 	if sight_timer < step_out_delay:
+		#anim.play("idle")
 		nav_agent.set_target_position(player.global_transform.origin)
 		var next_position = nav_agent.get_next_path_position()
 		var dir = (next_position - global_transform.origin).normalized()
@@ -66,7 +71,7 @@ func attack(target):
 	anim.play("attack")
 	await anim.animation_finished
 	instance_bullet = bullet.instantiate()
-	instance_bullet.position = global_transform.origin
+	instance_bullet.position = bullet_pos.global_transform.origin
 	instance_bullet.direction = (player.global_position - global_position).normalized()
 	get_parent().add_child(instance_bullet)
 	is_shooting = false
