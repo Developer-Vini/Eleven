@@ -12,6 +12,8 @@
 [ext_resource type="PackedScene" uid="uid://8v07gqqyrjil" path="res://scenes/enemies/enemy_3.tscn" id="8_q5onr"]
 [ext_resource type="Texture2D" uid="uid://4tq8nvacm0u3" path="res://sprites/PNG/Dark/texture_05.png" id="8_w7kh3"]
 [ext_resource type="Script" uid="uid://b15drdvx3xqyh" path="res://addons/csg_blockout/scripts/csg_stairs_3d.gd" id="9_q5onr"]
+[ext_resource type="ArrayMesh" uid="uid://cg651n8hg8t2o" path="res://sprites/Sem título.obj" id="11_o8fc1"]
+[ext_resource type="Texture2D" uid="uid://b1ew3ne34w1f8" path="res://sprites/PNG/Dark/texture_08.png" id="12_xo05s"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_w7kh3"]
 panorama = ExtResource("2_w7kh3")
@@ -54,6 +56,13 @@ bottom_radius = 50.0
 height = 50.0
 radial_segments = 12
 cap_bottom = false
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v86rl"]
+albedo_color = Color(0, 1, 1, 1)
+albedo_texture = ExtResource("12_xo05s")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_13sgg"]
+albedo_color = Color(1, 1, 0.44705883, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4wyf3"]
 shader = ExtResource("4_k0juu")
@@ -557,6 +566,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7166882, 5.7353325, 14.804
 [node name="MeshInstance3D" type="MeshInstance3D" parent="MAP" unique_id=1548438305]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.518127, 0)
 mesh = SubResource("CylinderMesh_g4v7s")
+
+[node name="SemTítulo" type="MeshInstance3D" parent="MAP" unique_id=1267159304]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, -3.6002653, 1.3451942, -3.7209578)
+visible = false
+mesh = ExtResource("11_o8fc1")
+surface_material_override/0 = SubResource("StandardMaterial3D_v86rl")
+surface_material_override/1 = SubResource("StandardMaterial3D_13sgg")
 
 [node name="UI" type="Control" parent="." unique_id=1327562927]
 layout_mode = 3
