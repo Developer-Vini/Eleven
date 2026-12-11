@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://dntlkagf8bl1k"]
 
+[ext_resource type="Script" uid="uid://c4e0yk17ahsnn" path="res://scripts/title_menu.gd" id="1_a2du2"]
 [ext_resource type="Texture2D" uid="uid://bd3665nedcup0" path="res://sprites/menu/mainmenu.png" id="1_she06"]
 [ext_resource type="Texture2D" uid="uid://c0brwk3qqpm0u" path="res://sprites/menu/crank.png" id="2_a2du2"]
+[ext_resource type="FontFile" uid="uid://i2peojl1hxbk" path="res://fonts/augiepixel.ttf" id="4_m3le7"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3swjn"]
 atlas = ExtResource("2_a2du2")
@@ -96,14 +98,15 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_a2du2")
 
 [node name="Background" type="TextureRect" parent="." unique_id=1707418657]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = -0.0328125
-anchor_top = -0.025
-anchor_right = -0.0328125
-anchor_bottom = -0.025
+anchor_left = -0.0203125
+anchor_top = -0.019444445
+anchor_right = -0.0203125
+anchor_bottom = -0.019444445
 offset_left = -3.0
 offset_right = 692.0
 offset_bottom = 393.0
@@ -113,7 +116,37 @@ stretch_mode = 6
 metadata/_edit_use_anchors_ = true
 
 [node name="Dial" type="AnimatedSprite2D" parent="." unique_id=19344484]
-position = Vector2(331, 211)
+position = Vector2(333, 214)
 sprite_frames = SubResource("SpriteFrames_ojgts")
 frame = 10
 frame_progress = 1.0
+
+[node name="Title" type="Label" parent="." unique_id=276148944]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -175.0
+offset_right = 137.0
+offset_bottom = -82.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 1, 0.9843137, 0)
+theme_override_colors/font_outline_color = Color(0.21016464, 8.0703234e-05, 0.24497911, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("4_m3le7")
+theme_override_font_sizes/font_size = 96
+text = "ELEVEN"
+
+[node name="Flash" type="ColorRect" parent="." unique_id=1096963859]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0)

@@ -70,7 +70,7 @@ _data = {
 
 [node name="Enemy2" type="CharacterBody3D" unique_id=1212307827 node_paths=PackedStringArray("blood_effect", "bullet_pos") groups=["enemies"]]
 collision_layer = 4
-collision_mask = 15
+collision_mask = 9
 floor_max_angle = 1.0471976
 floor_snap_length = 0.5
 script = ExtResource("1_oj22f")
@@ -98,8 +98,8 @@ texture = ExtResource("2_4m1wf")
 hframes = 11
 vframes = 3
 
-[node name="Sprite3D2" type="Sprite3D" parent="." unique_id=438691941]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7238905, 0)
+[node name="Sprite3D2" type="Sprite3D" parent="Sprite3D" unique_id=438691941]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.54260516, 0)
 pixel_size = 0.02
 billboard = 1
 texture_filter = 0
@@ -125,7 +125,7 @@ unit_size = 100.0
 autoplay = true
 max_distance = 300.0
 max_raycast_distance = 300.0
-wall_lowpass_cutoff_amount = 200
+wall_lowpass_cutoff_amount = 100
 
 [node name="RayCast3D" type="RayCast3D" parent="." unique_id=1398816765]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1812854, 0)

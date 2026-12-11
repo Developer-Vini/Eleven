@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://b6ul16p086iy0" path="res://scenes/blood.tscn" id="2_gyqao"]
 [ext_resource type="Texture2D" uid="uid://2v7l7pq3b58c" path="res://sprites/enemies/statue.png" id="3_sltgn"]
 [ext_resource type="PackedScene" uid="uid://cd3rk0ec1iym1" path="res://scenes/SpatialAudioPlayer3D.tscn" id="4_hcgqw"]
-[ext_resource type="AudioStream" uid="uid://og7dsdsfcwt8" path="res://sfx/enemySpawn.wav" id="5_n0h4i"]
+[ext_resource type="AudioStream" uid="uid://djpu07k2jta1k" path="res://sfx/coral.wav" id="5_n584k"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
 radius = 0.9975586
@@ -53,10 +53,11 @@ _data = {
 &"idle": SubResource("Animation_dq62l")
 }
 
-[node name="Enemy4" type="CharacterBody3D" unique_id=1212307827 node_paths=PackedStringArray("blood_effect")]
+[node name="Enemy4" type="CharacterBody3D" unique_id=1212307827 node_paths=PackedStringArray("blood_effect") groups=["enemies"]]
 collision_layer = 4
-collision_mask = 15
+collision_mask = 9
 script = ExtResource("1_sltgn")
+health = 2
 blood_effect = NodePath("GPUParticles3D")
 death_effect = ExtResource("2_gyqao")
 
@@ -77,10 +78,10 @@ texture = ExtResource("3_sltgn")
 libraries/ = SubResource("AnimationLibrary_dq62l")
 
 [node name="SpatialAudioPlayer3d" parent="." unique_id=508096537 instance=ExtResource("4_hcgqw")]
-stream = ExtResource("5_n0h4i")
+stream = ExtResource("5_n584k")
 unit_size = 100.0
 autoplay = true
-max_distance = 300.0
+max_distance = 1119.2
 update_frequency_seconds = 100.0
 max_reverb_wetness = 100.0
-wall_lowpass_cutoff_amount = 200
+wall_lowpass_cutoff_amount = 100

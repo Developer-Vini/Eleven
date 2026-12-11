@@ -46,8 +46,10 @@ func change(direction: int) -> void:
 	match selected:
 		0: Settings.master_volume = clampf(snappedf(Settings.master_volume + direction * 0.1, 0.1), 0.0, 1.0);
 		1: Settings.mouse_sensitivity = clampf(snappedf(Settings.mouse_sensitivity + direction * 0.001, 0.001), 0.001, 0.01);
+		
 		2: Settings.fullscreen = not Settings.fullscreen;
 	Settings.apply();
+	Global.sensi = Settings.mouse_sensitivity
 
 func refresh() -> void:
 	var texts: Array[String] = [
