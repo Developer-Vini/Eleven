@@ -37,7 +37,7 @@ signal player_hit
 
 func _physics_process(delta: float) -> void:
 	health -= (delta /2)
-	if health <= 0:
+	if health <= 0 or position.y <-20:
 		gameover_screen.visible = true
 		Global.paused = true
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
