@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://ch7wccc2bcg5n"]
 
 [ext_resource type="Script" uid="uid://b0c18gcqoyjqb" path="res://scripts/map.gd" id="1_65co3"]
-[ext_resource type="Texture2D" uid="uid://72kafe73dluq" path="res://sprites/PNG/Dark/texture_07.png" id="1_fn58k"]
+[ext_resource type="Texture2D" uid="uid://72kafe73dluq" path="res://sprites/Map Textures/Dark/texture_07.png" id="1_fn58k"]
 [ext_resource type="PackedScene" uid="uid://ew5bxhf5atni" path="res://scenes/player/player.tscn" id="2_15jgd"]
 [ext_resource type="AudioStream" uid="uid://cvomqocka5bf8" path="res://sfx/tut_song.mp3" id="2_wd5x6"]
 [ext_resource type="PackedScene" uid="uid://cfdas211me32a" path="res://scenes/enemies/enemy_1.tscn" id="5_8ap3v"]
 [ext_resource type="Script" uid="uid://ebjti2orha5p" path="res://scripts/spawner_alt.gd" id="5_gxgrr"]
-[ext_resource type="Texture2D" uid="uid://4tq8nvacm0u3" path="res://sprites/PNG/Dark/texture_05.png" id="7_y6qrh"]
+[ext_resource type="Texture2D" uid="uid://4tq8nvacm0u3" path="res://sprites/Map Textures/Dark/texture_05.png" id="7_y6qrh"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_15jgd"]
 panorama = ExtResource("1_fn58k")

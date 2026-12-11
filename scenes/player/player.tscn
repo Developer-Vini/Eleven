@@ -4,12 +4,12 @@
 [ext_resource type="Script" uid="uid://c8ic2xelqunc6" path="res://scripts/player/camera_effects.gd" id="2_g2els"]
 [ext_resource type="Script" uid="uid://bkivmtv1w4bnk" path="res://scripts/player/weapon.gd" id="3_qhqgy"]
 [ext_resource type="PackedScene" uid="uid://bm75mo4dcm2ck" path="res://scenes/player/bullet_trail.tscn" id="4_h17s1"]
-[ext_resource type="Texture2D" uid="uid://ca0q1yo4xr0i1" path="res://sprites/player/weapon-Sheet.png" id="4_lvxji"]
+[ext_resource type="Texture2D" uid="uid://b5mippr64e5le" path="res://sprites/player/guitar.png" id="5_h17s1"]
 [ext_resource type="Shader" uid="uid://rjm0q4qj0h70" path="res://scenes/player/crt.gdshader" id="5_p47bc"]
-[ext_resource type="Texture2D" uid="uid://cw57uj0wgy1bq" path="res://sprites/PNG/Green/texture_01.png" id="5_qek5x"]
+[ext_resource type="Texture2D" uid="uid://cw57uj0wgy1bq" path="res://sprites/Map Textures/Green/texture_01.png" id="5_qek5x"]
 [ext_resource type="AudioStream" uid="uid://xyd50vl4dbrf" path="res://sfx/Boom2.wav" id="6_5gtgg"]
-[ext_resource type="Texture2D" uid="uid://c01yywjnsr0dk" path="res://sprites/PNG/Light/texture_04.png" id="6_75vfm"]
-[ext_resource type="Texture2D" uid="uid://c0oo0csb7kfjl" path="res://sprites/crosshair.png" id="9_5gtgg"]
+[ext_resource type="Texture2D" uid="uid://c0oo0csb7kfjl" path="res://sprites/player/crosshair.png" id="9_5gtgg"]
+[ext_resource type="AudioStream" uid="uid://k35uv1aknlt5" path="res://2026-12-07T22_13_01.039Z.mp3" id="11_je7p5"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
 radius = 0.35
@@ -164,14 +164,15 @@ _data = {
 shader = ExtResource("5_p47bc")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_yf5fn"]
-size = Vector2(640, 360)
-center_offset = Vector3(320, 180, 0)
+size = Vector2(680, 360)
+center_offset = Vector3(340, 180, 0)
 orientation = 2
 
 [node name="Player" type="CharacterBody3D" unique_id=69309832 node_paths=PackedStringArray("label")]
 collision_layer = 2
-collision_mask = 13
+collision_mask = 9
 floor_max_angle = 1.0471976
+platform_floor_layers = 4294967291
 script = ExtResource("1_3vyb7")
 walk_speed = 8.0
 ground_acceleration = 35.0
@@ -214,18 +215,17 @@ weapon_rotation_amount = 0.1
 
 [node name="WeaponHolder" type="Node3D" parent="SpringArm3D/CameraHolder/Camera3D" unique_id=325989281 node_paths=PackedStringArray("gun_muzzle")]
 script = ExtResource("3_qhqgy")
-damage = 7
-spread = 15
+damage = 0.25
+spread = 10
 gun_muzzle = NodePath("Muzzle")
 bullet_trail_prefab = ExtResource("4_h17s1")
 
 [node name="Weapon" type="Sprite3D" parent="SpringArm3D/CameraHolder/Camera3D/WeaponHolder" unique_id=421523457]
 transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 1, 1.6, -1.8, -1.5)
-offset = Vector2(-100, 180)
+offset = Vector2(-100, 100)
 no_depth_test = true
 texture_filter = 0
-texture = ExtResource("4_lvxji")
-vframes = 3
+texture = ExtResource("5_h17s1")
 
 [node name="MuzzleFlash" type="Sprite3D" parent="SpringArm3D/CameraHolder/Camera3D/WeaponHolder/Weapon" unique_id=1698253437]
 transform = Transform3D(0.0424335, 3.7252903e-09, 0, -1.8626451e-09, 0.03582285, 0, 0, 0, 1, -0.8466661, 1.3239653, -0.02702117)
@@ -281,6 +281,36 @@ target_position = Vector3(0, 0, -1000000)
 collision_mask = 13
 hit_from_inside = true
 
+[node name="Aim7" type="RayCast3D" parent="SpringArm3D/CameraHolder/RayContainer" unique_id=1386707037]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+target_position = Vector3(0, 0, -1000000)
+collision_mask = 13
+hit_from_inside = true
+
+[node name="Aim8" type="RayCast3D" parent="SpringArm3D/CameraHolder/RayContainer" unique_id=43388019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+target_position = Vector3(0, 0, -1000000)
+collision_mask = 13
+hit_from_inside = true
+
+[node name="Aim9" type="RayCast3D" parent="SpringArm3D/CameraHolder/RayContainer" unique_id=668633835]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+target_position = Vector3(0, 0, -1000000)
+collision_mask = 13
+hit_from_inside = true
+
+[node name="Aim10" type="RayCast3D" parent="SpringArm3D/CameraHolder/RayContainer" unique_id=1069069460]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+target_position = Vector3(0, 0, -1000000)
+collision_mask = 13
+hit_from_inside = true
+
+[node name="Aim11" type="RayCast3D" parent="SpringArm3D/CameraHolder/RayContainer" unique_id=2056325009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+target_position = Vector3(0, 0, -1000000)
+collision_mask = 13
+hit_from_inside = true
+
 [node name="Control" type="Control" parent="." unique_id=1625530735]
 layout_mode = 3
 anchors_preset = 0
@@ -301,26 +331,16 @@ text = "music level:"
 material = SubResource("ShaderMaterial_lvxji")
 mesh = SubResource("PlaneMesh_yf5fn")
 
-[node name="Crosshair" type="TextureRect" parent="CanvasLayer" unique_id=1722005427]
-visible = false
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -5.0
-offset_top = -5.0
-offset_right = 5.0
-offset_bottom = 5.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("6_75vfm")
-expand_mode = 1
-
 [node name="Sprite2D" type="Sprite2D" parent="CanvasLayer" unique_id=1459638227]
 texture_filter = 1
 position = Vector2(320, 180)
-scale = Vector2(0.15625009, 0.15624985)
 texture = ExtResource("9_5gtgg")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1739541886]
+stream = ExtResource("11_je7p5")
+volume_db = -10.0
+autoplay = true
+bus = &"Music"
+parameters/looping = true
 
 [connection signal="killed_enemy" from="SpringArm3D/CameraHolder/Camera3D/WeaponHolder" to="." method="_on_weapon_holder_killed_enemy"]

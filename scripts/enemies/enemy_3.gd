@@ -12,6 +12,9 @@ var player = null
 
 @onready var anim = $AnimationPlayer
 
+@export var blood_effect: GPUParticles3D
+
+@export var death_effect: PackedScene
 
 var is_attacking = false
 
@@ -24,14 +27,22 @@ func _physics_process(delta: float):
 	if player_in_range and not is_attacking:
 		attack(player)
 	if not is_attacking and not player_in_range:
+		anim.play("idle")
 		var dir = player.global_position - global_position
 		dir = dir.normalized()
 		velocity = dir * speed
 		move_and_slide()
 
-func take_damage(amount: int) -> void:
+func take_damage(amount: float) -> void:
+	blood_effect.restart()
+	blood_effect.emitting = true
 	health -= amount
 	if health <= 0:
+		var effect_instance = death_effect.instantiate()
+		effect_instance.emitting = true
+		effect_instance.amount = 240
+		effect_instance.global_position = global_position
+		self.get_parent().add_child(effect_instance)
 		queue_free()
 
 func attack(target):

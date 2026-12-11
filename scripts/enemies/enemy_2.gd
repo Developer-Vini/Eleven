@@ -9,6 +9,12 @@ var player = null
 @export var player_path: NodePath
 @export var step_out_delay: float = 0.25
 
+@export var blood_effect: GPUParticles3D
+
+@export var death_effect: PackedScene
+
+@export var bullet_pos: Marker3D
+
 var sight_timer: float = 0.0
 
 @onready var sight_range = $Area3D/SightRange
@@ -32,15 +38,19 @@ var instance_bullet = null
 
 func _ready() -> void:
 	player = get_node(player_path)
+	randomize()
 
 func _physics_process(delta: float):
+	raycast.target_position = (player.global_position - bullet_pos.global_position)
+
 	if _player_is_seen():
 		sight_timer += delta
 	else:
 		sight_timer = 0.0
 
-	raycast.target_position = (player.global_position - global_position)
 	if sight_timer < step_out_delay:
+		
+		anim.play("idle")
 		nav_agent.set_target_position(player.global_transform.origin)
 		var next_position = nav_agent.get_next_path_position()
 		var dir = (next_position - global_transform.origin).normalized()
@@ -55,10 +65,16 @@ func _physics_process(delta: float):
 	
 	move_and_slide()
 
-func take_damage(amount: int) -> void:
+func take_damage(amount: float) -> void:
+	blood_effect.restart()
+	blood_effect.emitting = true
 	health -= amount
-	#hit effect
 	if health <= 0:
+		var effect_instance = death_effect.instantiate()
+		effect_instance.emitting = true
+		effect_instance.amount = 240
+		effect_instance.global_position = global_position
+		self.get_parent().add_child(effect_instance)
 		queue_free()
 
 func attack(target):
@@ -66,9 +82,10 @@ func attack(target):
 	anim.play("attack")
 	await anim.animation_finished
 	instance_bullet = bullet.instantiate()
-	instance_bullet.position = global_transform.origin
-	instance_bullet.direction = (player.global_position - global_position).normalized()
+	instance_bullet.position = bullet_pos.global_transform.origin
+	instance_bullet.direction = (player.global_position - bullet_pos.global_position).normalized()
 	get_parent().add_child(instance_bullet)
+	anim.play("RESET")
 	is_shooting = false
 
 
@@ -88,11 +105,9 @@ func _on_shooter_timer_timeout() -> void:
 func _player_is_seen() -> bool:
 	if raycast.is_colliding():
 		var collider = raycast.get_collider()
-		print(collider == player)
 		if collider == player and player_in_area:
 			return true
 		else:
 			return false
 	else:
-		print("nothing")
 		return false

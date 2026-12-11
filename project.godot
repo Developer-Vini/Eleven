@@ -19,6 +19,10 @@ run/main_scene="uid://cupa8465at484"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://cy7hjt7otr8r5"
+
 [autoload]
 
 TransitionManager="*uid://kqbn20lmwmn"
@@ -29,6 +33,8 @@ Settings="*uid://c7wkdobnu5a2q"
 
 window/size/viewport_width=640
 window/size/viewport_height=360
+window/size/mode=2
+window/size/borderless=true
 window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="viewport"
@@ -41,6 +47,10 @@ project/assembly_name="Eleven"
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/csg_blockout/plugin.cfg")
+
+[global_group]
+
+enemies=""
 
 [input]
 

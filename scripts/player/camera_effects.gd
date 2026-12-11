@@ -59,7 +59,12 @@ var mouse_delta := Vector2.ZERO
 var pitch: float = 0.0
 
 func _ready() -> void:
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if Global.sensi != 0:
+		mouse_sensitivity = Global.sensi
+	if Global.paused:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	else:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	camera_base_position = position
 	head_base_position = head.position
 	last_body_yaw = player.rotation.y
@@ -80,6 +85,8 @@ func _physics_process(delta: float) -> void:
 	player.move_and_slide()
 
 func _process(delta: float) -> void:
+	if Global.paused:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	var input_dir = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 	trauma = max(trauma - delta * trauma_reduction_rate, 0.0)
 	time += delta

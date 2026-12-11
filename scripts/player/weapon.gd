@@ -6,7 +6,7 @@ extends Node3D
 
 @onready var ray_container = $"../../RayContainer"
 
-@export var damage: int = 5
+@export var damage: float = 5
 @export var spread: int = 50
 @export var gun_muzzle = Marker3D
 
@@ -57,7 +57,7 @@ func shoot()-> void:
 			if r.is_colliding():
 				target_point = r.get_collision_point()
 				if r.get_collider().has_method("take_damage"):
-					if r.get_collider().health <= 10:
+					if r.get_collider().health <= damage:
 						emit_signal("killed_enemy")
 					r.get_collider().take_damage(damage)
 			else:

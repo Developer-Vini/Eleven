@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dpvvc4xi1oowb"]
 
 [ext_resource type="Script" uid="uid://daekhedctwyrh" path="res://scripts/menu.gd" id="1_mhnvy"]
-[ext_resource type="Texture2D" uid="uid://0qc6c3lellqx" path="res://sprites/title_screen.png" id="1_yqeox"]
+[ext_resource type="Texture2D" uid="uid://0qc6c3lellqx" path="res://sprites/menu/title_screen.png" id="1_yqeox"]
 [ext_resource type="PackedScene" uid="uid://cw332j20wjhpt" path="res://scenes/crank.tscn" id="2_vjb58"]
 [ext_resource type="FontFile" uid="uid://i2peojl1hxbk" path="res://fonts/augiepixel.ttf" id="3_con2f"]
 [ext_resource type="Shader" uid="uid://rjm0q4qj0h70" path="res://scenes/player/crt.gdshader" id="5_4ytvr"]
@@ -114,15 +114,8 @@ horizontal_alignment = 1
 vertical_alignment = 2
 
 [node name="SettingsMenu" parent="." unique_id=612077776 instance=ExtResource("5_g3eks")]
-anchors_preset = 0
-anchor_right = 0.0
-anchor_bottom = 0.0
-offset_left = 138.5
-offset_top = 278.0
-offset_right = 138.5
-offset_bottom = 328.0
-grow_horizontal = 1
-grow_vertical = 1
+offset_top = 0.0
+offset_bottom = 0.0
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1625081890]
 material = SubResource("ShaderMaterial_g3eks")

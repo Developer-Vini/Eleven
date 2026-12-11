@@ -2,14 +2,19 @@
 
 [ext_resource type="Script" uid="uid://0wr4u638o0h1" path="res://scripts/enemies/enemy_1.gd" id="1_a1412"]
 [ext_resource type="Texture2D" uid="uid://uxa0je2vfaw0" path="res://icon.svg" id="1_tcmaw"]
+[ext_resource type="PackedScene" uid="uid://b6ul16p086iy0" path="res://scenes/blood.tscn" id="2_wjupi"]
 [ext_resource type="PackedScene" uid="uid://cd3rk0ec1iym1" path="res://scenes/SpatialAudioPlayer3D.tscn" id="3_j430y"]
+[ext_resource type="AudioStream" uid="uid://og7dsdsfcwt8" path="res://sfx/enemySpawn.wav" id="4_j430y"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
-radius = 0.4
-height = 1.7
+radius = 0.815
+height = 1.78
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_bf8l3"]
-radius = 1.7127963
+radius = 4.386288
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_g4v7s"]
+radius = 1.875405
 
 [sub_resource type="Animation" id="Animation_a1412"]
 length = 0.001
@@ -54,12 +59,18 @@ _data = {
 &"idle": SubResource("Animation_dq62l")
 }
 
-[node name="Enemy1" type="CharacterBody3D" unique_id=1212307827]
+[node name="Enemy1" type="CharacterBody3D" unique_id=1212307827 node_paths=PackedStringArray("blood_effect") groups=["enemies"]]
 collision_layer = 4
-collision_mask = 15
+collision_mask = 9
 script = ExtResource("1_a1412")
-speed = 10.0
-health = 40
+speed = 4.0
+health = 2
+leaping_speed = 30.0
+leaping_duration = 0.2
+blood_effect = NodePath("GPUParticles3D")
+death_effect = ExtResource("2_wjupi")
+
+[node name="GPUParticles3D" parent="." unique_id=625253012 instance=ExtResource("2_wjupi")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=925434814]
 shape = SubResource("CapsuleShape3D_g4v7s")
@@ -68,27 +79,36 @@ shape = SubResource("CapsuleShape3D_g4v7s")
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=19856406]
 billboard = 2
+texture_filter = 0
 texture = ExtResource("1_tcmaw")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1373435236]
 collision_layer = 4
 collision_mask = 2
 
-[node name="AttackCollider" type="CollisionShape3D" parent="Area3D" unique_id=1610382895]
+[node name="SightCollider" type="CollisionShape3D" parent="Area3D" unique_id=1610382895]
 shape = SubResource("SphereShape3D_bf8l3")
+
+[node name="Area3D2" type="Area3D" parent="." unique_id=766116570]
+collision_layer = 4
+collision_mask = 2
+
+[node name="AttackCollider" type="CollisionShape3D" parent="Area3D2" unique_id=704364239]
+shape = SubResource("SphereShape3D_g4v7s")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1557121185]
 libraries/ = SubResource("AnimationLibrary_dq62l")
 
 [node name="SpatialAudioPlayer3d" parent="." unique_id=508096537 instance=ExtResource("3_j430y")]
-attenuation_model = 2
+stream = ExtResource("4_j430y")
 unit_size = 100.0
-max_db = 6.0
 autoplay = true
-max_distance = 4096.0
+max_distance = 300.0
 update_frequency_seconds = 100.0
 max_reverb_wetness = 100.0
-wall_lowpass_cutoff_amount = 0
+wall_lowpass_cutoff_amount = 100
 
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
 [connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]
+[connection signal="body_entered" from="Area3D2" to="." method="_on_area_3d_2_body_entered"]
+[connection signal="body_exited" from="Area3D2" to="." method="_on_area_3d_2_body_exited"]
