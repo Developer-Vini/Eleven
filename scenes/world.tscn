@@ -13,12 +13,8 @@
 [ext_resource type="Texture2D" uid="uid://4tq8nvacm0u3" path="res://sprites/Map Textures/Dark/texture_05.png" id="8_w7kh3"]
 [ext_resource type="PackedScene" uid="uid://7laps5hlcqys" path="res://scenes/enemies/supports/enemy_4.tscn" id="9_o8fc1"]
 [ext_resource type="Script" uid="uid://b15drdvx3xqyh" path="res://addons/csg_blockout/scripts/csg_stairs_3d.gd" id="9_q5onr"]
-<<<<<<< HEAD
 [ext_resource type="ArrayMesh" uid="uid://cg651n8hg8t2o" path="res://sprites/Sem título.obj" id="11_o8fc1"]
-[ext_resource type="Texture2D" uid="uid://b1ew3ne34w1f8" path="res://sprites/PNG/Dark/texture_08.png" id="12_xo05s"]
-=======
 [ext_resource type="Script" uid="uid://bebaanpxrudaw" path="res://scripts/gameover.gd" id="12_jhx03"]
->>>>>>> 139f353a1eed770ee32d5cc5eb675583332f2e12
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_w7kh3"]
 panorama = ExtResource("2_w7kh3")
@@ -62,7 +58,6 @@ cap_bottom = false
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v86rl"]
 albedo_color = Color(0, 1, 1, 1)
-albedo_texture = ExtResource("12_xo05s")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_13sgg"]
 albedo_color = Color(1, 1, 0.44705883, 1)
