@@ -27,7 +27,7 @@ var slide_direction : Vector3 = Vector3.ZERO
 var is_sliding: bool = false
 
 @export_category("Combat")
-@export var health: float = 11
+@export var health: float = 11.0
 @export var label: Label #trocar pelo sprite do nivel da musica
 
 #signal
