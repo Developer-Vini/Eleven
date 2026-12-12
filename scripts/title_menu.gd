@@ -6,13 +6,17 @@ extends Control;
 @onready var flash: ColorRect = $Flash;
 @onready var options: VBoxContainer = $Options;
 @onready var settings_menu: SettingsMenu = $SettingsMenu;
+@onready var credits_menu: Control = $Credits
 @onready var labels: Array[Label] = [
 	$Options/PlayLabel,
 	$Options/SettingsLabel,
 	$Options/ExitLabel,
+	$Options/CreditsLabel, # please god help me with this 
+	
 ];
 
-const NAMES: Array[String] = ["play", "settings", "exit"];
+
+const NAMES: Array[String] = ["play", "settings", "exit", "credits"];
 const COLOR := Color(1.0, 0.85, 0.1);
 const TIME := 2.5;
 const SHAKE := 8.0;
@@ -59,7 +63,6 @@ func explode() -> void:
 	var slide := create_tween().set_parallel(true);
 	slide.tween_property(options, "position:y", final_y, 0.5).set_delay(0.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT);
 	slide.tween_property(options, "modulate:a", 1.0, 0.4).set_delay(0.4);
-
 	await pop.finished
 	intro_done = true;
 	menu_active = true;
@@ -88,6 +91,10 @@ func activate() -> void:
 			options.hide();
 			settings_menu.open();
 		2: get_tree().quit();
+		3:
+			menu_active = false;
+			options.hide()
+			credits_menu.show()
 
 func _on_settings_closed() -> void:
 	options.show();

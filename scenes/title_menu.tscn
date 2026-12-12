@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://c0brwk3qqpm0u" path="res://sprites/menu/crank.png" id="2_a2du2"]
 [ext_resource type="FontFile" uid="uid://i2peojl1hxbk" path="res://fonts/augiepixel.ttf" id="4_m3le7"]
 [ext_resource type="PackedScene" uid="uid://gl1jeyifetue" path="res://scenes/setting_menu.tscn" id="5_x5lbp"]
+[ext_resource type="PackedScene" uid="uid://y7ovqh58pw78" path="res://scenes/credits.tscn" id="6_6gi7b"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3swjn"]
 atlas = ExtResource("2_a2du2")
@@ -175,6 +176,14 @@ theme_override_fonts/font = ExtResource("4_m3le7")
 theme_override_font_sizes/font_size = 52
 text = "EXIT"
 
+[node name="CreditsLabel" type="Label" parent="Options" unique_id=760235516]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.007872625, 0.00068738795, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("4_m3le7")
+theme_override_font_sizes/font_size = 52
+text = "Credits"
+
 [node name="Flash" type="ColorRect" parent="." unique_id=1096963859]
 layout_mode = 0
 offset_top = 171.0
@@ -186,4 +195,9 @@ mouse_filter = 2
 color = Color(1, 1, 1, 0)
 
 [node name="SettingsMenu" parent="." unique_id=612077776 instance=ExtResource("5_x5lbp")]
+visible = false
+layout_mode = 1
+
+[node name="Credits" parent="." unique_id=981105702 instance=ExtResource("6_6gi7b")]
+visible = false
 layout_mode = 1
