@@ -1,9 +1,9 @@
 extends CharacterBody3D
 
 @export_category("Movement")
-@export var walk_speed: float = 5.0
-@export var ground_acceleration: float = 20.0
-@export var air_acceleration: float = 5.0
+@export var walk_speed: float = 1.0
+@export var ground_acceleration: float = 1.0
+@export var air_acceleration: float = 1.0
 @export var jump_velocity: float = 4.0
 @export var max_jump_count: int = 3
 var jump_count: int = 0
