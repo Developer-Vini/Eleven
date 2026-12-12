@@ -27,7 +27,7 @@ var slide_direction : Vector3 = Vector3.ZERO
 var is_sliding: bool = false
 
 @export_category("Combat")
-@export var health: float = 11
+@export var health: float = 11.0
 @export var label: Label #trocar pelo sprite do nivel da musica
 
 #signal
@@ -48,7 +48,7 @@ func _physics_process(delta: float) -> void:
 		else:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		get_tree().paused = !get_tree().paused
-	if health <= 0:
+	if health <= 0 or position.y < -20:
 		gameover_screen.visible = true
 		Global.paused = true
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

@@ -8,6 +8,7 @@
 [ext_resource type="Shader" uid="uid://rjm0q4qj0h70" path="res://scenes/player/crt.gdshader" id="5_p47bc"]
 [ext_resource type="Texture2D" uid="uid://cw57uj0wgy1bq" path="res://sprites/Map Textures/Green/texture_01.png" id="5_qek5x"]
 [ext_resource type="AudioStream" uid="uid://xyd50vl4dbrf" path="res://sfx/Boom2.wav" id="6_5gtgg"]
+[ext_resource type="Texture2D" uid="uid://c6ufrkecos8wy" path="res://sprites/player/hand-sheet.png" id="8_je7p5"]
 [ext_resource type="Texture2D" uid="uid://c0oo0csb7kfjl" path="res://sprites/player/crosshair.png" id="9_5gtgg"]
 [ext_resource type="Script" uid="uid://ct38m5x4wlgol" path="res://scripts/pause.gd" id="10_fm80t"]
 [ext_resource type="FontFile" uid="uid://i2peojl1hxbk" path="res://fonts/augiepixel.ttf" id="10_je7p5"]
@@ -162,6 +163,91 @@ _data = {
 &"shoot": SubResource("Animation_qlg0r")
 }
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_fm80t"]
+atlas = ExtResource("8_je7p5")
+region = Rect2(0, 0, 132, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gx1jg"]
+atlas = ExtResource("8_je7p5")
+region = Rect2(132, 0, 132, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ugbui"]
+atlas = ExtResource("8_je7p5")
+region = Rect2(264, 0, 132, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fcs02"]
+atlas = ExtResource("8_je7p5")
+region = Rect2(396, 0, 132, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_myrg7"]
+atlas = ExtResource("8_je7p5")
+region = Rect2(528, 0, 132, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kvlxm"]
+atlas = ExtResource("8_je7p5")
+region = Rect2(660, 0, 132, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uf5tr"]
+atlas = ExtResource("8_je7p5")
+region = Rect2(792, 0, 132, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lgqa7"]
+atlas = ExtResource("8_je7p5")
+region = Rect2(924, 0, 132, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ydkj"]
+atlas = ExtResource("8_je7p5")
+region = Rect2(1056, 0, 132, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3j4b4"]
+atlas = ExtResource("8_je7p5")
+region = Rect2(1188, 0, 132, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yj68g"]
+atlas = ExtResource("8_je7p5")
+region = Rect2(1320, 0, 132, 192)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ocxxs"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fm80t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gx1jg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ugbui")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fcs02")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_myrg7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kvlxm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uf5tr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lgqa7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ydkj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3j4b4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yj68g")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lvxji"]
 shader = ExtResource("5_p47bc")
 
@@ -245,6 +331,16 @@ libraries/ = SubResource("AnimationLibrary_tuyoq")
 [node name="Muzzle" type="Marker3D" parent="SpringArm3D/CameraHolder/Camera3D/WeaponHolder" unique_id=143939007]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0315318, -0.1966294, -1.541702)
 gizmo_extents = 1.04
+
+[node name="HandHolder" type="Node3D" parent="SpringArm3D/CameraHolder/Camera3D" unique_id=953261819]
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="SpringArm3D/CameraHolder/Camera3D/HandHolder" unique_id=1903594232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8721094, -0.33966887, -1.5068079)
+offset = Vector2(100, -100)
+double_sided = false
+no_depth_test = true
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_ocxxs")
 
 [node name="RayContainer" type="Node3D" parent="SpringArm3D/CameraHolder" unique_id=1907000483]
 
