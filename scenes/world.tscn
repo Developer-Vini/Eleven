@@ -75,7 +75,16 @@ script = ExtResource("1_71j4m")
 [node name="MAP" type="Node3D" parent="." unique_id=151393038]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="MAP" unique_id=2089226270]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14.745504, 0)
+transform = Transform3D(-0.36061448, -0.20795348, -0.9092378, 0.22220685, 0.927606, -0.30028445, 0.90585935, -0.31032577, -0.28829926, -1.7007456, 14.745504, 2.4103699)
+light_energy = 2.0
+
+[node name="DirectionalLight3D3" type="DirectionalLight3D" parent="MAP" unique_id=930534196]
+transform = Transform3D(-0.6951957, 0.3666776, 0.618264, 0.19693221, -0.7300453, 0.65440965, 0.6913175, 0.5766985, 0.43531415, -1.7007456, 14.745504, 2.4103699)
+light_energy = 2.0
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="MAP" unique_id=1034193406]
+transform = Transform3D(-0.7227215, 0.623811, 0.2975447, 0.24502705, -0.17128624, 0.95426553, 0.6462469, 0.76257527, -0.029058307, -1.7007456, 14.745504, 2.4103699)
+light_energy = 2.0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="MAP" unique_id=1701830124]
 environment = SubResource("Environment_g4v7s")
