@@ -594,18 +594,18 @@ script = ExtResource("12_jhx03")
 
 [node name="Retry" type="Button" parent="UI/Gameover" unique_id=1655450854]
 layout_mode = 0
-offset_left = 300.0
-offset_top = 230.0
-offset_right = 356.0
-offset_bottom = 261.0
-text = "RETRY"
+offset_left = 280.0
+offset_top = 215.0
+offset_right = 361.0
+offset_bottom = 246.0
+text = "Try Again"
 
 [node name="Quit" type="Button" parent="UI/Gameover" unique_id=805847166]
 layout_mode = 0
-offset_left = 302.0
-offset_top = 280.0
-offset_right = 358.0
-offset_bottom = 311.0
+offset_left = 292.0
+offset_top = 282.0
+offset_right = 348.0
+offset_bottom = 313.0
 text = "QUIT
 "
 
