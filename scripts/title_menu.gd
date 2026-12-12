@@ -31,6 +31,7 @@ func _ready() -> void:
 	title.scale = Vector2.ZERO;
 	options.modulate.a = 0.0;
 	settings_menu.closed.connect(_on_settings_closed);
+	credits_menu.closed.connect(_on_settings_closed);
 	refresh();
 	play_intro();
 

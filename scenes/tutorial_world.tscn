@@ -36,7 +36,7 @@ uv1_triplanar = true
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_es2mj"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wd5x6"]
-size = Vector3(7.1901245, 0.75896835, 18.988281)
+size = Vector3(573.2576, 0.75896835, 18.988281)
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_gxb6x"]
 
@@ -87,7 +87,7 @@ shape = SubResource("WorldBoundaryShape3D_es2mj")
 transform = Transform3D(0.028553018, -0.9995923, 0, 0.9995923, 0.028553018, 0, 0, 0, 1, -0.95622826, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MAP/NavigationRegion3D/limit4" unique_id=591685688]
-transform = Transform3D(0.9999603, 8.0280006e-07, 0, -8.0280006e-07, 0.9999603, 0, 0, 0, 1, 5.979935, 10.382574, 8.87158)
+transform = Transform3D(0.9999972, 7.76723e-07, 0, -7.76723e-07, 0.9999972, 0, 0, 0, 1, 111.51916, 10.382484, 8.87158)
 shape = SubResource("BoxShape3D_wd5x6")
 
 [node name="limit2" type="StaticBody3D" parent="MAP/NavigationRegion3D" unique_id=1075016713]
