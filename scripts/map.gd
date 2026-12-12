@@ -17,10 +17,13 @@ func _ready() -> void:
 	await get_tree().create_timer(1.5).timeout
 	Text_label.text = "You can dash with SHIFT and slide with CTRL"
 	await get_tree().create_timer(3).timeout
+	Text_label.text = "You can also triple jump with SPACE BAR"
+	await get_tree().create_timer(3).timeout
 	Text_label.text = "Seems like you learnt the basics! Kill 3 {placeholder} to survive!"
 	Global.tut_done.emit()
 	await Global.killed_3
 	Text_label.text = "Try to get the highest score!"
+	await get_tree().create_timer(3).timeout
 	TransitionManager.transition_to("res://scenes/world.tscn", 1.0);
 	
 
