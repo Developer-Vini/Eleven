@@ -28,6 +28,7 @@ var is_sliding: bool = false
 
 @export_category("Combat")
 @export var health: float = 11.0
+@export var audio_sfx: AudioStreamPlayer2D
 @export var label: Label #trocar pelo sprite do nivel da musica
 
 var time_alive = 0
@@ -47,6 +48,7 @@ func _physics_process(delta: float) -> void:
 		return
 	time_alive += delta
 	health -= (delta /2)
+	label.text = str(health)
 	if Input.is_action_just_pressed("ui_cancel"):
 		pause_screen.visible = !pause_screen.visible
 		Global.paused = !Global.paused
@@ -57,7 +59,7 @@ func _physics_process(delta: float) -> void:
 		get_tree().paused = !get_tree().paused
 	if (health <= 0 or position.y < -20) and Global.tut_done:
 		score = time_alive * enemies_killed
-		score_label.text = str(int(score))
+		score_label.text = "socore " + str(int(score))
 		gameover_screen.visible = true
 		Global.paused = true
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -70,9 +72,10 @@ func _physics_process(delta: float) -> void:
 	if process_dash(delta): return
 	if process_slide(delta): return
 	apply_movement(delta)
+
 	
 
-	label.text = str(health)
+	
 
 func update_airborne_state(delta: float) -> void:
 	if is_on_floor():
@@ -148,6 +151,7 @@ func start_slide() -> void:
 
 func take_damage(amount: float):
 	emit_signal("player_hit")
+	audio_sfx.play()
 	health -= amount
 
 func _on_weapon_holder_killed_enemy() -> void:

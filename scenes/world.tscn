@@ -657,7 +657,6 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("15_dss4m")
 text = "SCORE"
-resize_font_to_fit = true
 
 [node name="LevelControl" type="Node" parent="." unique_id=1045433958 node_paths=PackedStringArray("player")]
 script = ExtResource("8_4mrxx")
