@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://b15drdvx3xqyh" path="res://addons/csg_blockout/scripts/csg_stairs_3d.gd" id="9_q5onr"]
 [ext_resource type="ArrayMesh" uid="uid://cg651n8hg8t2o" path="res://sprites/Sem título.obj" id="11_o8fc1"]
 [ext_resource type="Script" uid="uid://bebaanpxrudaw" path="res://scripts/gameover.gd" id="12_jhx03"]
+[ext_resource type="FontFile" uid="uid://i2peojl1hxbk" path="res://fonts/augiepixel.ttf" id="15_dss4m"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_w7kh3"]
 panorama = ExtResource("2_w7kh3")
@@ -89,7 +90,7 @@ light_energy = 2.0
 [node name="WorldEnvironment" type="WorldEnvironment" parent="MAP" unique_id=1701830124]
 environment = SubResource("Environment_g4v7s")
 
-[node name="Player" parent="MAP" unique_id=69309832 node_paths=PackedStringArray("gameover_screen") instance=ExtResource("1_nnsk1")]
+[node name="Player" parent="MAP" unique_id=69309832 node_paths=PackedStringArray("gameover_screen", "score_label") instance=ExtResource("1_nnsk1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 20, 0)
 floor_snap_length = 0.5
 dash_speed = 10.0
@@ -97,6 +98,7 @@ slide_deceleration = 12.0
 slope_speed_multiplier = 2.0
 health = 10.0
 gameover_screen = NodePath("../../UI/Gameover")
+score_label = NodePath("../../UI/Gameover/Label")
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="MAP" unique_id=1579168804]
 navigation_mesh = SubResource("NavigationMesh_rwgxs")
@@ -615,22 +617,47 @@ offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("12_jhx03")
 
+[node name="ColorRect" type="ColorRect" parent="UI/Gameover" unique_id=60148895]
+layout_mode = 0
+offset_right = 643.0
+offset_bottom = 360.0
+color = Color(0, 0, 0, 0.5803922)
+
 [node name="Retry" type="Button" parent="UI/Gameover" unique_id=1655450854]
 layout_mode = 0
-offset_left = 280.0
+offset_left = -5.0
 offset_top = 215.0
-offset_right = 361.0
+offset_right = 647.0
 offset_bottom = 246.0
+theme_override_fonts/font = ExtResource("15_dss4m")
 text = "Try Again"
 
 [node name="Quit" type="Button" parent="UI/Gameover" unique_id=805847166]
 layout_mode = 0
-offset_left = 292.0
+offset_left = -15.0
 offset_top = 282.0
-offset_right = 348.0
+offset_right = 646.0
 offset_bottom = 313.0
+theme_override_fonts/font = ExtResource("15_dss4m")
 text = "QUIT
 "
+
+[node name="Label" type="Label" parent="UI/Gameover" unique_id=991571672]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 216.0
+offset_top = 18.0
+offset_right = 373.0
+offset_bottom = 75.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("15_dss4m")
+text = "SCORE"
+resize_font_to_fit = true
 
 [node name="LevelControl" type="Node" parent="." unique_id=1045433958 node_paths=PackedStringArray("player")]
 script = ExtResource("8_4mrxx")

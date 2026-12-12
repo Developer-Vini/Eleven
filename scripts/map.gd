@@ -19,6 +19,7 @@ func _ready() -> void:
 	Text_label.text = "Seems like you learnt the basics! Kill 3 {placeholder} to survive!"
 	Global.tut_done.emit()
 	await Global.killed_3
+	Text_label.text = "Try to get the highest score!"
 	TransitionManager.transition_to("res://scenes/world.tscn", 1.0);
 	
 
