@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bd3665nedcup0" path="res://sprites/menu/mainmenu.png" id="1_she06"]
 [ext_resource type="Texture2D" uid="uid://c0brwk3qqpm0u" path="res://sprites/menu/crank.png" id="2_a2du2"]
 [ext_resource type="FontFile" uid="uid://i2peojl1hxbk" path="res://fonts/augiepixel.ttf" id="4_m3le7"]
+[ext_resource type="PackedScene" uid="uid://gl1jeyifetue" path="res://scenes/setting_menu.tscn" id="5_x5lbp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3swjn"]
 atlas = ExtResource("2_a2du2")
@@ -141,12 +142,48 @@ theme_override_fonts/font = ExtResource("4_m3le7")
 theme_override_font_sizes/font_size = 96
 text = "ELEVEN"
 
-[node name="Flash" type="ColorRect" parent="." unique_id=1096963859]
+[node name="Options" type="VBoxContainer" parent="." unique_id=278593831]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = 140.0
+offset_right = 203.0
+offset_bottom = 305.0
+theme_override_constants/separation = 6
+metadata/_edit_use_anchors_ = true
+
+[node name="PlayLabel" type="Label" parent="Options" unique_id=530450341]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.007872625, 0.00068738795, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("4_m3le7")
+theme_override_font_sizes/font_size = 52
+text = "play"
+
+[node name="SettingsLabel" type="Label" parent="Options" unique_id=1310087661]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.007872625, 0.00068738795, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("4_m3le7")
+theme_override_font_sizes/font_size = 52
+text = "Settings"
+
+[node name="ExitLabel" type="Label" parent="Options" unique_id=19395662]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.007872625, 0.00068738795, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("4_m3le7")
+theme_override_font_sizes/font_size = 52
+text = "EXIT"
+
+[node name="Flash" type="ColorRect" parent="." unique_id=1096963859]
+layout_mode = 0
+offset_top = 171.0
+offset_right = 173.0
+offset_bottom = 171.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(1, 1, 1, 0)
+
+[node name="SettingsMenu" parent="." unique_id=612077776 instance=ExtResource("5_x5lbp")]
+layout_mode = 1

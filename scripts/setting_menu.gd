@@ -9,6 +9,7 @@ extends Control
 ]
 
 var selected := 0;
+signal closed;
 
 func _ready() -> void:
 	refresh();
@@ -21,10 +22,12 @@ func open() -> void:
 func close() -> void:
 	Settings.save_settings();
 	hide();
+	closed.emit();
 	
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible:
 		return
+	get_viewport().set_input_as_handled();
 	if event.is_action_pressed("ui_down"):
 		selected = (selected + 1) % labels.size()
 	elif event.is_action_pressed("ui_up"):
