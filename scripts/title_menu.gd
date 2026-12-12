@@ -100,6 +100,11 @@ func _on_settings_closed() -> void:
 	options.show();
 	menu_active = true;
 
+
+func _on_credits_closed() -> void:
+	options.show();
+	menu_active = true;
+
 func refresh() -> void:
 	for i in labels.size():
 		var is_selected := i == selected;

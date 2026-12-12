@@ -201,3 +201,5 @@ layout_mode = 1
 [node name="Credits" parent="." unique_id=981105702 instance=ExtResource("6_6gi7b")]
 visible = false
 layout_mode = 1
+
+[connection signal="closed" from="Credits" to="." method="_on_credits_closed"]
