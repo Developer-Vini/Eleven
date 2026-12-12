@@ -3,6 +3,7 @@ extends Node3D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	$Player/AudioStreamPlayer2D.stop()
 	$Player/Control/Label.hide()
 	Text_label.text = "Welcome to Eleven FPS!"
 	await get_tree().create_timer(3).timeout
