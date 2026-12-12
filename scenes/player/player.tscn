@@ -10,6 +10,8 @@
 [ext_resource type="AudioStream" uid="uid://xyd50vl4dbrf" path="res://sfx/Boom2.wav" id="6_5gtgg"]
 [ext_resource type="Texture2D" uid="uid://c6ufrkecos8wy" path="res://sprites/player/hand-sheet.png" id="8_je7p5"]
 [ext_resource type="Texture2D" uid="uid://c0oo0csb7kfjl" path="res://sprites/player/crosshair.png" id="9_5gtgg"]
+[ext_resource type="Script" uid="uid://ct38m5x4wlgol" path="res://scripts/pause.gd" id="10_fm80t"]
+[ext_resource type="FontFile" uid="uid://i2peojl1hxbk" path="res://fonts/augiepixel.ttf" id="10_je7p5"]
 [ext_resource type="AudioStream" uid="uid://k35uv1aknlt5" path="res://2026-12-07T22_13_01.039Z.mp3" id="11_je7p5"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
@@ -254,7 +256,7 @@ size = Vector2(680, 360)
 center_offset = Vector3(340, 180, 0)
 orientation = 2
 
-[node name="Player" type="CharacterBody3D" unique_id=69309832 node_paths=PackedStringArray("label")]
+[node name="Player" type="CharacterBody3D" unique_id=69309832 node_paths=PackedStringArray("label", "pause_screen")]
 collision_layer = 2
 collision_mask = 9
 floor_max_angle = 1.0471976
@@ -268,6 +270,7 @@ dash_duration = 0.13
 dash_cooldown = 0.2
 slide_speed = 15.0
 label = NodePath("Control/Label")
+pause_screen = NodePath("CanvasLayer/Pause")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1999153151]
 shape = SubResource("CapsuleShape3D_g4v7s")
@@ -429,8 +432,81 @@ mesh = SubResource("PlaneMesh_yf5fn")
 
 [node name="Sprite2D" type="Sprite2D" parent="CanvasLayer" unique_id=1459638227]
 texture_filter = 1
-position = Vector2(320, 180)
+position = Vector2(312, 180)
 texture = ExtResource("9_5gtgg")
+
+[node name="Pause" type="Control" parent="CanvasLayer" unique_id=362285318]
+process_mode = 2
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+script = ExtResource("10_fm80t")
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Pause" unique_id=1677259890]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -90.0
+offset_right = 160.0
+offset_bottom = 90.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7607843)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/Pause" unique_id=47278696]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -160.0
+offset_top = 90.0
+offset_right = 160.0
+offset_bottom = 142.0
+grow_horizontal = 2
+theme_override_fonts/normal_font = ExtResource("10_je7p5")
+theme_override_font_sizes/normal_font_size = 32
+text = "[ PAUSED ]"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Resume" type="Button" parent="CanvasLayer/Pause" unique_id=1580427632]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -21.0
+offset_right = 50.0
+offset_bottom = 7.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("10_je7p5")
+text = "RESUME"
+
+[node name="Exit" type="Button" parent="CanvasLayer/Pause" unique_id=1381989874]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = 25.0
+offset_right = 50.0
+offset_bottom = 53.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("10_je7p5")
+text = "EXIT"
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1739541886]
 stream = ExtResource("11_je7p5")
@@ -440,3 +516,5 @@ bus = &"Music"
 parameters/looping = true
 
 [connection signal="killed_enemy" from="SpringArm3D/CameraHolder/Camera3D/WeaponHolder" to="." method="_on_weapon_holder_killed_enemy"]
+[connection signal="pressed" from="CanvasLayer/Pause/Resume" to="CanvasLayer/Pause" method="_on_resume_pressed"]
+[connection signal="pressed" from="CanvasLayer/Pause/Exit" to="CanvasLayer/Pause" method="_on_exit_pressed"]

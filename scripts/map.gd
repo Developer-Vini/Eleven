@@ -15,12 +15,13 @@ func _ready() -> void:
 	await get_tree().create_timer(0.5).timeout
 	Text_label.text = "Good Job!"
 	await get_tree().create_timer(1.5).timeout
-	Text_label.text = "You can dash with SHIFT"
+	Text_label.text = "You can dash with SHIFT and slide with CTRL"
 	await get_tree().create_timer(3).timeout
 	Text_label.text = "Seems like you learnt the basics! Kill 3 {placeholder} to survive!"
 	Global.tut_done.emit()
 	await Global.killed_3
-	get_tree().change_scene_to_file("res://scenes/world.tscn")
+	Text_label.text = "Try to get the highest score!"
+	TransitionManager.transition_to("res://scenes/world.tscn", 1.0);
 	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

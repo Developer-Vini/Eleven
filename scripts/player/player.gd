@@ -30,14 +30,34 @@ var is_sliding: bool = false
 @export var health: float = 11.0
 @export var label: Label #trocar pelo sprite do nivel da musica
 
+var time_alive = 0
+var enemies_killed = 0
+
+var score
+
 #signal
 
 @export var gameover_screen: Control
+@export var pause_screen: Control
+@export var score_label: Label
 signal player_hit
 
 func _physics_process(delta: float) -> void:
+	if Global.paused:
+		return
+	time_alive += delta
 	health -= (delta /2)
-	if health <= 0 or position.y <-20:
+	if Input.is_action_just_pressed("ui_cancel"):
+		pause_screen.visible = !pause_screen.visible
+		Global.paused = !Global.paused
+		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		else:
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		get_tree().paused = !get_tree().paused
+	if (health <= 0 or position.y < -20) and Global.tut_done:
+		score = time_alive * enemies_killed
+		score_label.text = str(int(score))
 		gameover_screen.visible = true
 		Global.paused = true
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -131,5 +151,6 @@ func take_damage(amount: float):
 	health -= amount
 
 func _on_weapon_holder_killed_enemy() -> void:
+	enemies_killed += 1
 	health += 0.5
 	health = clampf(health, 0, 11)
