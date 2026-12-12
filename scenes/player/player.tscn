@@ -484,29 +484,13 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -50.0
-offset_top = -38.0
+offset_top = -21.0
 offset_right = 50.0
-offset_bottom = -10.0
+offset_bottom = 7.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("10_je7p5")
 text = "RESUME"
-
-[node name="Options" type="Button" parent="CanvasLayer/Pause" unique_id=280536457]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -50.0
-offset_top = -1.0
-offset_right = 50.0
-offset_bottom = 27.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("10_je7p5")
-text = "OPTIONS"
 
 [node name="Exit" type="Button" parent="CanvasLayer/Pause" unique_id=1381989874]
 layout_mode = 1
@@ -516,9 +500,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -50.0
-offset_top = 37.0
+offset_top = 25.0
 offset_right = 50.0
-offset_bottom = 65.0
+offset_bottom = 53.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("10_je7p5")
@@ -533,5 +517,4 @@ parameters/looping = true
 
 [connection signal="killed_enemy" from="SpringArm3D/CameraHolder/Camera3D/WeaponHolder" to="." method="_on_weapon_holder_killed_enemy"]
 [connection signal="pressed" from="CanvasLayer/Pause/Resume" to="CanvasLayer/Pause" method="_on_resume_pressed"]
-[connection signal="pressed" from="CanvasLayer/Pause/Options" to="CanvasLayer/Pause" method="_on_options_pressed"]
 [connection signal="pressed" from="CanvasLayer/Pause/Exit" to="CanvasLayer/Pause" method="_on_exit_pressed"]

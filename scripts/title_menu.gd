@@ -82,7 +82,7 @@ func activate() -> void:
 	match selected:
 		0:
 			menu_active = false;
-			TransitionManager.transition_to("res://scenes/world.tscn", 1.0);
+			TransitionManager.transition_to("res://scenes/tutorial_world.tscn", 1.0);
 		1:
 			menu_active = false;
 			options.hide();

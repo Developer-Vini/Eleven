@@ -15,7 +15,7 @@ csg_blockout/material_preset=3
 [application]
 
 config/name="Eleven"
-run/main_scene="uid://cupa8465at484"
+run/main_scene="uid://dntlkagf8bl1k"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 
