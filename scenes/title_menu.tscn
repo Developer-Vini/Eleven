@@ -6,6 +6,7 @@
 [ext_resource type="FontFile" uid="uid://i2peojl1hxbk" path="res://fonts/augiepixel.ttf" id="4_m3le7"]
 [ext_resource type="PackedScene" uid="uid://gl1jeyifetue" path="res://scenes/setting_menu.tscn" id="5_x5lbp"]
 [ext_resource type="PackedScene" uid="uid://y7ovqh58pw78" path="res://scenes/credits.tscn" id="6_6gi7b"]
+[ext_resource type="AudioStream" uid="uid://ccao2sfggae28" path="res://main.mp3" id="7_brrgq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3swjn"]
 atlas = ExtResource("2_a2du2")
@@ -202,5 +203,12 @@ layout_mode = 1
 [node name="Credits" parent="." unique_id=981105702 instance=ExtResource("6_6gi7b")]
 visible = false
 layout_mode = 1
+
+[node name="TutSong" type="AudioStreamPlayer" parent="." unique_id=1235286812]
+stream = ExtResource("7_brrgq")
+volume_db = -10.0
+autoplay = true
+bus = &"Music"
+parameters/looping = true
 
 [connection signal="closed" from="Credits" to="." method="_on_credits_closed"]
