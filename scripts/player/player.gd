@@ -46,7 +46,7 @@ signal player_hit
 
 func _physics_process(delta: float) -> void:
 	$SpringArm3D/CameraHolder/Camera3D/HandHolder/AnimatedSprite3D.frame = floor(health)
-	$SpringArm3D/CameraHolder/Camera3D/HandHolder/AnimatedSprite3D2.frame = floor(Global.player_level-1)
+	$SpringArm3D/CameraHolder/Camera3D/HandHolder/AnimatedSprite3D2.frame = floor(Global.player_level-2)
 	if enemies_killed-p > o:
 		o += 3
 		Global.player_level += 1

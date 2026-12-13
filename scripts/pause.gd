@@ -20,4 +20,3 @@ func _on_resume_pressed() -> void:
 	Global.paused = !Global.paused
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	get_tree().paused = !get_tree().paused
-
