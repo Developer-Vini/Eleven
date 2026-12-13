@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://cfdas211me32a"]
 
 [ext_resource type="Script" uid="uid://0wr4u638o0h1" path="res://scripts/enemies/enemy_1.gd" id="1_a1412"]
-[ext_resource type="Texture2D" uid="uid://uxa0je2vfaw0" path="res://icon.svg" id="1_tcmaw"]
 [ext_resource type="PackedScene" uid="uid://b6ul16p086iy0" path="res://scenes/blood.tscn" id="2_wjupi"]
 [ext_resource type="PackedScene" uid="uid://cd3rk0ec1iym1" path="res://scenes/SpatialAudioPlayer3D.tscn" id="3_j430y"]
+[ext_resource type="Texture2D" uid="uid://bvj28wkghtcta" path="res://sprites/enemies/greatest_enemy.png" id="3_wjupi"]
 [ext_resource type="AudioStream" uid="uid://og7dsdsfcwt8" path="res://sfx/enemySpawn.wav" id="4_j430y"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
@@ -78,9 +78,10 @@ shape = SubResource("CapsuleShape3D_g4v7s")
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1624836319]
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=19856406]
+transform = Transform3D(0.9994623, 0.027968358, -0.01711677, -0.027704753, 0.9994968, 0.01544844, 0.017540226, -0.014965918, 0.99973416, 0, 1.0344207, 0)
 billboard = 2
 texture_filter = 0
-texture = ExtResource("1_tcmaw")
+texture = ExtResource("3_wjupi")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1373435236]
 collision_layer = 4
