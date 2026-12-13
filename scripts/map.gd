@@ -5,6 +5,7 @@ extends Node3D
 func _ready() -> void:
 	$Player/AudioStreamPlayer2D.stop()
 	$Player/Control/Label.hide()
+	$Player/SpringArm3D/CameraHolder/Camera3D/HandHolder.hide()
 	Text_label.text = "Welcome to Eleven FPS!"
 	await get_tree().create_timer(3).timeout
 	Text_label.text = "You can move your character with W A S D"

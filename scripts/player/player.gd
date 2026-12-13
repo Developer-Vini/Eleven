@@ -61,7 +61,7 @@ func _physics_process(delta: float) -> void:
 	if (health <= 0 or position.y < -20) and Global.tut_done:
 		score = time_alive * enemies_killed
 		gameover_screen.visible = true
-		score_label.text = "score " + str(int(score))
+		score_label.text = "score: " + str(int(score))
 		Global.paused = true
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		get_tree().paused = true

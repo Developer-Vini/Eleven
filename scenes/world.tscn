@@ -651,12 +651,14 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = 216.0
 offset_top = 18.0
-offset_right = 373.0
-offset_bottom = 75.0
+offset_right = 379.0
+offset_bottom = 90.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("15_dss4m")
-text = "SCORE"
+theme_override_font_sizes/font_size = 69
+text = "SCORE:"
+horizontal_alignment = 1
 
 [node name="LevelControl" type="Node" parent="." unique_id=1045433958 node_paths=PackedStringArray("player")]
 script = ExtResource("8_4mrxx")
