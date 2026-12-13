@@ -16,7 +16,8 @@ var dash_cooldown_timer: float = 0.0
 var dash_direction: Vector3 = Vector3.ZERO
 var is_dashing: bool = false
 var dash_timer: float = 0.0
-
+var o:= 3
+var p:= 0
 @export_category("Slide")
 @export var slide_speed: float = 20.0
 @export var slide_deceleration: float = 10
@@ -45,7 +46,11 @@ signal player_hit
 
 func _physics_process(delta: float) -> void:
 	$SpringArm3D/CameraHolder/Camera3D/HandHolder/AnimatedSprite3D.frame = floor(health)
-	$SpringArm3D/CameraHolder/Camera3D/HandHolder/AnimatedSprite3D2.frame = floor(health)
+	$SpringArm3D/CameraHolder/Camera3D/HandHolder/AnimatedSprite3D2.frame = floor(Global.player_level-1)
+	if enemies_killed-p > o:
+		o += 3
+		Global.player_level += 1
+		p+=enemies_killed
 	if Global.paused:
 		return
 	time_alive += delta
