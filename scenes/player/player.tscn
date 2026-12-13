@@ -354,7 +354,7 @@ dash_duration = 0.13
 dash_cooldown = 0.2
 slide_speed = 15.0
 audio_sfx = NodePath("AudioStreamPlayer2D2")
-label = NodePath("Control/Label")
+label = NodePath("")
 pause_screen = NodePath("CanvasLayer/Pause")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1999153151]
@@ -503,20 +503,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
 target_position = Vector3(0, 0, -1000000)
 collision_mask = 13
 hit_from_inside = true
-
-[node name="Control" type="Control" parent="." unique_id=1625530735]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="Label" type="Label" parent="Control" unique_id=1184517084]
-layout_mode = 0
-offset_left = 28.0
-offset_top = 299.0
-offset_right = 119.0
-offset_bottom = 322.0
-text = "music level:"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=557948011]
 

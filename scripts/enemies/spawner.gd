@@ -4,7 +4,7 @@ extends Node3D
 @export var start_credits = 30
 @export var credits_per_second = 3
 @export var spawns: Array[Node3D] = []
-@export var max_enemies: int = 15
+@export var max_enemies: int = Global.player_level*2
 var next_enemy: PackedScene = null
 var credits = 0
 
