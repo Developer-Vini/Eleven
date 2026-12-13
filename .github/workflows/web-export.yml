@@ -57,6 +57,6 @@ jobs:
         with:
           api-key: ${{ secrets.BUTLER_API_KEY }}
           package: ./build/${{ matrix.artifact }}
-          itch_user: "o-devzin"
+          itch_user: "hyuuwu"
           itch_game: "eleven"
           buildChannel: ${{ matrix.channel }}
