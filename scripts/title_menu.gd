@@ -40,12 +40,13 @@ func _process(_delta: float) -> void:
 	if intro_done: title.rotation = sin(Time.get_ticks_msec() / 1000.0 * 3.0) * 0.03;
 
 func play_intro() -> void:
-	dial.frame = 0;
-	var tween := create_tween().set_parallel(true);
+	dial.frame = 0
+	var tween := create_tween().set_parallel(true)
 	tween.tween_property(dial, "frame", 10, TIME).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN);
 	tween.tween_property(self, "shake", SHAKE, TIME).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN);
-	await tween.finished;
-	explode();
+	await tween.finished
+	await get_tree().create_timer(0.5).timeout
+	explode()
 
 func explode() -> void:
 	flash.color.a = 1.0;
