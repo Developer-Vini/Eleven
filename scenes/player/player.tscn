@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://b5mippr64e5le" path="res://sprites/player/guitar.png" id="5_h17s1"]
 [ext_resource type="Shader" uid="uid://rjm0q4qj0h70" path="res://scenes/player/crt.gdshader" id="5_p47bc"]
 [ext_resource type="Texture2D" uid="uid://cw57uj0wgy1bq" path="res://sprites/Map Textures/Green/texture_01.png" id="5_qek5x"]
-[ext_resource type="AudioStream" uid="uid://xyd50vl4dbrf" path="res://sfx/Boom2.wav" id="6_5gtgg"]
+[ext_resource type="AudioStream" uid="uid://08ax1avf1lhd" path="res://g.mp3" id="7_fcs02"]
 [ext_resource type="Texture2D" uid="uid://dpimoyw7eywr3" path="res://sprites/player/sheeeeet.png" id="8_fcs02"]
 [ext_resource type="Texture2D" uid="uid://c6ufrkecos8wy" path="res://sprites/player/hand-sheet.png" id="8_je7p5"]
 [ext_resource type="Texture2D" uid="uid://c0oo0csb7kfjl" path="res://sprites/player/crosshair.png" id="9_5gtgg"]
@@ -340,7 +340,7 @@ size = Vector2(680, 360)
 center_offset = Vector3(340, 180, 0)
 orientation = 2
 
-[node name="Player" type="CharacterBody3D" unique_id=69309832 node_paths=PackedStringArray("audio_sfx", "label", "pause_screen")]
+[node name="Player" type="CharacterBody3D" unique_id=69309832 node_paths=PackedStringArray("audio_sfx", "pause_screen")]
 collision_layer = 2
 collision_mask = 9
 floor_max_angle = 1.0471976
@@ -354,7 +354,6 @@ dash_duration = 0.13
 dash_cooldown = 0.2
 slide_speed = 15.0
 audio_sfx = NodePath("AudioStreamPlayer2D2")
-label = NodePath("")
 pause_screen = NodePath("CanvasLayer/Pause")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1999153151]
@@ -408,7 +407,9 @@ fixed_size = true
 texture = ExtResource("5_qek5x")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="SpringArm3D/CameraHolder/Camera3D/WeaponHolder/Weapon" unique_id=1575213356]
-stream = ExtResource("6_5gtgg")
+stream = ExtResource("7_fcs02")
+max_distance = 4096.0
+bus = &"Music"
 
 [node name="GunAnimationPlayer" type="AnimationPlayer" parent="SpringArm3D/CameraHolder/Camera3D/WeaponHolder" unique_id=1446844211]
 libraries/ = SubResource("AnimationLibrary_tuyoq")
