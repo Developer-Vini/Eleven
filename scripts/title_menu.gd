@@ -37,7 +37,8 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	position = Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)) * shake;
-	if intro_done: title.rotation = sin(Time.get_ticks_msec() / 1000.0 * 3.0) * 0.03;
+	if intro_done: 
+		title.rotation = sin(Time.get_ticks_msec() / 1000.0 * 3.0) * 0.03
 
 func play_intro() -> void:
 	dial.frame = 0

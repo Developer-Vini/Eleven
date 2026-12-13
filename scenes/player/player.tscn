@@ -8,6 +8,7 @@
 [ext_resource type="Shader" uid="uid://rjm0q4qj0h70" path="res://scenes/player/crt.gdshader" id="5_p47bc"]
 [ext_resource type="Texture2D" uid="uid://cw57uj0wgy1bq" path="res://sprites/Map Textures/Green/texture_01.png" id="5_qek5x"]
 [ext_resource type="AudioStream" uid="uid://xyd50vl4dbrf" path="res://sfx/Boom2.wav" id="6_5gtgg"]
+[ext_resource type="Texture2D" uid="uid://dpimoyw7eywr3" path="res://sprites/player/sheeeeet.png" id="8_fcs02"]
 [ext_resource type="Texture2D" uid="uid://c6ufrkecos8wy" path="res://sprites/player/hand-sheet.png" id="8_je7p5"]
 [ext_resource type="Texture2D" uid="uid://c0oo0csb7kfjl" path="res://sprites/player/crosshair.png" id="9_5gtgg"]
 [ext_resource type="Script" uid="uid://ct38m5x4wlgol" path="res://scripts/pause.gd" id="10_fm80t"]
@@ -164,6 +165,50 @@ _data = {
 &"shoot": SubResource("Animation_qlg0r")
 }
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_ioxgp"]
+atlas = ExtResource("8_fcs02")
+region = Rect2(1320, 0, 132, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cnsyf"]
+atlas = ExtResource("8_fcs02")
+region = Rect2(1188, 0, 132, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_007i1"]
+atlas = ExtResource("8_fcs02")
+region = Rect2(1056, 0, 132, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6cv16"]
+atlas = ExtResource("8_fcs02")
+region = Rect2(924, 0, 132, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j4nxn"]
+atlas = ExtResource("8_fcs02")
+region = Rect2(792, 0, 132, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_28m0y"]
+atlas = ExtResource("8_fcs02")
+region = Rect2(660, 0, 132, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uniwh"]
+atlas = ExtResource("8_fcs02")
+region = Rect2(528, 0, 132, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iqsei"]
+atlas = ExtResource("8_fcs02")
+region = Rect2(396, 0, 132, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tffgl"]
+atlas = ExtResource("8_fcs02")
+region = Rect2(264, 0, 132, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pk8ii"]
+atlas = ExtResource("8_fcs02")
+region = Rect2(132, 0, 132, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5mf0n"]
+atlas = ExtResource("8_fcs02")
+region = Rect2(0, 0, 132, 192)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_fm80t"]
 atlas = ExtResource("8_je7p5")
 region = Rect2(0, 0, 132, 192)
@@ -210,6 +255,44 @@ region = Rect2(1320, 0, 132, 192)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ocxxs"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ioxgp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cnsyf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_007i1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6cv16")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j4nxn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_28m0y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uniwh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iqsei")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tffgl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pk8ii")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5mf0n")
+}],
+"loop": 1,
+"name": &"a",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_fm80t")
@@ -337,6 +420,15 @@ gizmo_extents = 1.04
 [node name="HandHolder" type="Node3D" parent="SpringArm3D/CameraHolder/Camera3D" unique_id=953261819]
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="SpringArm3D/CameraHolder/Camera3D/HandHolder" unique_id=1903594232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8721094, -0.33966887, -1.5068079)
+offset = Vector2(100, -100)
+double_sided = false
+no_depth_test = true
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_ocxxs")
+animation = &"a"
+
+[node name="AnimatedSprite3D2" type="AnimatedSprite3D" parent="SpringArm3D/CameraHolder/Camera3D/HandHolder" unique_id=2062067017]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8721094, -0.33966887, -1.5068079)
 offset = Vector2(100, -100)
 double_sided = false

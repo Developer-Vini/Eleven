@@ -44,10 +44,12 @@ var score
 signal player_hit
 
 func _physics_process(delta: float) -> void:
+	$SpringArm3D/CameraHolder/Camera3D/HandHolder/AnimatedSprite3D.frame = floor(health)
+	$SpringArm3D/CameraHolder/Camera3D/HandHolder/AnimatedSprite3D2.frame = floor(health)
 	if Global.paused:
 		return
 	time_alive += delta
-	health -= (delta /2)
+	health -= (delta /3.0)
 	label.text = str(health)
 	if Input.is_action_just_pressed("ui_cancel"):
 		pause_screen.visible = !pause_screen.visible
@@ -59,8 +61,8 @@ func _physics_process(delta: float) -> void:
 		get_tree().paused = !get_tree().paused
 	if (health <= 0 or position.y < -20) and Global.tut_done:
 		score = time_alive * enemies_killed
-		score_label.text = "socore " + str(int(score))
 		gameover_screen.visible = true
+		score_label.text = "score " + str(int(score))
 		Global.paused = true
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		get_tree().paused = true
@@ -156,5 +158,5 @@ func take_damage(amount: float):
 
 func _on_weapon_holder_killed_enemy() -> void:
 	enemies_killed += 1
-	health += 0.5
+	health += 1.0
 	health = clampf(health, 0, 11)

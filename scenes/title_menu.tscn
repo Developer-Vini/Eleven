@@ -119,6 +119,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="Dial" type="AnimatedSprite2D" parent="." unique_id=19344484]
 position = Vector2(333, 214)
+scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_ojgts")
 frame = 10
 frame_progress = 1.0
