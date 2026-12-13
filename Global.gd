@@ -6,7 +6,7 @@ extends Node
 
 signal first_shot_fired
 @export var first_shot = false
-@onready var player_level
+@onready var player_level = 1
 signal tut_done
 signal killed_3
 var paused := false
@@ -15,5 +15,4 @@ var paused := false
 var sensi: float
 
 func _process(delta: float) -> void:
-#	player_level = player.health / 10
 	pass
