@@ -53,8 +53,9 @@ func _physics_process(delta: float) -> void:
 		p+=enemies_killed
 	if Global.paused:
 		return
-	time_alive += delta
-	health -= (delta /3.0)
+	if str(get_parent().get_parent().name)[0] == "w":
+		time_alive += delta
+		health -= (delta /3.0)
 	if Input.is_action_just_pressed("ui_cancel"):
 		pause_screen.visible = !pause_screen.visible
 		Global.paused = !Global.paused
