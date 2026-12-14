@@ -78,7 +78,7 @@ shape = SubResource("CapsuleShape3D_g4v7s")
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1624836319]
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=19856406]
-transform = Transform3D(0.9994623, 0.027968358, -0.017116772, -0.027704753, 0.9994968, 0.015448441, 0.017540228, -0.014965919, 0.99973416, 0, 1.0344207, 0)
+transform = Transform3D(0.9994623, 0.027968358, -0.017116774, -0.027704753, 0.9994968, 0.015448442, 0.01754023, -0.01496592, 0.99973416, 0, 1.0344207, 0)
 billboard = 2
 texture_filter = 0
 texture = ExtResource("3_wjupi")

@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://ctgams5qts503"]
 
-[ext_resource type="Script" path="res://addons/csg_blockout/scripts/runtime/csg_play_here_launcher.gd" id="1_launcher"]
+[ext_resource type="Script" uid="uid://bdt8l2o10v0x8" path="res://addons/csg_blockout/scripts/runtime/csg_play_here_launcher.gd" id="1_launcher"]
 
-[node name="CSGBlockoutPlayHere" type="Node"]
+[node name="CSGBlockoutPlayHere" type="Node" unique_id=1760427392]
 script = ExtResource("1_launcher")
