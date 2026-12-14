@@ -165,3 +165,8 @@ func _on_weapon_holder_killed_enemy() -> void:
 	enemies_killed += 1
 	health += 1.0
 	health = clampf(health, 0, 11)
+
+
+func _on_audio_stream_player_2d_finished() -> void:
+	$AudioStreamPlayer2D.play()
+	pass # Replace with function body.

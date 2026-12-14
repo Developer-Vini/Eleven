@@ -113,3 +113,8 @@ func refresh() -> void:
 		var is_selected := i == selected;
 		labels[i].text = ("> " + NAMES[i] + " <") if is_selected else ("  " + NAMES[i] + "  ");
 		labels[i].add_theme_color_override("font_color", COLOR if is_selected else Color.WHITE);
+
+
+func _on_tut_song_finished() -> void:
+	$TutSong.play()
+	pass # Replace with function body.

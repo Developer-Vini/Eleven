@@ -212,3 +212,4 @@ bus = &"Music"
 parameters/looping = true
 
 [connection signal="closed" from="Credits" to="." method="_on_credits_closed"]
+[connection signal="finished" from="TutSong" to="." method="_on_tut_song_finished"]

@@ -124,4 +124,5 @@ one_shot = true
 [node name="Point" type="Node3D" parent="SpawnPoints" unique_id=1300961219]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6661873, 4.6889377, 0.6495714)
 
+[connection signal="finished" from="MAP/TutSong" to="MAP" method="_on_tut_song_finished"]
 [connection signal="timeout" from="MAP/Spawner/SpawnCooldown" to="MAP/Spawner" method="_on_spawn_cooldown_timeout"]
