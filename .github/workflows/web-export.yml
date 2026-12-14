@@ -16,7 +16,7 @@ jobs:
     name: Web Export
     runs-on: ubuntu-latest
     container:
-      image: barichello/godot-ci:4.7
+      image: barichello/godot-ci:4.8
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -53,7 +53,7 @@ jobs:
         with:
           name: ${{ matrix.artifact }}
           path: build/${{ matrix.artifact }}
-      - uses: Tutu/publish-to-itch-with-butler@v1
+      - uses: Oval-Tutu/publish-to-itch-with-butler@v1
         with:
           api-key: ${{ secrets.BUTLER_API_KEY }}
           package: ./build/${{ matrix.artifact }}
